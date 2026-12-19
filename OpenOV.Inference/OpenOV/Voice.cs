@@ -175,19 +175,17 @@ public sealed class Voice
 		}
 		List<TimedPhoneme> timed2 = timed.Select((TimedPhoneme p) =>
 		{
-			TimedPhoneme timedPhoneme = p with
-			{
-				Name = ((hasFlap && p.Name == "r" && p.Class == 0) ? "4" : p.Name)
-			};
-			TimedPhoneme timedPhoneme2 = timedPhoneme;
 			int num3 = p.Class;
-			timedPhoneme2.Class = num3 switch
+			return p with
 			{
-				0 => 1, 
-				1 => 0, 
-				_ => num3, 
+				Name = ((hasFlap && p.Name == "r" && p.Class == 0) ? "4" : p.Name),
+				Class = num3 switch
+				{
+					0 => 1,
+					1 => 0,
+					_ => num3,
+				}
 			};
-			return timedPhoneme;
 		}).ToList();
 		float[] array = Frontend.FrameVectors(frontend, timed2, out var frames, warpLong: true);
 		cents = (from f in Enumerable.Range(0, frames)

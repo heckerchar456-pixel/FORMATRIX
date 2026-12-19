@@ -45,7 +45,6 @@ public sealed class PitchModel
 			this.Onset = Onset;
 			this.Nucleus = Nucleus;
 			this.End = End;
-			base._002Ector();
 		}
 
 		[CompilerGenerated]
