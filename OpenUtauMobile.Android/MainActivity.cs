@@ -30,7 +30,7 @@ using Path = System.IO.Path;
 namespace OpenUtauMobile.Android;
 
 [Activity(
-    Label = "@string/app_name", // Openutau Mobile 预览版
+    Label = "@string/app_name", // Formatrix X Studio (FX)
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true, // 主activity
@@ -253,7 +253,7 @@ public class MainActivity : AvaloniaMainActivity
     /// </summary>
     internal static void InitPathManager()
     {
-        string localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData); // data/user/<user_id>/pers.vocoder712.openutaumobile/files
+        string localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData); // data/user/<user_id>/pers.hecker.formatrixxstudio/files
         string cache = global::Android.App.Application.Context.CacheDir?.AbsolutePath
             ?? throw new InvalidOperationException("无法获取 Android 缓存目录。");
         PathManagerInitialization.Initialize(

@@ -4,7 +4,7 @@
         <TargetFramework>net11.0-android37.0</TargetFramework>
         <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
         <Nullable>enable</Nullable>
-        <ApplicationTitle>OpenUtau Mobile 预览版</ApplicationTitle>
+        <ApplicationTitle>Formatrix X Studio (FX)</ApplicationTitle>
         <AndroidPackageFormat>apk</AndroidPackageFormat>
         <!-- 保持 Debug 和 Release 自包含，由 CoreCLR 工作负荷生成程序集存储。 -->
         <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>

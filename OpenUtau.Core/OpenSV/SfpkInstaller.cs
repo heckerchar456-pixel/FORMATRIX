@@ -116,7 +116,7 @@ public static class SfpkInstaller
 		{
 			throw new InvalidDataException("Select a .sfpk, .sfpks or .svpk archive");
 		}
-		using ZipArchive zipArchive = ZipFile.OpenRead(path);
+		using ZipArchive zipArchive = OpenSvPackageArchive.Open(File.OpenRead(path));
 		ValidateArchive(zipArchive);
 		List<VoicePackage> list = new List<VoicePackage>();
 		if (!Path.GetExtension(path).Equals(".sfpks", StringComparison.OrdinalIgnoreCase))
@@ -128,8 +128,8 @@ public static class SfpkInstaller
 			foreach (ZipArchiveEntry item in zipArchive.Entries.Where((ZipArchiveEntry e) => e.FullName.EndsWith(".sfpk", StringComparison.OrdinalIgnoreCase) || e.FullName.EndsWith(".svpk", StringComparison.OrdinalIgnoreCase)))
 			{
 				token.ThrowIfCancellationRequested();
-				using MemoryStream stream = ReadEntry(item, 536870912L);
-				using ZipArchive archive = new ZipArchive(stream, ZipArchiveMode.Read);
+				using MemoryStream source = ReadEntry(item, 536870912L);
+				using ZipArchive archive = OpenSvPackageArchive.Open(source);
 				ValidateArchive(archive);
 				list.AddRange(ReadAllPackages(path, item.FullName, archive));
 			}
@@ -142,11 +142,11 @@ public static class SfpkInstaller
 			where !v.IsModelPack
 			group v by (v.Name.ToUpperInvariant(), v.Author.ToUpperInvariant(), v.Version.ToUpperInvariant())).ToArray();
 		IGrouping<(string, string, string), VoicePackage>[] array2 = array;
-		foreach (IGrouping<(string, string, string), VoicePackage> source in array2)
+		foreach (IGrouping<(string, string, string), VoicePackage> source2 in array2)
 		{
-			if (source.Select((VoicePackage v) => v.ContentHash).Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1)
+			if (source2.Select((VoicePackage v) => v.ContentHash).Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1)
 			{
-				throw new InvalidDataException("The package set contains different copies of the same singer/version: " + source.First().Display);
+				throw new InvalidDataException("The package set contains different copies of the same singer/version: " + source2.First().Display);
 			}
 		}
 		VoicePackage[] array3 = array.SelectMany((IGrouping<(string, string, string), VoicePackage> g) => g).Concat(list.Where((VoicePackage v) => v.IsModelPack && v.PackedModels.Count > 0)).OrderBy((VoicePackage v) => v.Name, StringComparer.Ordinal)
@@ -927,7 +927,7 @@ public static class SfpkInstaller
 
 	private static PackageArchive OpenArchive(VoicePackage voice)
 	{
-		ZipArchive zipArchive = ZipFile.OpenRead(voice.Archive);
+		ZipArchive zipArchive = OpenSvPackageArchive.Open(File.OpenRead(voice.Archive));
 		try
 		{
 			ValidateArchive(zipArchive);
@@ -939,7 +939,7 @@ public static class SfpkInstaller
 			ZipArchive zipArchive2 = null;
 			try
 			{
-				zipArchive2 = new ZipArchive(memoryStream, ZipArchiveMode.Read);
+				zipArchive2 = OpenSvPackageArchive.Open(memoryStream);
 				ValidateArchive(zipArchive2);
 				return new PackageArchive(zipArchive, memoryStream, zipArchive2);
 			}

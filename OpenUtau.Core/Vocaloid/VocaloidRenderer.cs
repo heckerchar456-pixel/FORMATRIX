@@ -44,11 +44,11 @@ public class VocaloidRenderer : IRenderer
 
 	private static readonly HashSet<string> supportedExpressions = new HashSet<string>
 	{
-		"dyn", "pitd", "clr", "brec", "bre", "genc", "gen", "xsy", "gwl", "grwc",
-		"bric", "clec", "ope", "vol", "vel"
+		"dyn", "pitd", "clr", "clry", "brec", "bre", "genc", "gen", "xsy", "gwl",
+		"grwc", "bric", "clec", "ope", "vol", "vel"
 	};
 
-	public USingerType SingerType => USingerType.Vocaloid;
+	public USingerType SingerType => EngineSingerTypes.Vocaloid;
 
 	public bool SupportsRenderPitch => true;
 
@@ -77,23 +77,7 @@ public class VocaloidRenderer : IRenderer
 			string infoText = $"Track {trackNo + 1} [Vocaloid]: {string.Join(" ", phrase.phones.Select((RenderPhone p) => p.phoneme))}";
 			progress.Complete(0, infoText);
 			VocaloidSinger singer = phrase.singer as VocaloidSinger;
-			string text = "";
-			RenderNote[] notes = phrase.notes;
-			for (int num = 0; num < notes.Length; num++)
-			{
-				if (notes[num].expressions.TryGetValue("clr", out var value))
-				{
-					int num2 = (int)value;
-					if (singer?.Subbanks != null && num2 >= 0 && num2 < singer.Subbanks.Count)
-					{
-						text = singer.Subbanks[num2].Color;
-						if (!string.IsNullOrEmpty(text))
-						{
-							break;
-						}
-					}
-				}
-			}
+			string text = phrase.phones.FirstOrDefault()?.suffix ?? "";
 			string text2 = VocaloidBridgeClient.ResolveBankId((!string.IsNullOrEmpty(singer?.Info?.ComponentId)) ? singer.Info.ComponentId : (singer?.Id ?? "Unknown"), singer?.Location ?? string.Empty, text);
 			VocaloidEngineChoice vocaloidEngineChoice = VocaloidEngineChoice.Auto;
 			if (trackNo >= 0 && SingletonBase<DocManager>.Inst.Project.tracks != null && trackNo < SingletonBase<DocManager>.Inst.Project.tracks.Count)
@@ -105,7 +89,7 @@ public class VocaloidRenderer : IRenderer
 				vocaloidEngineChoice = StudioEngineSettings.Current.VocaloidClassicEngine;
 			}
 			ulong hash = phrase.hash;
-			string cacheWav = Path.Combine(SingletonBase<PathManager>.Inst.CachePath, $"voc-timing2-{text2}-{vocaloidEngineChoice}-{hash:x16}.wav");
+			string cacheWav = Path.Combine(SingletonBase<PathManager>.Inst.CachePath, $"voc-host9-{text2}-{vocaloidEngineChoice}-{hash:x16}.wav");
 			phrase.AddCacheFile(cacheWav);
 			if (!File.Exists(cacheWav))
 			{
@@ -159,35 +143,29 @@ public class VocaloidRenderer : IRenderer
 		}
 	}
 
-	private VocaloidRenderJob BuildRenderJob(RenderPhrase phrase, VocaloidSinger? singer, string outputWav)
+	internal VocaloidRenderJob BuildRenderJob(RenderPhrase phrase, VocaloidSinger? singer, string outputWav)
 	{
 		return BuildRenderJobDirect(phrase, singer, outputWav, "", VocaloidEngineChoice.Auto, "");
 	}
 
 	private VocaloidRenderJob BuildRenderJobDirect(RenderPhrase phrase, VocaloidSinger? singer, string outputWav, string bankId, VocaloidEngineChoice engineChoice, string primaryColor)
 	{
-		int num = ((singer != null && singer.Info?.Language?.Contains("English", StringComparison.OrdinalIgnoreCase) == true) ? 1 : 0);
-		RenderPhone[] phones;
-		if (num == 0)
-		{
-			phones = phrase.phones;
-			foreach (RenderPhone renderPhone in phones)
-			{
-				if (VocaloidEnglishG2p.V6V7Vowels.Contains(renderPhone.phoneme) || VocaloidEnglishG2p.V2V5Vowels.Contains(renderPhone.phoneme) || renderPhone.phoneme == "Q" || renderPhone.phoneme == "A:")
-				{
-					num = 1;
-					break;
-				}
-			}
-		}
+		int num = phrase.phones.Select((RenderPhone p) => p.languageId).FirstOrDefault((int? id) => id.HasValue) ?? VocaloidSinger.GetLanguageId(singer?.Info.Language);
 		string text = singer?.Location ?? string.Empty;
 		if (!string.IsNullOrEmpty(primaryColor) && singer != null && singer.Info.SubbankDdbPaths.TryGetValue(primaryColor, out string value))
 		{
 			text = Path.GetDirectoryName(value) ?? text;
 		}
+		string text2 = singer?.Info.DdbPath;
+		if (text2 != null && text2.Length > 0 && (string.IsNullOrEmpty(primaryColor) || primaryColor.Equals("Default", StringComparison.OrdinalIgnoreCase)))
+		{
+			text = Path.GetDirectoryName(text2) ?? text;
+			primaryColor = Path.GetFileNameWithoutExtension(text2);
+		}
 		VocaloidRenderJob vocaloidRenderJob = new VocaloidRenderJob
 		{
 			SingerId = bankId,
+			VoiceColor = primaryColor,
 			VoicebankPath = text,
 			Version = (int)(singer?.Info.Version ?? VocaloidVersion.Vocaloid4),
 			LanguageId = num,
@@ -195,68 +173,103 @@ public class VocaloidRenderer : IRenderer
 			Tempo = 120.0,
 			EngineChoice = engineChoice
 		};
-		int[] positions = phrase.notes.Select((RenderNote n) => n.position).ToArray();
+		int[] array = phrase.notes.Select((RenderNote n) => n.position).ToArray();
 		int[] ends = phrase.notes.Select((RenderNote n) => n.end).ToArray();
 		Dictionary<RenderNote, List<RenderPhone>> dictionary = phrase.notes.ToDictionary((RenderNote n) => n, (RenderNote _) => new List<RenderPhone>());
-		phones = phrase.phones;
-		foreach (RenderPhone renderPhone2 in phones)
+		RenderPhone[] phones = phrase.phones;
+		foreach (RenderPhone renderPhone in phones)
 		{
-			int num2 = ResolvePhoneNote(positions, ends, renderPhone2.leaderPosition, renderPhone2.index);
-			if (num2 >= 0 && num2 < phrase.notes.Length)
+			int? scorePosition = renderPhone.scorePosition;
+			int num3;
+			if (scorePosition.HasValue)
 			{
-				dictionary[phrase.notes[num2]].Add(renderPhone2);
+				int valueOrDefault = scorePosition.GetValueOrDefault();
+				num3 = Array.IndexOf(array, valueOrDefault);
+			}
+			else
+			{
+				num3 = -1;
+			}
+			int num4 = num3;
+			if (num4 < 0)
+			{
+				num4 = ResolvePhoneNote(array, ends, renderPhone.leaderPosition, renderPhone.index);
+			}
+			if (num4 >= 0 && num4 < phrase.notes.Length)
+			{
+				dictionary[phrase.notes[num4]].Add(renderPhone);
 			}
 		}
 		RenderNote[] notes = phrase.notes;
 		foreach (RenderNote renderNote in notes)
 		{
-			double num3 = renderNote.positionMs - phrase.positionMs + 500.0;
-			double num4 = renderNote.endMs - phrase.positionMs + 500.0;
-			long num5 = (long)Math.Round(num3 * 0.96, MidpointRounding.AwayFromZero);
-			long num6 = (long)Math.Round(num4 * 0.96, MidpointRounding.AwayFromZero);
-			long num7 = Math.Max(1L, num6 - num5);
+			double num5 = renderNote.positionMs - phrase.positionMs + 500.0;
+			double num6 = renderNote.endMs - phrase.positionMs + 500.0;
+			long num7 = (long)Math.Round(num5 * 0.96, MidpointRounding.AwayFromZero);
+			long num8 = (long)Math.Round(num6 * 0.96, MidpointRounding.AwayFromZero);
+			long num9 = Math.Max(1L, num8 - num7);
 			List<RenderPhone> source = dictionary[renderNote];
-			string text2 = renderNote.lyric ?? string.Empty;
-			string text3 = string.Join(" ", from p in source
+			string text3 = renderNote.lyric ?? string.Empty;
+			string text4 = string.Join(" ", from p in source
 				select p.phoneme into s
 				where !string.IsNullOrWhiteSpace(s)
 				select s);
-			if (text2.StartsWith("+") || text2 == "-")
+			if (text3.StartsWith("+") || text3 == "-")
 			{
-				text2 = "-";
 				text3 = "-";
+				if (string.IsNullOrWhiteSpace(text4))
+				{
+					text4 = "-";
+				}
 			}
-			else if (string.IsNullOrWhiteSpace(text3))
+			else if (string.IsNullOrWhiteSpace(text4))
 			{
-				text3 = ConvertLyricToPhoneme(text2);
+				text4 = ((num == 1) ? (VocaloidEnglishG2p.QueryAsV2V5Sampa(text3) ?? "") : ConvertLyricToPhoneme(text3));
+				if (num == 1 && text4.Length == 0)
+				{
+					continue;
+				}
 			}
-			if (string.IsNullOrWhiteSpace(text2))
+			if (num == 1)
 			{
-				text2 = "あ";
+				text4 = VocaloidEnglishG2p.CleanStudioHint(text4, v7: false);
 			}
 			if (string.IsNullOrWhiteSpace(text3))
 			{
-				text3 = "a";
+				text3 = "あ";
+			}
+			if (string.IsNullOrWhiteSpace(text4))
+			{
+				text4 = "a";
 			}
 			int velocity = 64;
 			if (renderNote.expressions != null && renderNote.expressions.TryGetValue("vel", out var value2))
 			{
 				velocity = (int)Math.Clamp(Math.Round((double)value2 * 0.64), 1.0, 127.0);
 			}
-			vocaloidRenderJob.Notes.Add(new VocaloidNoteData
+			VocaloidNoteData vocaloidNoteData = new VocaloidNoteData
 			{
-				PositionTick = (int)num5,
-				DurationTick = (int)num7,
+				PositionTick = (int)num7,
+				DurationTick = (int)num9,
 				Tone = renderNote.tone,
-				Lyric = text2,
-				Phoneme = text3,
+				Lyric = text3,
+				Phoneme = text4,
 				Velocity = velocity
-			});
+			};
+			if (num == 1 && vocaloidRenderJob.Notes.Count != 0)
+			{
+				List<VocaloidNoteData> notes2 = vocaloidRenderJob.Notes;
+				if (TryMergeEnglishHold(notes2[notes2.Count - 1], vocaloidNoteData))
+				{
+					continue;
+				}
+			}
+			vocaloidRenderJob.Notes.Add(vocaloidNoteData);
 		}
 		ExtractParameter(phrase, phrase.dynamics, "dyn", "vol", 100f, 64, (float noteVol, float dynCurve) =>
 		{
-			float num12 = ((phrase.dynamics != null) ? dynCurve : 1f);
-			return Math.Clamp((int)Math.Round((double)(noteVol / 100f * num12) * 64.0), 0, 127);
+			float num14 = ((phrase.dynamics != null) ? dynCurve : 1f);
+			return Math.Clamp((int)Math.Round((double)(noteVol / 100f * num14) * 64.0), 0, 127);
 		}, vocaloidRenderJob.DynamicsCurve);
 		ExtractParameter(phrase, phrase.gender, "genc", "gen", 0f, 0, (float noteGen, float curveGen) => Math.Clamp((int)Math.Round((double)Math.Clamp(noteGen + curveGen, -100f, 100f) * 64.0 / 100.0), -64, 63), vocaloidRenderJob.GenderCurve);
 		ExtractParameter(phrase, phrase.breathiness, "brec", "bre", 0f, 0, (float noteBre, float curveBre) => Math.Clamp((int)Math.Round((double)Math.Clamp(noteBre + curveBre, 0f, 100f) * 1.27), 0, 127), vocaloidRenderJob.BreathinessCurve);
@@ -268,24 +281,80 @@ public class VocaloidRenderer : IRenderer
 		{
 			vocaloidRenderJob.Pitches = phrase.pitches;
 			vocaloidRenderJob.PitchTicks = new long[phrase.pitches.Length];
-			double num8 = (phrase.endMs - (phrase.positionMs - phrase.leadingMs)) / (double)Math.Max(1, phrase.pitches.Length);
-			long num9 = -1L;
-			for (int num10 = 0; num10 < phrase.pitches.Length; num10++)
+			int num10 = phrase.position - phrase.leading;
+			long num11 = -1L;
+			for (int num12 = 0; num12 < phrase.pitches.Length; num12++)
 			{
-				long num11 = (long)Math.Round((500.0 - phrase.leadingMs + (double)num10 * num8) * 0.96, MidpointRounding.AwayFromZero);
-				if (num11 <= num9)
+				long num13 = (long)Math.Round((500.0 + phrase.timeAxis.TickPosToMsPos(num10 + num12 * 5) - phrase.positionMs) * 0.96, MidpointRounding.AwayFromZero);
+				if (num13 <= num11)
 				{
-					num11 = num9 + 1;
+					num13 = num11 + 1;
 				}
-				if (num11 < 0)
+				if (num13 < 0)
 				{
-					num11 = 0L;
+					num13 = 0L;
 				}
-				vocaloidRenderJob.PitchTicks[num10] = num11;
-				num9 = num11;
+				vocaloidRenderJob.PitchTicks[num12] = num13;
+				num11 = num13;
 			}
 		}
 		return vocaloidRenderJob;
+	}
+
+	internal static bool TryMergeEnglishHold(VocaloidNoteData previous, VocaloidNoteData hold)
+	{
+		if (hold.Lyric != "-" || previous.Tone != hold.Tone || previous.Velocity != hold.Velocity || previous.PositionTick + previous.DurationTick != hold.PositionTick)
+		{
+			return false;
+		}
+		string[] array = hold.Phoneme.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		if (array.Length == 0 || array[0] != "-" || array.Skip(1).Any((string phone) =>
+		{
+			bool flag2 = !VocaloidEnglishG2p.AllKnownPhonemes.Contains(phone) || VocaloidEnglishG2p.V2V5Vowels.Contains(phone);
+			if (!flag2)
+			{
+				bool flag3;
+				switch (phone)
+				{
+				case "-":
+				case "sil":
+				case "Sil":
+				case "br":
+					flag3 = true;
+					break;
+				default:
+					flag3 = false;
+					break;
+				}
+				flag2 = flag3;
+			}
+			return flag2;
+		}))
+		{
+			return false;
+		}
+		bool flag;
+		switch (previous.Phoneme)
+		{
+		case "br":
+		case "sil":
+		case "Sil":
+			flag = true;
+			break;
+		default:
+			flag = false;
+			break;
+		}
+		if (flag)
+		{
+			return false;
+		}
+		previous.DurationTick += hold.DurationTick;
+		if (array.Length > 1)
+		{
+			previous.Phoneme = previous.Phoneme + " " + string.Join(" ", array.Skip(1));
+		}
+		return true;
 	}
 
 	private static int ResolvePhoneNote(int[] positions, int[] ends, int leaderPosition, int index)

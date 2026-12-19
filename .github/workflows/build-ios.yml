@@ -119,7 +119,7 @@ jobs:
           if minimum[:2] < (15, 1):
               raise SystemExit(f"MinimumOSVersion is {info.get('MinimumOSVersion')}, expected at least 15.1")
 
-          project_uti = "pers.vocoder712.openutaumobile.ustx"
+          project_uti = "pers.hecker.formatrixxstudio.ustx"
           document_types = info.get("CFBundleDocumentTypes", [])
           if not any(project_uti in item.get("LSItemContentTypes", []) for item in document_types):
               raise SystemExit(f"IPA does not register the USTX document type {project_uti}")

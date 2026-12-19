@@ -13,6 +13,8 @@ public class VocaloidRenderJob
 
 	public int Version { get; set; } = 4;
 
+	public string? VoiceColor { get; set; }
+
 	public int LanguageId { get; set; }
 
 	public string OutputWavPath { get; set; } = string.Empty;

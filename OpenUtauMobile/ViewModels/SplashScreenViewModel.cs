@@ -25,7 +25,7 @@ public class SplashScreenViewModel : NavigateViewModelBase, IDisposable
     private const int SimulatedDelayMs = 2000;
     private readonly CancellationTokenSource _cts = new();
 
-    [Reactive] public string InitState { get; set; } = "OpenUtau Mobile";
+    [Reactive] public string InitState { get; set; } = "Formatrix X Studio (FX)";
     [Reactive] public double ProgressPercent { get; set; }
 
     public string Version { get; }

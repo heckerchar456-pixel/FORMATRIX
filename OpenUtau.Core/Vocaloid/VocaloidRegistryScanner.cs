@@ -331,7 +331,7 @@ public static class VocaloidRegistryScanner
 
 	public static VocaloidVoicebankInfo CreateVoicebankInfo(string id, string name, VocaloidVersion version, string compId, string installPath, string lang)
 	{
-		VocaloidVoicebankInfo vocaloidVoicebankInfo = new VocaloidVoicebankInfo
+		VocaloidVoicebankInfo info = new VocaloidVoicebankInfo
 		{
 			Id = id,
 			Name = name,
@@ -345,21 +345,35 @@ public static class VocaloidRegistryScanner
 		};
 		if (Directory.Exists(installPath))
 		{
+			string defaultDatabase = null;
 			string path = Path.Combine(installPath, "vocaloid.yaml");
+			string[] array;
 			if (File.Exists(path))
 			{
 				try
 				{
-					string[] array = File.ReadAllLines(path);
+					array = File.ReadAllLines(path);
 					for (int i = 0; i < array.Length; i++)
 					{
 						string text = array[i].Trim();
+						if (text.StartsWith("language:", StringComparison.OrdinalIgnoreCase))
+						{
+							info.Language = text.Substring("language:".Length).Trim(new char[3] { ' ', '"', '\'' });
+						}
+						if (text.StartsWith("version:", StringComparison.OrdinalIgnoreCase) && Enum.TryParse<VocaloidVersion>(text.Substring("version:".Length).Trim(new char[3] { ' ', '"', '\'' }), ignoreCase: true, out var result) && Enum.IsDefined(result))
+						{
+							info.Version = result;
+						}
+						if (text.StartsWith("default_database:", StringComparison.OrdinalIgnoreCase))
+						{
+							defaultDatabase = text.Substring("default_database:".Length).Trim(new char[3] { ' ', '"', '\'' });
+						}
 						if (text.StartsWith("component_id:", StringComparison.OrdinalIgnoreCase))
 						{
 							string text2 = text.Substring("component_id:".Length).Trim(new char[3] { ' ', '"', '\'' });
 							if (!string.IsNullOrEmpty(text2))
 							{
-								vocaloidVoicebankInfo.ComponentId = text2;
+								info.ComponentId = text2;
 							}
 						}
 					}
@@ -369,27 +383,33 @@ public static class VocaloidRegistryScanner
 				}
 			}
 			string[] files = Directory.GetFiles(installPath, "*.ddb", SearchOption.AllDirectories);
-			string[] files2 = Directory.GetFiles(installPath, "*.ddi", SearchOption.AllDirectories);
-			if (files.Length != 0)
+			string[] ddis = Directory.GetFiles(installPath, "*.ddi", SearchOption.AllDirectories);
+			(string, string)[] source = (from ddb in files
+				select (ddb: ddb, ddi: ddis.FirstOrDefault((string ddi) => string.Equals(Path.ChangeExtension(ddb, ".ddi"), ddi, StringComparison.OrdinalIgnoreCase))) into pair
+				where pair.ddi != null
+				select pair).ToArray();
+			(string, string) tuple = source.FirstOrDefault(((string ddb, string ddi) pair) => string.Equals(Path.GetFileNameWithoutExtension(pair.ddb), defaultDatabase, StringComparison.OrdinalIgnoreCase));
+			if (tuple.Item1 == null)
 			{
-				vocaloidVoicebankInfo.DdbPath = files[0];
-				string[] array = files;
-				foreach (string text3 in array)
-				{
-					string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(text3);
-					vocaloidVoicebankInfo.Colors.Add(fileNameWithoutExtension);
-					vocaloidVoicebankInfo.SubbankDdbPaths[fileNameWithoutExtension] = text3;
-				}
+				tuple = source.FirstOrDefault(((string ddb, string ddi) pair) => string.Equals(Path.GetFileName(Path.GetDirectoryName(pair.ddb)), info.ComponentId, StringComparison.OrdinalIgnoreCase));
 			}
-			if (files2.Length != 0)
+			if (tuple.Item1 == null)
 			{
-				vocaloidVoicebankInfo.DdiPath = files2[0];
-				string[] array = files2;
-				foreach (string text4 in array)
-				{
-					string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(text4);
-					vocaloidVoicebankInfo.SubbankDdiPaths[fileNameWithoutExtension2] = text4;
-				}
+				tuple = source.FirstOrDefault();
+			}
+			info.DdbPath = tuple.Item1 ?? files.FirstOrDefault() ?? "";
+			info.DdiPath = tuple.Item2 ?? ddis.FirstOrDefault() ?? "";
+			array = files;
+			foreach (string text3 in array)
+			{
+				string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(text3);
+				info.Colors.Add(fileNameWithoutExtension);
+				info.SubbankDdbPaths[fileNameWithoutExtension] = text3;
+			}
+			array = ddis;
+			foreach (string text4 in array)
+			{
+				info.SubbankDdiPaths[Path.GetFileNameWithoutExtension(text4)] = text4;
 			}
 			string[] array2 = new string[5] { ".png", ".jpg", ".jpeg", ".bmp", ".ico" };
 			foreach (string item in Directory.EnumerateFiles(installPath, "*.*", SearchOption.TopDirectoryOnly))
@@ -400,19 +420,19 @@ public static class VocaloidRegistryScanner
 				{
 					if (text5.Contains("icon") || text5.Contains("thumb") || text5.Contains("avatar"))
 					{
-						vocaloidVoicebankInfo.AvatarPath = item;
+						info.AvatarPath = item;
 					}
 					else if (text5.Contains("portrait") || text5.Contains("illust") || text5.Contains("char"))
 					{
-						vocaloidVoicebankInfo.PortraitPath = item;
+						info.PortraitPath = item;
 					}
-					else if (vocaloidVoicebankInfo.AvatarPath == null)
+					else if (info.AvatarPath == null)
 					{
-						vocaloidVoicebankInfo.AvatarPath = item;
+						info.AvatarPath = item;
 					}
 				}
 			}
 		}
-		return vocaloidVoicebankInfo;
+		return info;
 	}
 }

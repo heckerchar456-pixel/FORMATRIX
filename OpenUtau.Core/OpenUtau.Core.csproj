@@ -45,6 +45,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\OpenOV.Inference\OpenOV.Inference.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <Compile Update="Analysis\Crepe\Resources.Designer.cs">
             <DesignTime>True</DesignTime>
             <AutoGen>True</AutoGen>
@@ -84,6 +88,9 @@
             <LastGenOutput>VogenRes.Designer.cs</LastGenOutput>
         </EmbeddedResource>
         <EmbeddedResource Include="Js\Template\*" LogicalName="Js.Template.%(Filename)%(Extension)"/>
+        <!-- 引擎运行时通过 GetManifestResourceStream 读取的数据文件，逻辑名即文件名 -->
+        <EmbeddedResource Include="OpenSV\OpenSV.phones.json" LogicalName="OpenSV.phones.json"/>
+        <EmbeddedResource Include="V6\*.json" LogicalName="%(Filename)%(Extension)"/>
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="SDL3-CS" Version="3.4.14" />

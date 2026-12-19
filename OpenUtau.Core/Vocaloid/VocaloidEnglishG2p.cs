@@ -183,12 +183,16 @@ public static class VocaloidEnglishG2p
 		{
 			return true;
 		}
-		string[] array = text2.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		string[] array = text2.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
 		if (array.Length == 0)
 		{
 			return false;
 		}
-		return array.All((string tok) => AllKnownPhonemes.Contains(tok) || ArpaToV2V5Table.ContainsKey(tok));
+		if (array.Length == 1 && Regex.IsMatch(text2, "^[A-Za-z]+$"))
+		{
+			return false;
+		}
+		return array.All((string tok) => AllKnownPhonemes.Contains(tok) || ArpaToV2V5Table.ContainsKey(Regex.Replace(tok, "[0-2]$", "").ToLowerInvariant()));
 	}
 
 	public static string CleanPhoneticHint(string hint, bool targetV6V7 = false)
@@ -197,10 +201,14 @@ public static class VocaloidEnglishG2p
 		{
 			return "";
 		}
-		IEnumerable<string> values = hint.Trim().Trim(new char[2] { '[', ']' }).Split(' ', StringSplitOptions.RemoveEmptyEntries)
+		IEnumerable<string> values = hint.Trim().Trim(new char[2] { '[', ']' }).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
 			.Select((string tok) =>
 			{
-				string key = Regex.Replace(tok, "[0-9]+$", "").ToLowerInvariant();
+				string key = Regex.Replace(tok, "[0-2]$", "").ToLowerInvariant();
+				if (tok.Length == 1 && AllKnownPhonemes.Contains(tok))
+				{
+					return tok;
+				}
 				if (targetV6V7)
 				{
 					switch (tok)
@@ -243,6 +251,101 @@ public static class VocaloidEnglishG2p
 		return string.Join(" ", values);
 	}
 
+	public static string CleanStudioHint(string hint, bool v7)
+	{
+		string[] source = hint.Trim().Trim(new char[2] { '[', ']' }).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+		Dictionary<string, string> arpaTable = (v7 ? ArpaToV6V7Table : ArpaToV2V5Table);
+		bool upperArpa = source.Any((string t) => t.Length >= 2 && t == t.ToUpperInvariant()) && source.All((string t) => t == t.ToUpperInvariant() && (arpaTable.ContainsKey(Regex.Replace(t, "[012]$", "")) || t == "AX"));
+		return string.Join(" ", source.SelectMany((string token) => NormalizeStudioPhone(upperArpa ? token.ToLowerInvariant() : token, v7)));
+	}
+
+	public static string[] NormalizeStudioPhone(string token, bool v7)
+	{
+		string text = Regex.Replace(token, "[012]$", "").ToLowerInvariant();
+		if (!(text == "ax") && !token.Equals("AH0", StringComparison.OrdinalIgnoreCase))
+		{
+			bool flag;
+			switch (token)
+			{
+			case "Q@":
+			case "I@":
+			case "O@":
+			case "U@":
+			case "e@":
+				flag = true;
+				break;
+			default:
+				flag = false;
+				break;
+			}
+			if (flag)
+			{
+				string text2;
+				if (token == "Q@")
+				{
+					text2 = (v7 ? "Q" : "A:");
+				}
+				else
+				{
+					text2 = ((!(token == "O@")) ? token.Substring(0, 1) : "O:");
+				}
+				return new string[2] { text2, "r" };
+			}
+			if ((!(token == "A:") && !(token == "Q")) || 1 == 0)
+			{
+				if ((!(token == "oU") && !(token == "@U")) || 1 == 0)
+				{
+					switch (token)
+					{
+					case "3:":
+						return new string[1] { "@r" };
+					case "bh":
+					case "gh":
+					case "kh":
+					case "ph":
+					case "l0":
+						flag = true;
+						break;
+					default:
+						flag = false;
+						break;
+					}
+					if (!flag)
+					{
+						if (AllKnownPhonemes.Contains(token) && token != "sil")
+						{
+							return new string[1] { token };
+						}
+						Dictionary<string, string> dictionary = (v7 ? ArpaToV6V7Table : ArpaToV2V5Table);
+						return new string[1] { dictionary.GetValueOrDefault(text, token) };
+					}
+					return new string[1] { token.Substring(0, 1) };
+				}
+				return new string[1] { v7 ? "@U" : "oU" };
+			}
+			return new string[1] { v7 ? "Q" : "A:" };
+		}
+		return new string[1] { "@" };
+	}
+
+	public static string ToStudioArpabet(string token)
+	{
+		string text;
+		if (!(token == "@"))
+		{
+			text = ArpaToV6V7Table.FirstOrDefault((KeyValuePair<string, string> pair) => pair.Value == token).Key;
+			if (text == null)
+			{
+				return token;
+			}
+		}
+		else
+		{
+			text = "ax";
+		}
+		return text;
+	}
+
 	public static string[]? QueryWordArpa(string word)
 	{
 		if (string.IsNullOrWhiteSpace(word))
@@ -256,14 +359,34 @@ public static class VocaloidEnglishG2p
 		}
 		try
 		{
-			string[] array = G2p.Query(text);
-			if (array != null && array.Length != 0)
-			{
-				return array.Select((string p) => Regex.Replace(p, "[0-9]+$", "").ToLowerInvariant()).ToArray();
-			}
+			return G2p.Query(text)?.Select((string p) => Regex.Replace(p, "[0-9]+$", "").ToLowerInvariant()).ToArray();
 		}
 		catch
 		{
+			return null;
+		}
+	}
+
+	public static string[]? QueryEnglishText(string word)
+	{
+		if (string.IsNullOrWhiteSpace(word))
+		{
+			return null;
+		}
+		MatchCollection matchCollection = Regex.Matches(word.Replace('’', '\'').ToLowerInvariant(), "[a-z]+(?:'[a-z]+)*");
+		List<string> list = new List<string>();
+		foreach (Match item in matchCollection)
+		{
+			string[] array = G2p.Query(item.Value);
+			if (array == null || array.Length == 0)
+			{
+				return null;
+			}
+			list.AddRange(array.Select((string p) => Regex.Replace(p, "[0-9]+$", "").ToLowerInvariant()));
+		}
+		if (list.Count > 0)
+		{
+			return list.ToArray();
 		}
 		return null;
 	}
@@ -279,7 +402,7 @@ public static class VocaloidEnglishG2p
 		{
 			return CleanPhoneticHint(text);
 		}
-		string[] array = QueryWordArpa(text);
+		string[] array = QueryEnglishText(text);
 		if (array != null && array.Length != 0)
 		{
 			return string.Join(" ", array.Select(ConvertArpaToV2V5));
@@ -336,44 +459,79 @@ public static class VocaloidEnglishG2p
 		return list2;
 	}
 
-	public static string[] AssignV7Syllables(string word, bool[] extend)
+	public static string[] AssignWithSustainNotes(string[] lyrics, Func<int, string[]> assign)
+	{
+		int[] array = (from i in Enumerable.Range(0, lyrics.Length)
+			where i == 0 || !lyrics[i].Trim().StartsWith("+~", StringComparison.Ordinal)
+			select i).ToArray();
+		string[] array2 = Enumerable.Repeat("-", lyrics.Length).ToArray();
+		string[] array3 = assign(array.Length);
+		for (int num = 0; num < array.Length && num < array3.Length; num++)
+		{
+			int num2 = array[num];
+			array2[num2] = array3[num];
+			int num3 = ((num + 1 < array.Length) ? array[num + 1] : lyrics.Length) - 1;
+			if (num3 <= num2)
+			{
+				continue;
+			}
+			string[] array4 = array3[num].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+			int num4 = Array.FindLastIndex(array4, (string p) => V2V5Vowels.Contains(p) || V6V7Vowels.Contains(p));
+			if (num4 >= 0)
+			{
+				array2[num2] = string.Join(" ", array4.Take(num4 + 1));
+				for (int num5 = num2 + 1; num5 < num3; num5++)
+				{
+					array2[num5] = array4[num4];
+				}
+				array2[num3] = string.Join(" ", array4.Skip(num4));
+			}
+		}
+		return array2;
+	}
+
+	public static string[] AssignV7Syllables(string word, bool[] extend, string? hint = null)
 	{
 		string[] array = Enumerable.Repeat("-", extend.Length).ToArray();
 		if (string.IsNullOrWhiteSpace(word))
 		{
 			return array;
 		}
-		string text = QueryAsV6Sampa(word);
-		if (string.IsNullOrEmpty(text))
+		object obj = hint;
+		if (obj == null)
 		{
-			array[0] = word;
-			return array;
-		}
-		List<string> list = SplitTokensIntoSyllables(text.Split(' ', StringSplitOptions.RemoveEmptyEntries), targetV6V7: true);
-		int num = 0;
-		for (int i = 0; i < extend.Length; i++)
-		{
-			if (i == 0 || !extend[i])
+			if (!IsPhoneticString(word))
 			{
-				if (num < list.Count)
-				{
-					array[i] = list[num];
-					num++;
-				}
-				else
-				{
-					array[i] = "-";
-				}
+				string[] array2 = QueryEnglishText(word);
+				obj = ((array2 != null) ? string.Join(" ", array2.Select(ConvertArpaToV6V7)) : null);
 			}
 			else
 			{
-				array[i] = "-";
+				obj = CleanPhoneticHint(word, targetV6V7: true);
 			}
 		}
-		if (num < list.Count)
+		string text = (string)obj;
+		List<string> list = ((!string.IsNullOrEmpty(text)) ? SplitTokensIntoSyllables(text.Split(' ', StringSplitOptions.RemoveEmptyEntries), targetV6V7: true) : new List<string> { word });
+		if (list.Count <= 1 || extend.Length <= 1)
 		{
-			int num2 = extend.Length - 1;
-			array[num2] = ((array[num2] == "-") ? "" : (array[num2] + " ")) + string.Join(" ", list.Skip(num));
+			if (array.Length == 0)
+			{
+				return array;
+			}
+			array[0] = ((list.Count > 0) ? string.Join(" ", list) : word);
+			return array;
+		}
+		int num = Math.Min(list.Count, extend.Length);
+		for (int i = 0; i < num; i++)
+		{
+			if (i == extend.Length - 1 && list.Count > extend.Length)
+			{
+				array[i] = string.Join(" ", list.Skip(i));
+			}
+			else
+			{
+				array[i] = list[i];
+			}
 		}
 		return array;
 	}

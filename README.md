@@ -1,4 +1,4 @@
-# OpenUtau Mobile Developer Preview
+# Formatrix X Studio (FX) Developer Preview
 
 ## Overview
 

@@ -22,7 +22,7 @@ public class VocaloidSinger : USinger
 
 	public override string Name => Info.Name;
 
-	public override USingerType SingerType => USingerType.Vocaloid;
+	public override USingerType SingerType => EngineSingerTypes.Vocaloid;
 
 	public override string BasePath => Info.InstallPath;
 
@@ -60,17 +60,14 @@ public class VocaloidSinger : USinger
 
 	public override string? Sample => null;
 
-	public override string DefaultPhonemizer
+	public override string DefaultPhonemizer => "OpenUtau.Plugin.Builtin." + GetLanguageId(Info.Language) switch
 	{
-		get
-		{
-			if (!Info.Language.Contains("English", StringComparison.OrdinalIgnoreCase))
-			{
-				return "OpenUtau.Plugin.Builtin.VocaloidJapanesePhonemizer";
-			}
-			return "OpenUtau.Plugin.Builtin.VocaloidEnglishPhonemizer";
-		}
-	}
+		1 => "VocaloidEnglishPhonemizer", 
+		2 => "VocaloidKoreanPhonemizer", 
+		3 => "VocaloidSpanishPhonemizer", 
+		4 => "VocaloidChinesePhonemizer", 
+		_ => "VocaloidJapanesePhonemizer", 
+	};
 
 	public override Encoding TextFileEncoding => Encoding.UTF8;
 
@@ -81,6 +78,28 @@ public class VocaloidSinger : USinger
 	public override bool AllowsTrailingPhonemes => true;
 
 	public VocaloidVoicebankInfo Info { get; }
+
+	internal static int GetLanguageId(string? language)
+	{
+		switch (language?.Trim().ToLowerInvariant())
+		{
+		case "english":
+		case "en":
+			return 1;
+		case "ko":
+		case "korean":
+			return 2;
+		case "spanish":
+		case "es":
+			return 3;
+		case "chinese":
+		case "zh":
+		case "mandarin":
+			return 4;
+		default:
+			return 0;
+		}
+	}
 
 	public override bool TryGetOto(string phoneme, out UOto oto)
 	{
@@ -229,7 +248,7 @@ public class VocaloidSinger : USinger
 				subbanks.Add(new USubbank(new Subbank
 				{
 					Color = color,
-					Suffix = "",
+					Suffix = color,
 					Prefix = ""
 				}));
 			}

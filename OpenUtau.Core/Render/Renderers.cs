@@ -29,6 +29,16 @@ namespace OpenUtau.Core.Render {
         public const string DIFFSINGER = "DIFFSINGER";
         public const string VOICEVOX = "VOICEVOX";
         public const string NEUTRINO = "NEUTRINO";
+        public const string OPENSV = "OPENSV";
+        public const string OPENOV = "OPENOV";
+        public const string SYNTHV_STD = "SYNTHV STD";
+        public const string VOCALOID = "VOCALOID";
+        public const string VOCALOID6 = "VOCALOID6";
+        public const string VOCALOID6_EXP = "VOCALOID6 EXP";
+        public const string VOCALOID6_EXP2 = "VOCALOID6 EXP 2";
+        public const string VOCALOID6_LOCAL = "VOCALOID6 LOCAL";
+        public const string VOCALOID6_EXP2_LOCAL = "VOCALOID6 EXP 2 LOCAL";
+        public const string VOCALOID7 = "VOCALOID7";
 
         static readonly string[] classicRenderers = new[] { WORLDLINE_R, WORLDLINE_R11, WORLDLINE_R2, CLASSIC };
         static readonly string[] enunuRenderers = new[] { ENUNU };
@@ -36,6 +46,18 @@ namespace OpenUtau.Core.Render {
         static readonly string[] diffSingerRenderers = new[] { DIFFSINGER };
         static readonly string[] voicevoxRenderers = new[] { VOICEVOX };
         static readonly string[] neutrinoRenderers = new[] { NEUTRINO };
+        static readonly string[] openSvRenderers = new[] { OPENSV };
+        static readonly string[] openOvRenderers = new[] { OPENOV };
+        static readonly string[] synthVStdRenderers = new[] { SYNTHV_STD };
+        static readonly string[] vocaloidRenderers = new[] { VOCALOID };
+        static readonly string[] v6Renderers = new[] {
+            VOCALOID6,
+            VOCALOID6_EXP,
+            VOCALOID6_EXP2,
+            VOCALOID6_LOCAL,
+            VOCALOID6_EXP2_LOCAL,
+        };
+        static readonly string[] v7Renderers = new[] { VOCALOID7 };
         static readonly string[] noRenderers = new string[0];
         static readonly HashSet<string> builtinRendererNames = new HashSet<string> {
             CLASSIC,
@@ -47,6 +69,16 @@ namespace OpenUtau.Core.Render {
             DIFFSINGER,
             VOICEVOX,
             NEUTRINO,
+            OPENSV,
+            OPENOV,
+            SYNTHV_STD,
+            VOCALOID,
+            VOCALOID6,
+            VOCALOID6_EXP,
+            VOCALOID6_EXP2,
+            VOCALOID6_LOCAL,
+            VOCALOID6_EXP2_LOCAL,
+            VOCALOID7,
         };
 
         sealed class RendererFactory {
@@ -92,6 +124,18 @@ namespace OpenUtau.Core.Render {
                     return voicevoxRenderers;
                 case USingerType.Neutrino:
                     return neutrinoRenderers;
+                case EngineSingerTypes.OpenSv:
+                    return openSvRenderers;
+                case EngineSingerTypes.OpenOv:
+                    return openOvRenderers;
+                case EngineSingerTypes.SynthVStd:
+                    return synthVStdRenderers;
+                case EngineSingerTypes.Vocaloid:
+                    return vocaloidRenderers;
+                case EngineSingerTypes.V6:
+                    return v6Renderers;
+                case EngineSingerTypes.V7:
+                    return v7Renderers;
                 default:
                     return noRenderers;
             }
@@ -142,6 +186,26 @@ namespace OpenUtau.Core.Render {
                 return new Voicevox.VoicevoxRenderer();
             } else if (renderer == NEUTRINO) {
                 return new Neutrino.NeutrinoRenderer();
+            } else if (renderer == OPENSV) {
+                return new OpenSv.OpenSvRenderer();
+            } else if (renderer == OPENOV) {
+                return new OpenOv.OpenOvRenderer();
+            } else if (renderer == SYNTHV_STD) {
+                return new StdOfflineRenderer();
+            } else if (renderer == VOCALOID) {
+                return new Vocaloid.VocaloidRenderer();
+            } else if (renderer == VOCALOID6) {
+                return new V6.V6Renderer(V6.V6Variant.Standard);
+            } else if (renderer == VOCALOID6_EXP) {
+                return new V6.V6Renderer(V6.V6Variant.Experimental);
+            } else if (renderer == VOCALOID6_EXP2) {
+                return new V6.V6Renderer(V6.V6Variant.VXBetaVocoder);
+            } else if (renderer == VOCALOID6_LOCAL) {
+                return new V6.V6Renderer(V6.V6Variant.Local);
+            } else if (renderer == VOCALOID6_EXP2_LOCAL) {
+                return new V6.V6Renderer(V6.V6Variant.VXBetaVocoderLocal);
+            } else if (renderer == VOCALOID7) {
+                return new V7.V7Renderer();
             }
             return TryCreateExternalRenderer(renderer);
         }

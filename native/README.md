@@ -13,6 +13,13 @@ Worldline 和 GAME 的源码与 Bazel 依赖分别位于各自目录；冻结的
 - iOS、Browser 的静态工具链使用项目所选的系统 SDK 或 .NET 工作负载，最低系统版本与 WASM 特性跟随项目。
 - Python 读取 MSBuild 生成的 `.inputs` 文件，不另设 RID、SDK 路径或编译开关默认值。
 
+## OpenSV+
+
+`opensv/` 是 OpenSV 原生库（`opensv_native`，C ABI v3）的源码，使用 CMake 构建，随包附带 JUCE 9.0.3。
+同一份 `build.py` 在 `NativeLibrary=opensv` 时调用 CMake，支持 Windows、Linux、macOS 与 Android；
+iOS 与 Browser 暂不提供。需要 CMake 3.25+，Linux/macOS 另需 C++20 编译器，Android 使用与其他库相同的 NDK。
+产物名为 `opensv_native.dll`、`libopensv_native.so`、`libopensv_native.dylib`，与 `OpenSvNative` 的 DllImport 名一致。
+
 ## 构建与增量
 
 ```mermaid

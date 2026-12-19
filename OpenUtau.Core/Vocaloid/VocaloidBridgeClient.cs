@@ -8,16 +8,16 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
+using NAudio.Wave;
 using OpenUtau.Core.Ustx;
 using OpenUtau.Core.Util;
-using OpenUtau.Core.V6.Synthesis;
 using Serilog;
 
 namespace OpenUtau.Core.Vocaloid;
 
 public static class VocaloidBridgeClient
 {
-	private static readonly object renderLock = new object();
+	private static readonly SemaphoreSlim renderLock = new SemaphoreSlim(1, 1);
 
 	private static readonly Dictionary<string, string> KnownBankIds = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 	{
@@ -52,15 +52,15 @@ public static class VocaloidBridgeClient
 		{ "RIN_V4X_Sweet", "BLECA76YHKRGXLB7" },
 		{ "BXEPEDXAN5RW3XEL", "BXEPEDXAN5RW3XEL" },
 		{ "Len_power", "BXEPEDXAN5RW3XEL" },
-		{ "LEN_V4X_Power_EVEC", "BXEPEDXAN5RW3XEL" },
-		{ "LEN_V4X_Cold", "BFPL96P7GE3RWFC8" },
-		{ "LEN_V4X_Serious", "BFPL96P7GE3RWFC7" },
+		{ "LEN_V4X_Power_EVEC", "BKPLC6S7LH3RZKC8" },
+		{ "LEN_V4X_Cold", "BMGD88HZFLTHTMC7" },
+		{ "LEN_V4X_Serious", "BKFFF663PHSL4KB6" },
 		{ "Kagamine Len V4X", "BXEPEDXAN5RW3XEL" },
-		{ "MIKU_V4X_Original_EVEC", "BKHM79A8EHWSSKBB" },
-		{ "MIKU_V4X_Solid_EVEC", "BCNFCY43LB2LZCD5" },
-		{ "MIKU_V4X_Soft_EVEC", "BCNFCY43LB2LZCD6" },
-		{ "MIKU_V4X_Dark", "BCNFCY43LB2LZCD7" },
-		{ "MIKU_V4X_Sweet", "BCNFCY43LB2LZCD8" },
+		{ "MIKU_V4X_Original_EVEC", "BCNFCY43LB2LZCD4" },
+		{ "MIKU_V4X_Solid_EVEC", "BKGHF6Y5PHTN4KD6" },
+		{ "MIKU_V4X_Soft_EVEC", "BFPL93T7GE3RWFC9" },
+		{ "MIKU_V4X_Dark", "BHNME578NG2S3HD8" },
+		{ "MIKU_V4X_Sweet", "BDGE8ZB2FCTKTDBA" },
 		{ "Hatsune Miku V4X", "BKHM79A8EHWSSKBB" },
 		{ "BLHP97PAGKSWWLDL", "BLHP97PAGKSWWLDL" },
 		{ "Nekomura Iroha", "BLHP97PAGKSWWLDL" },
@@ -91,45 +91,11 @@ public static class VocaloidBridgeClient
 
 	public static string NormalizeVocaloidDsePhonemes(string phonemes)
 	{
-		if (string.IsNullOrWhiteSpace(phonemes) || phonemes == "-")
+		if (!string.IsNullOrWhiteSpace(phonemes))
 		{
-			return phonemes;
+			return VocaloidEnglishG2p.CleanStudioHint(phonemes, v7: true);
 		}
-		string[] array = phonemes.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-		List<string> list = new List<string>();
-		string[] array2 = array;
-		foreach (string text in array2)
-		{
-			switch (text)
-			{
-			case "A:":
-				list.Add("Q");
-				continue;
-			case "oU":
-				list.Add("@U");
-				continue;
-			case "3:":
-				list.Add("@r");
-				continue;
-			}
-			string text2 = PhonemeConversion.FromArpabet(text);
-			switch (text2)
-			{
-			case "A:":
-				list.Add("Q");
-				break;
-			case "oU":
-				list.Add("@U");
-				break;
-			case "3:":
-				list.Add("@r");
-				break;
-			default:
-				list.Add(text2);
-				break;
-			}
-		}
-		return string.Join(" ", list);
+		return phonemes;
 	}
 
 	public static string ResolveBankId(string singerId, string voicebankPath, string? color = null)
@@ -298,13 +264,18 @@ public static class VocaloidBridgeClient
 		}
 		try
 		{
-			using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\WOW6432Node\\VOCALOID4\\DATABASE\\" + bankId);
-			if (registryKey != null)
+			string text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86), "VoiceDB", "OpenUtau");
+			string text2;
+			using (RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\WOW6432Node\\VOCALOID4\\DATABASE\\" + bankId))
 			{
-				string text = registryKey.GetValue("PATH") as string;
-				if (!string.IsNullOrEmpty(text) && Directory.Exists(text))
+				text2 = registryKey?.GetValue("PATH") as string;
+				if (!string.IsNullOrEmpty(text2) && Directory.Exists(text2))
 				{
-					return;
+					string path = Path.Combine(text2, bankId);
+					if ((!string.Equals(Path.GetFullPath(text2), text, StringComparison.OrdinalIgnoreCase) && !Path.GetFullPath(text2).Equals(Path.Combine(text, "Components"), StringComparison.OrdinalIgnoreCase)) || (Directory.Exists(path) && Directory.EnumerateFiles(path, "*.ddb").Take(2).Count() == 1))
+					{
+						return;
+					}
 				}
 			}
 			string[] files = Directory.GetFiles(voicebankPath, "*.ddb", SearchOption.AllDirectories);
@@ -312,58 +283,126 @@ public static class VocaloidBridgeClient
 			{
 				return;
 			}
-			string path = files[0];
-			if (!string.IsNullOrEmpty(color))
+			string text3 = (((string.IsNullOrWhiteSpace(color) || color.Equals("Default", StringComparison.OrdinalIgnoreCase)) && files.Length == 1) ? files[0] : files.FirstOrDefault((string f) => Path.GetFileNameWithoutExtension(f).Equals(color, StringComparison.OrdinalIgnoreCase)));
+			if (text3 == null)
 			{
-				string text2 = files.FirstOrDefault((string f) => Path.GetFileNameWithoutExtension(f).Equals(color, StringComparison.OrdinalIgnoreCase));
-				if (text2 != null)
+				if (string.IsNullOrEmpty(text2))
 				{
-					path = text2;
+					return;
+				}
+				throw new InvalidDataException($"No DDB for voice color '{color}' ({bankId}).");
+			}
+			string directoryName = Path.GetDirectoryName(text3);
+			string text4 = text;
+			string text5 = Path.Combine(text4, bankId);
+			string text6 = NativeComponentRoot(directoryName, bankId, text3);
+			if (text6 != null)
+			{
+				text4 = text6;
+				text5 = directoryName;
+			}
+			else if (Directory.EnumerateFiles(directoryName, "*.ddb").Take(2).Count() > 1 || IsDirectoryEntryPresent(text5))
+			{
+				text4 = Path.Combine(text, "Components");
+				text5 = Path.Combine(text4, bankId);
+				Directory.CreateDirectory(text5);
+				string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(text3);
+				foreach (string item in Directory.EnumerateFiles(directoryName))
+				{
+					if (Path.GetFileNameWithoutExtension(item).Equals(fileNameWithoutExtension, StringComparison.OrdinalIgnoreCase))
+					{
+						string text7 = Path.Combine(text5, Path.GetFileName(item));
+						if (!File.Exists(text7) || new FileInfo(text7).Length != new FileInfo(item).Length)
+						{
+							string text8 = text7 + ".tmp";
+							File.Copy(item, text8, overwrite: true);
+							File.Move(text8, text7, overwrite: true);
+						}
+					}
+				}
+				if (!File.Exists(Path.Combine(text5, fileNameWithoutExtension + ".ddi")) || Directory.EnumerateFiles(text5, "*.ddb").Count() != 1)
+				{
+					throw new InvalidDataException("Component " + bankId + " does not contain an isolated DDB/DDI pair.");
 				}
 			}
-			string text3 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86), "VoiceDB", "OpenUtau");
-			if (!Directory.Exists(text3))
+			else
 			{
-				Directory.CreateDirectory(text3);
-			}
-			string text4 = Path.Combine(text3, bankId);
-			if (!Directory.Exists(text4))
-			{
-				string text5 = Path.GetDirectoryName(path) ?? voicebankPath;
+				Directory.CreateDirectory(text4);
 				try
 				{
-					Directory.CreateSymbolicLink(text4, text5);
+					Directory.CreateSymbolicLink(text5, directoryName);
 				}
-				catch
+				catch (IOException)
 				{
-					using Process process = Process.Start(new ProcessStartInfo
+					Directory.CreateDirectory(text5);
+					string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(text3);
+					foreach (string item2 in Directory.EnumerateFiles(directoryName))
 					{
-						FileName = "cmd.exe",
-						Arguments = $"/c mklink /J \"{text4}\" \"{text5}\"",
-						CreateNoWindow = true,
-						UseShellExecute = false
-					});
-					process?.WaitForExit(3000);
+						if (Path.GetFileNameWithoutExtension(item2).Equals(fileNameWithoutExtension2, StringComparison.OrdinalIgnoreCase))
+						{
+							File.Copy(item2, Path.Combine(text5, Path.GetFileName(item2)), overwrite: true);
+						}
+					}
 				}
 			}
 			using RegistryKey registryKey2 = Registry.LocalMachine.CreateSubKey("SOFTWARE\\WOW6432Node\\VOCALOID4\\DATABASE\\" + bankId, writable: true);
 			if (registryKey2 != null)
 			{
 				registryKey2.SetValue("NAME", "VOCALOID4 Library (" + bankId + ")", RegistryValueKind.String);
-				registryKey2.SetValue("PATH", text3, RegistryValueKind.String);
+				registryKey2.SetValue("PATH", text4, RegistryValueKind.String);
 				registryKey2.SetValue("INSTALLED", 1, RegistryValueKind.DWord);
 				registryKey2.SetValue("TIME", "BHMN74F9ED86FKAB", RegistryValueKind.String);
 				registryKey2.SetValue("DRP", "0B0032", RegistryValueKind.String);
 				using RegistryKey registryKey3 = registryKey2.CreateSubKey("KEYS", writable: true);
 				registryKey3?.SetValue("default", "5ab33dbfa3fba802633fe0bab5aaac35", RegistryValueKind.String);
-				Log.Information("[Vocaloid] Auto-registered voicebank " + bankId + " at " + text4);
+				Log.Information("[Vocaloid] Auto-registered voicebank " + bankId + " at " + text5);
 				return;
 			}
 		}
-		catch (Exception ex)
+		catch (Exception ex2)
 		{
-			Log.Warning(ex, "[Vocaloid] Failed auto-registering voicebank " + bankId);
+			Log.Warning(ex2, "[Vocaloid] Failed auto-registering voicebank " + bankId);
+			if (!string.IsNullOrEmpty(color))
+			{
+				throw new InvalidOperationException($"Could not prepare VOCALOID color '{color}' ({bankId}): {ex2.Message}", ex2);
+			}
 		}
+	}
+
+	internal static string? NativeComponentRoot(string directory, string bankId, string ddb)
+	{
+		if (!Path.GetFileName(directory).Equals(bankId, StringComparison.OrdinalIgnoreCase) || !File.Exists(Path.ChangeExtension(ddb, ".ddi")) || Directory.EnumerateFiles(directory, "*.ddb").Take(2).Count() != 1)
+		{
+			return null;
+		}
+		return Path.GetDirectoryName(directory);
+	}
+
+	private static bool IsDirectoryEntryPresent(string path)
+	{
+		string directoryName = Path.GetDirectoryName(path);
+		if (Directory.Exists(directoryName))
+		{
+			return Directory.EnumerateFileSystemEntries(directoryName, Path.GetFileName(path)).Any();
+		}
+		return false;
+	}
+
+	internal static string? FindClassicDotnet(string kit)
+	{
+		string text = Path.Combine(kit, "dotnet", "dotnet.exe");
+		if (File.Exists(text))
+		{
+			return text;
+		}
+		string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "dotnet");
+		string text2 = Path.Combine(path, "dotnet.exe");
+		string path2 = Path.Combine(path, "shared", "Microsoft.NETCore.App");
+		if (!File.Exists(text2) || !Directory.Exists(path2) || !Directory.EnumerateDirectories(path2, "8.*").Any((string p) => File.Exists(Path.Combine(p, "coreclr.dll"))))
+		{
+			return null;
+		}
+		return text2;
 	}
 
 	public static string TestEngine(VocaloidEngineChoice choice, string? customDir = null)
@@ -378,25 +417,21 @@ public static class VocaloidBridgeClient
 					return "Not found: Directory '" + dir + "' does not exist.";
 				}
 				string[] array = new string[4] { "G2PAManager_ENG.dll", "VIS_DSE.dll", "VIS_Vocaloid.dll", "DSE.dll" };
-				List<string> list = array.Where((string d) => File.Exists(Path.Combine(dir, d))).ToList();
-				if (list.Count != 0)
+				if (array.Where((string d) => File.Exists(Path.Combine(dir, d))).ToList().Count == 0)
 				{
-					return $"VOCALOID 7 libraries found at '{dir}' ({string.Join(", ", list)}). Verified: Ready for V7 AI voices; classic synthesis routes to isolated host.";
+					return $"Missing dependencies in '{dir}'. (None of {string.Join(", ", array)} found).";
 				}
-				return $"Missing dependencies in '{dir}'. (None of {string.Join(", ", array)} found).";
+				string text = FindExpressionLibrary(VocaloidEngineChoice.V7, "", dir);
+				return (text == null) ? ("VOCALOID 7 libraries found at '" + dir + "', but Explib is missing or incomplete.") : $"VOCALOID 7 libraries found at '{dir}'. Classic-bank expression library: '{text}'.";
 			}
-			string text = ((!string.IsNullOrWhiteSpace(customDir)) ? customDir : StudioEngineSettings.V6Path);
-			string text2 = Path.Combine(text, "dotnet", "dotnet.exe");
-			if (!File.Exists(text2))
+			string text2 = ((!string.IsNullOrWhiteSpace(customDir)) ? customDir : StudioEngineSettings.V6Path);
+			string text3 = FindClassicDotnet(text2) ?? FindClassicDotnet(Path.Combine(AppContext.BaseDirectory, "V6"));
+			string text4 = Path.Combine(text2, "host", "V6Renderer.dll");
+			if (!File.Exists(text4))
 			{
-				text2 = Path.Combine(AppContext.BaseDirectory, "V6", "dotnet", "dotnet.exe");
+				text4 = Path.Combine(AppContext.BaseDirectory, "V6", "host", "V6Renderer.dll");
 			}
-			string text3 = Path.Combine(text, "host", "V6Renderer.dll");
-			if (!File.Exists(text3))
-			{
-				text3 = Path.Combine(AppContext.BaseDirectory, "V6", "host", "V6Renderer.dll");
-			}
-			string path = Path.Combine(text, "host", "runtime", "win-x64");
+			string path = Path.Combine(text2, "host", "runtime", "win-x64");
 			if (!Directory.Exists(path))
 			{
 				InlineArray5<string> buffer = default;
@@ -407,19 +442,19 @@ public static class VocaloidBridgeClient
 				buffer[4] = "win-x64";
 				path = Path.Combine(buffer);
 			}
+			if (!File.Exists(text4))
+			{
+				return "Error: V6Renderer.dll not found in '" + text2 + "'.";
+			}
 			if (!File.Exists(text3))
 			{
-				return "Error: V6Renderer.dll not found in '" + text + "'.";
-			}
-			if (!File.Exists(text2))
-			{
-				return "Error: dotnet.exe runtime not found in '" + text + "'.";
+				return "Error: dotnet.exe runtime not found in '" + text2 + "'.";
 			}
 			if (!Directory.Exists(path))
 			{
-				return "Error: native runtime win-x64 directory not found in '" + text + "'.";
+				return "Error: native runtime win-x64 directory not found in '" + text2 + "'.";
 			}
-			return $"Verified: VOCALOID 6 host ready (runtime: {text2}, host: {text3}).";
+			return $"Verified: VOCALOID 6 host ready (runtime: {text3}, host: {text4}).";
 		}
 		catch (Exception ex)
 		{
@@ -429,263 +464,297 @@ public static class VocaloidBridgeClient
 
 	public static async Task<bool> RenderPhraseAsync(VocaloidRenderJob job, string targetWavPath, CancellationToken cancellationToken)
 	{
-		return await Task.Run(() =>
+		await renderLock.WaitAsync(cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
+		try
 		{
-			lock (renderLock)
+			return await Task.Run(async () =>
 			{
-				if (!cancellationToken.IsCancellationRequested)
+				cancellationToken.ThrowIfCancellationRequested();
+				string phraseJson = Path.Combine(SingletonBase<PathManager>.Inst.CachePath, $"voc_phrase_{Guid.NewGuid():N}.json");
+				string pendingWav = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(targetWavPath)), $"voc_pending_{Guid.NewGuid():N}.wav");
+				Directory.CreateDirectory(Path.GetDirectoryName(phraseJson));
+				try
 				{
-					string text = Path.Combine(SingletonBase<PathManager>.Inst.CachePath, $"voc_phrase_{Guid.NewGuid():N}.json");
-					try
+					string text = new string[3]
 					{
-						string dataPath = SingletonBase<PathManager>.Inst.DataPath;
-						string text2 = Path.Combine(dataPath, "V6", "dotnet", "dotnet.exe");
-						if (!File.Exists(text2))
+						StudioEngineSettings.V6Path,
+						Path.Combine(SingletonBase<PathManager>.Inst.DataPath, "V6"),
+						Path.Combine(AppContext.BaseDirectory, "V6")
+					}.FirstOrDefault((string root) => FindClassicDotnet(root) != null && File.Exists(Path.Combine(root, "host", "V6Renderer.dll")) && Directory.Exists(Path.Combine(root, "host", "runtime", "win-x64")));
+					if (text == null)
+					{
+						throw new DirectoryNotFoundException("Classic VOCALOID host kit missing. Set its folder in Settings → VOCALOID.");
+					}
+					string text2 = FindClassicDotnet(text);
+					string text3 = Path.Combine(text, "host", "V6Renderer.dll");
+					string text4 = Path.Combine(text, "host", "runtime", "win-x64");
+					string text5 = FindExpressionLibrary(job.EngineChoice, text);
+					if (text5 == null)
+					{
+						throw new DirectoryNotFoundException($"No VOCALOID {job.EngineChoice} expression library with expa2.ddb and expa2.ddi was found. Check Settings → VOCALOID.");
+					}
+					List<object> v6Controllers;
+					if (File.Exists(text2) && File.Exists(text3) && Directory.Exists(text4))
+					{
+						string bankId = ((job.SingerId.Length == 16 && job.SingerId.All(char.IsAsciiLetterOrDigit)) ? job.SingerId : ResolveBankId(job.SingerId, job.VoicebankPath));
+						EnsureVoicebankRegistered(bankId, job.VoicebankPath, job.VoiceColor);
+						List<object> list = new List<object>();
+						foreach (VocaloidNoteData note in job.Notes)
 						{
-							text2 = Path.Combine(AppContext.BaseDirectory, "V6", "dotnet", "dotnet.exe");
-						}
-						string text3 = Path.Combine(dataPath, "V6", "host", "V6Renderer.dll");
-						if (!File.Exists(text3))
-						{
-							text3 = Path.Combine(AppContext.BaseDirectory, "V6", "host", "V6Renderer.dll");
-						}
-						InlineArray5<string> buffer = default;
-						buffer[0] = dataPath;
-						buffer[1] = "V6";
-						buffer[2] = "host";
-						buffer[3] = "runtime";
-						buffer[4] = "win-x64";
-						string text4 = Path.Combine(buffer);
-						if (!Directory.Exists(text4))
-						{
-							InlineArray5<string> buffer2 = default;
-							buffer2[0] = AppContext.BaseDirectory;
-							buffer2[1] = "V6";
-							buffer2[2] = "host";
-							buffer2[3] = "runtime";
-							buffer2[4] = "win-x64";
-							text4 = Path.Combine(buffer2);
-						}
-						List<object> v6Controllers;
-						if (File.Exists(text2) && File.Exists(text3) && Directory.Exists(text4))
-						{
-							string text5 = ResolveBankId(job.SingerId, job.VoicebankPath);
-							EnsureVoicebankRegistered(text5, job.VoicebankPath);
-							List<object> list = new List<object>();
-							foreach (VocaloidNoteData note in job.Notes)
+							list.Add(new
 							{
-								list.Add(new
+								startTick = (long)note.PositionTick,
+								durationTick = (long)note.DurationTick,
+								pitch = note.Tone,
+								velocity = ((note.Velocity > 0) ? note.Velocity : 64),
+								lyric = ((!string.IsNullOrWhiteSpace(note.Lyric)) ? note.Lyric : "あ"),
+								phonemes = ((job.LanguageId == 1) ? NormalizeVocaloidDsePhonemes(note.Phoneme) : note.Phoneme),
+								languageId = job.LanguageId
+							});
+						}
+						v6Controllers = new List<object>();
+						AddController("Dynamics", job.DynamicsCurve);
+						AddController("Breathiness", job.BreathinessCurve);
+						AddController("Brightness", job.BrightnessCurve);
+						AddController("Clearness", job.ClearnessCurve);
+						AddController("Growl", job.GrowlCurve);
+						AddController("Character", job.GenderCurve, -64, 63);
+						float[] pitch = null;
+						long[] pitchTicks = null;
+						double pitchIntervalMs = 0.0;
+						if (job.Version >= 6)
+						{
+							pitch = job.Pitches;
+							pitchTicks = job.PitchTicks;
+							pitchIntervalMs = job.PitchIntervalMs;
+						}
+						else if (job.Pitches != null && job.Pitches.Length != 0 && job.PitchTicks != null && job.PitchTicks.Length == job.Pitches.Length && job.Notes.Count > 0)
+						{
+							v6Controllers.Add(new
+							{
+								name = "PitchBendSens",
+								events = new List<object>
 								{
-									startTick = (long)note.PositionTick,
-									durationTick = (long)note.DurationTick,
-									pitch = note.Tone,
-									velocity = ((note.Velocity > 0) ? note.Velocity : 64),
-									lyric = ((!string.IsNullOrWhiteSpace(note.Lyric)) ? note.Lyric : "あ"),
-									phonemes = NormalizeVocaloidDsePhonemes((!string.IsNullOrWhiteSpace(note.Phoneme)) ? note.Phoneme : "a"),
-									languageId = job.LanguageId
+									new
+									{
+										tick = 0L,
+										value = 24
+									}
+								}
+							});
+							List<VocaloidNoteData> list2 = job.Notes.OrderBy((VocaloidNoteData n) => n.PositionTick).ToList();
+							List<object> list3 = new List<object>();
+							long num = -1L;
+							int num2 = 0;
+							for (int num3 = 0; num3 < job.Pitches.Length; num3++)
+							{
+								long num4 = job.PitchTicks[num3];
+								float num5 = job.Pitches[num3];
+								for (; num2 + 1 < list2.Count && num4 >= list2[num2 + 1].PositionTick; num2++)
+								{
+								}
+								int tone = list2[num2].Tone;
+								if (num4 < list2[num2].PositionTick && num2 > 0)
+								{
+									long num6 = list2[num2 - 1].PositionTick + list2[num2 - 1].DurationTick;
+									long num7 = list2[num2].PositionTick;
+									if (num4 < (num6 + num7) / 2)
+									{
+										tone = list2[num2 - 1].Tone;
+									}
+								}
+								int value = (int)Math.Clamp(Math.Round((double)(num5 - (float)tone * 100f) * 3.412916666666667, MidpointRounding.AwayFromZero), -8192.0, 8191.0);
+								if (num4 <= num)
+								{
+									num4 = num + 1;
+								}
+								num = num4;
+								list3.Add(new
+								{
+									tick = num4,
+									value = value
 								});
 							}
-							v6Controllers = new List<object>();
-							AddController("Dynamics", job.DynamicsCurve);
-							AddController("Breathiness", job.BreathinessCurve);
-							AddController("Brightness", job.BrightnessCurve);
-							AddController("Clearness", job.ClearnessCurve);
-							AddController("Growl", job.GrowlCurve);
-							AddController("XSynth", job.CrossSynthCurve);
-							AddController("Character", job.GenderCurve, -64, 63);
-							float[] pitch = null;
-							long[] pitchTicks = null;
-							double pitchIntervalMs = 0.0;
-							if (job.Version >= 6)
-							{
-								pitch = job.Pitches;
-								pitchTicks = job.PitchTicks;
-								pitchIntervalMs = job.PitchIntervalMs;
-							}
-							else if (job.Pitches != null && job.Pitches.Length != 0 && job.PitchTicks != null && job.PitchTicks.Length == job.Pitches.Length && job.Notes.Count > 0)
+							if (list3.Count > 0)
 							{
 								v6Controllers.Add(new
 								{
-									name = "PitchBendSens",
-									events = new List<object>
-									{
-										new
-										{
-											tick = 0L,
-											value = 24
-										}
-									}
+									name = "PitchBend",
+									events = list3
 								});
-								List<VocaloidNoteData> list2 = job.Notes.OrderBy((VocaloidNoteData n) => n.PositionTick).ToList();
-								List<object> list3 = new List<object>();
-								long num = -1L;
-								int num2 = 0;
-								for (int num3 = 0; num3 < job.Pitches.Length; num3++)
-								{
-									long num4 = job.PitchTicks[num3];
-									float num5 = job.Pitches[num3];
-									for (; num2 + 1 < list2.Count && num4 >= list2[num2 + 1].PositionTick; num2++)
-									{
-									}
-									int tone = list2[num2].Tone;
-									if (num4 < list2[num2].PositionTick && num2 > 0)
-									{
-										long num6 = list2[num2 - 1].PositionTick + list2[num2 - 1].DurationTick;
-										long num7 = list2[num2].PositionTick;
-										if (num4 < (num6 + num7) / 2)
-										{
-											tone = list2[num2 - 1].Tone;
-										}
-									}
-									int value = (int)Math.Clamp(Math.Round((double)(num5 - (float)tone * 100f) * 3.412916666666667, MidpointRounding.AwayFromZero), -8192.0, 8191.0);
-									if (num4 <= num)
-									{
-										num4 = num + 1;
-									}
-									num = num4;
-									list3.Add(new
-									{
-										tick = num4,
-										value = value
-									});
-								}
-								if (list3.Count > 0)
-								{
-									v6Controllers.Add(new
-									{
-										name = "PitchBend",
-										events = list3
-									});
-								}
-							}
-							var value2 = new
-							{
-								tempoBpm = ((job.Tempo > 0.0) ? job.Tempo : 120.0),
-								languageId = job.LanguageId,
-								notes = list,
-								pitch = pitch,
-								pitchTicks = pitchTicks,
-								pitchIntervalMs = pitchIntervalMs,
-								controllers = ((v6Controllers.Count > 0) ? v6Controllers : null)
-							};
-							File.WriteAllText(text, JsonSerializer.Serialize(value2));
-							using Process process = Process.Start(new ProcessStartInfo
-							{
-								FileName = text2,
-								Arguments = $"\"{text3}\" --render --bank-id \"{text5}\" --native-dir \"{text4}\" --phrase \"{text}\" --output \"{targetWavPath}\"",
-								WorkingDirectory = (Path.GetDirectoryName(text3) ?? AppContext.BaseDirectory),
-								UseShellExecute = false,
-								RedirectStandardOutput = true,
-								RedirectStandardError = true,
-								CreateNoWindow = true
-							});
-							if (process != null)
-							{
-								string value3 = process.StandardOutput.ReadToEnd();
-								string value4 = process.StandardError.ReadToEnd();
-								process.WaitForExit(30000);
-								if (process.ExitCode != 0 || !File.Exists(targetWavPath) || new FileInfo(targetWavPath).Length <= 1000)
-								{
-									throw new InvalidDataException($"VOCALOID host exited with code {process.ExitCode}: {value4}\n{value3}");
-								}
-								Log.Information("[Vocaloid] Real Yamaha DSE render succeeded for " + text5 + " -> " + targetWavPath);
-								return true;
 							}
 						}
-						string text6 = FindBridgeExecutable();
-						if (!string.IsNullOrEmpty(text6) && File.Exists(text6))
+						var value2 = new
 						{
-							using Process process2 = Process.Start(new ProcessStartInfo
-							{
-								FileName = text6,
-								Arguments = $"--job \"{text}\" --output \"{targetWavPath}\"",
-								WorkingDirectory = (Path.GetDirectoryName(text6) ?? AppContext.BaseDirectory),
-								UseShellExecute = false,
-								RedirectStandardOutput = true,
-								RedirectStandardError = true,
-								CreateNoWindow = true
-							});
-							if (process2 != null)
-							{
-								process2.WaitForExit(30000);
-								if (File.Exists(targetWavPath) && new FileInfo(targetWavPath).Length > 1000)
-								{
-									return true;
-								}
-							}
-						}
-						throw new InvalidDataException("VOCALOID host is unavailable or did not produce audio for " + job.SingerId + ".");
-						void AddController(string name, List<VocaloidCurvePoint> curve, int min = 0, int max = 127)
+							tempoBpm = ((job.Tempo > 0.0) ? job.Tempo : 120.0),
+							languageId = job.LanguageId,
+							notes = list,
+							pitch = pitch,
+							pitchTicks = pitchTicks,
+							pitchIntervalMs = pitchIntervalMs,
+							controllers = ((v6Controllers.Count > 0) ? v6Controllers : null)
+						};
+						File.WriteAllText(phraseJson, JsonSerializer.Serialize(value2));
+						ProcessStartInfo processStartInfo = new ProcessStartInfo
 						{
-							if (curve != null && curve.Count != 0)
-							{
-								List<object> list4 = new List<object>();
-								long num8 = -1L;
-								foreach (VocaloidCurvePoint item in curve)
-								{
-									long num9 = (long)Math.Round(item.TimeMs * 0.96, MidpointRounding.AwayFromZero);
-									if (num9 <= num8)
-									{
-										num9 = num8 + 1;
-									}
-									list4.Add(new
-									{
-										tick = num9,
-										value = (int)Math.Clamp(item.Value, min, max)
-									});
-									num8 = num9;
-								}
-								if (list4.Count > 0)
-								{
-									v6Controllers.Add(new
-									{
-										name = name,
-										events = list4
-									});
-								}
-							}
+							FileName = text2,
+							WorkingDirectory = (Path.GetDirectoryName(text3) ?? AppContext.BaseDirectory),
+							UseShellExecute = false,
+							RedirectStandardOutput = true,
+							RedirectStandardError = true,
+							CreateNoWindow = true
+						};
+						string[] array = new string[10] { text3, "--render", "--bank-id", bankId, "--native-dir", text4, "--phrase", phraseJson, "--output", pendingWav };
+						foreach (string item in array)
+						{
+							processStartInfo.ArgumentList.Add(item);
 						}
+						if (text5 != null)
+						{
+							processStartInfo.ArgumentList.Add("--expression-library");
+							processStartInfo.ArgumentList.Add(text5);
+						}
+						await RunRenderHostAsync(processStartInfo, pendingWav, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
+						cancellationToken.ThrowIfCancellationRequested();
+						File.Move(pendingWav, targetWavPath, overwrite: true);
+						Log.Information<string, string>("[Vocaloid] Rendered bank {BankId} to {Path}", bankId, targetWavPath);
+						return true;
 					}
-					catch (Exception ex)
+					throw new InvalidDataException("VOCALOID host is unavailable for " + job.SingerId + ".");
+					void AddController(string name, List<VocaloidCurvePoint> curve, int min = 0, int max = 127)
 					{
-						Log.Error(ex, "Failed to render Vocaloid phrase via DSE host.");
-						throw;
-					}
-					finally
-					{
-						if (File.Exists(text))
+						if (curve != null && curve.Count != 0)
 						{
-							try
+							List<object> list4 = new List<object>();
+							long num9 = -1L;
+							foreach (VocaloidCurvePoint item2 in curve)
 							{
-								File.Delete(text);
+								long num10 = (long)Math.Round(item2.TimeMs * 0.96, MidpointRounding.AwayFromZero);
+								if (num10 <= num9)
+								{
+									num10 = num9 + 1;
+								}
+								list4.Add(new
+								{
+									tick = num10,
+									value = (int)Math.Clamp(item2.Value, min, max)
+								});
+								num9 = num10;
 							}
-							catch
+							if (list4.Count > 0)
 							{
+								v6Controllers.Add(new
+								{
+									name = name,
+									events = list4
+								});
 							}
 						}
 					}
 				}
-				return false;
-			}
-		}, cancellationToken);
+				catch (Exception ex) when (!(ex is OperationCanceledException))
+				{
+					Log.Error(ex, "Failed to render Vocaloid phrase via DSE host.");
+					throw;
+				}
+				finally
+				{
+					string[] array = new string[2] { phraseJson, pendingWav };
+					foreach (string path in array)
+					{
+						try
+						{
+							File.Delete(path);
+						}
+						catch (IOException)
+						{
+						}
+						catch (UnauthorizedAccessException)
+						{
+						}
+					}
+				}
+			}, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
+		}
+		finally
+		{
+			renderLock.Release();
+		}
 	}
 
-	private static string FindBridgeExecutable()
+	internal static string? FindExpressionLibrary(VocaloidEngineChoice choice, string kit, string? v7Directory = null)
 	{
-		if (!string.IsNullOrEmpty(VocaloidConfig.Inst.BridgePath) && File.Exists(VocaloidConfig.Inst.BridgePath))
+		if (v7Directory == null)
 		{
-			return VocaloidConfig.Inst.BridgePath;
+			v7Directory = StudioEngineSettings.V7Path;
 		}
-		string text = Path.Combine(SingletonBase<PathManager>.Inst.RootPath, "tools", "VocaloidBridge", "VocaloidBridge.exe");
-		if (File.Exists(text))
+		string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles);
+		IEnumerable<string> enumerable = new string[2]
 		{
-			return text;
-		}
-		string text2 = Path.Combine(SingletonBase<PathManager>.Inst.DataPath, "VocaloidBridge.exe");
-		if (File.Exists(text2))
+			Path.Combine(kit, "Explib"),
+			Path.Combine(folderPath, "VOCALOID6", "Explib")
+		};
+		IEnumerable<string> enumerable2 = new string[3]
 		{
-			return text2;
+			Path.Combine(v7Directory, "Explib"),
+			Path.Combine(v7Directory, "..", "Explib"),
+			Path.Combine(folderPath, "VOCALOID7", "Explib")
+		};
+		return (choice switch
+		{
+			VocaloidEngineChoice.V6 => enumerable, 
+			VocaloidEngineChoice.V7 => enumerable2, 
+			_ => enumerable.Concat(enumerable2), 
+		}).Where(Path.IsPathFullyQualified).Select(Path.GetFullPath).FirstOrDefault((string path) => File.Exists(Path.Combine(path, "expa2.ddb")) && File.Exists(Path.Combine(path, "expa2.ddi")));
+	}
+
+	private static async Task RunRenderHostAsync(ProcessStartInfo startInfo, string output, CancellationToken token)
+	{
+		using Process process = Process.Start(startInfo) ?? throw new InvalidOperationException("Could not start the VOCALOID host.");
+		Task<string> stdout = process.StandardOutput.ReadToEndAsync();
+		Task<string> stderr = process.StandardError.ReadToEndAsync();
+		using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+		deadline.CancelAfter(TimeSpan.FromSeconds(60L));
+		try
+		{
+			await process.WaitForExitAsync(deadline.Token).ConfigureAwait(continueOnCapturedContext: false);
+			InlineArray2<Task<string>> buffer = default;
+			buffer[0] = stdout;
+			buffer[1] = stderr;
+			await Task.WhenAll<string>(buffer).WaitAsync(deadline.Token).ConfigureAwait(continueOnCapturedContext: false);
 		}
-		return string.Empty;
+		catch (OperationCanceledException)
+		{
+			try
+			{
+				if (!process.HasExited)
+				{
+					process.Kill(entireProcessTree: true);
+				}
+			}
+			catch (InvalidOperationException)
+			{
+			}
+			token.ThrowIfCancellationRequested();
+			throw new TimeoutException("VOCALOID host did not finish within 60 seconds.");
+		}
+		token.ThrowIfCancellationRequested();
+		if (process.ExitCode != 0)
+		{
+			object arg = process.ExitCode;
+			throw new InvalidDataException($"VOCALOID host exited with code {arg}: {await stderr}\n{await stdout}");
+		}
+		WaveFileReader val = new WaveFileReader(output);
+		try
+		{
+			if (val.SampleCount == 0L)
+			{
+				throw new InvalidDataException("VOCALOID host returned an empty WAV.");
+			}
+		}
+		finally
+		{
+			((IDisposable)val)?.Dispose();
+		}
 	}
 }

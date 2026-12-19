@@ -110,11 +110,18 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 new("builtin:diffsinger", USingerType.DiffSinger, "DiffSinger", [Renderers.DIFFSINGER], Renderers.DIFFSINGER),
                 new("builtin:voicevox", USingerType.Voicevox, "VOICEVOX", [Renderers.VOICEVOX], Renderers.VOICEVOX),
                 new("builtin:neutrino", USingerType.Neutrino, "NEUTRINO", [Renderers.NEUTRINO], Renderers.NEUTRINO),
+                new("builtin:opensv", OpenUtau.Core.EngineSingerTypes.OpenSv, "OpenSV", [Renderers.OPENSV], Renderers.OPENSV),
+                new("builtin:openov", OpenUtau.Core.EngineSingerTypes.OpenOv, "OpenOV", [Renderers.OPENOV], Renderers.OPENOV),
+                new("builtin:synthv-std", OpenUtau.Core.EngineSingerTypes.SynthVStd, "SynthV STD", [Renderers.SYNTHV_STD], Renderers.SYNTHV_STD),
+                new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID], Renderers.VOCALOID),
+                new("builtin:vocaloid6", OpenUtau.Core.EngineSingerTypes.V6, "VOCALOID6",
+                    [Renderers.VOCALOID6, Renderers.VOCALOID6_EXP, Renderers.VOCALOID6_EXP2, Renderers.VOCALOID6_LOCAL, Renderers.VOCALOID6_EXP2_LOCAL], Renderers.VOCALOID6),
+                new("builtin:vocaloid7", OpenUtau.Core.EngineSingerTypes.V7, "VOCALOID7", [Renderers.VOCALOID7], Renderers.VOCALOID7),
             ];
             RegisteredSingerType[] types = descriptors.Select(descriptor => new RegisteredSingerType("opum.builtin", descriptor)).ToArray();
             return new(
                 ImmutableDictionary<string, SingerPluginDescriptor>.Empty.WithComparers(StringComparer.Ordinal)
-                    .Add("opum.builtin", new("opum.builtin", "OpenUtau Mobile")),
+                    .Add("opum.builtin", new("opum.builtin", "Formatrix X Studio (FX)")),
                 types.ToImmutableDictionary(type => type.Descriptor.Id, StringComparer.Ordinal),
                 types.ToImmutableDictionary(type => type.Descriptor.BridgeValue),
                 ImmutableDictionary<string, RegisteredSingerProvider>.Empty.WithComparers(StringComparer.Ordinal),

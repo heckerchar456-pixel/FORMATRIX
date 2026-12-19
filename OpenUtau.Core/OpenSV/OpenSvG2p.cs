@@ -7,6 +7,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using OpenUtau.Api;
 using OpenUtau.Core.G2p;
+using OpenUtau.Core.V6.Synthesis;
+using OpenUtau.Core.Vocaloid;
 using Pinyin;
 using WanaKanaNet;
 
@@ -44,7 +46,15 @@ public static class OpenSvG2p
 		string[] array;
 		if (!string.IsNullOrWhiteSpace(hint))
 		{
-			array = hint.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+			array = hint.Trim().Trim(new char[2] { '[', ']' }).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+			if (language == "english")
+			{
+				array = array.SelectMany((string phone) =>
+				{
+					string text3 = Normalize(phone, language);
+					return (!readOnlyDictionary.ContainsKey(text3)) ? PhonemeConversion.ToArpabet(phone) : new string[1] { text3 };
+				}).ToArray();
+			}
 		}
 		else
 		{
@@ -101,7 +111,7 @@ public static class OpenSvG2p
 						{
 							lock (Gate)
 							{
-								array = ((language == "japanese") ? Japanese(lyric) : Provider(language).Query(lyric)) ?? throw new InvalidDataException($"Cannot pronounce '{lyric}' in {language}; enter a phonetic hint");
+								array = ((language == "japanese") ? Japanese(lyric) : ((language == "english") ? VocaloidEnglishG2p.QueryEnglishText(lyric) : Provider(language).Query(lyric))) ?? throw new InvalidDataException($"Cannot pronounce '{lyric}' in {language}; enter a phonetic hint");
 							}
 							array = array.Select((string p) => Normalize(p, language)).ToArray();
 						}

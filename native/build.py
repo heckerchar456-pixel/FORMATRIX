@@ -167,10 +167,43 @@ toolchain(name = "toolchain", toolchain = ":cc",
     write_changed(stage / 'sdk_toolchain/BUILD.bazel', config.encode())
 
 
+def build_cmake(settings, request):
+    """使用 CMake 构建 OpenSV+，输出文件名与 MSBuild 参数中的 NativeFileName 一致。"""
+    rid = settings['RuntimeIdentifier']
+    target_os, _, arch = rid.partition('-')
+    source = HERE / 'opensv'
+    build_dir = ROOT / 'artifacts' / 'opensv-build' / rid
+    options = ['-DCMAKE_BUILD_TYPE=Release', '-DOPENSV_BUILD_CLI=OFF']
+    if target_os == 'win':
+        options += ['-A', {'x64': 'x64', 'x86': 'Win32', 'arm64': 'ARM64'}[arch]]
+    elif target_os == 'osx':
+        options += ['-DCMAKE_OSX_ARCHITECTURES=' + {'x64': 'x86_64', 'arm64': 'arm64'}[arch]]
+        if settings['SupportedOSPlatformVersion']:
+            options.append('-DCMAKE_OSX_DEPLOYMENT_TARGET=' + settings['SupportedOSPlatformVersion'])
+    elif target_os == 'android':
+        ndk = Path(settings['AndroidNdkDirectory']).resolve()
+        abi = {'arm64': 'arm64-v8a', 'arm': 'armeabi-v7a', 'x64': 'x86_64'}[arch]
+        options += ['-DCMAKE_TOOLCHAIN_FILE=' + (ndk / 'build/cmake/android.toolchain.cmake').as_posix(),
+                    '-DANDROID_ABI=' + abi, '-DANDROID_STL=c++_static']
+        if settings['SupportedOSPlatformVersion']:
+            options.append('-DANDROID_PLATFORM=android-' + str(int(float(settings['SupportedOSPlatformVersion']))))
+    cmake = shutil.which('cmake')
+    subprocess.run([cmake, '-S', str(source), '-B', str(build_dir), *options], check=True)
+    subprocess.run([cmake, '--build', str(build_dir), '--config', 'Release', '--target', 'opensv_native', '--parallel'], check=True)
+    filename = settings['NativeFileName']
+    # 多配置生成器把产物放在 Release 子目录；其余平台的无版本文件名是指向带版本文件的符号链接。
+    output = build_dir / 'Release' / filename if target_os == 'win' else build_dir / filename
+    write_changed(request.parent / filename, output.resolve().read_bytes())
+    print(f'Native opensv {rid}: {request.parent / filename}', flush=True)
+
+
 def build(settings, request, run_tests, update_lock):
     """从统一参数构建一个库，直接安装 Bazel 的确定输出。"""
     library = settings['NativeLibrary']
     rid = settings['RuntimeIdentifier']
+    if library == 'opensv':
+        build_cmake(settings, request)
+        return
     build_root = ROOT / 'artifacts' / {'worldline': 'worldline-build', 'game': 'game-bazel-build'}[library]
     workspace = build_root / rid / 'workspace'
     stage_sources(library, workspace)

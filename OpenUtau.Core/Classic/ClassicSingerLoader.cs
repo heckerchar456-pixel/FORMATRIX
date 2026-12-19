@@ -16,6 +16,11 @@ namespace OpenUtau.Classic {
                 case USingerType.Neutrino:
                     return new Core.Neutrino.NeutrinoSinger(v) as USinger;
                 default:
+                    // VOCALOID6 音源与经典音源共用 character.txt，通过 v6.yaml 区分。
+                    var bankDir = System.IO.Path.GetDirectoryName(v.File);
+                    if (bankDir != null && System.IO.File.Exists(System.IO.Path.Combine(bankDir, "v6.yaml"))) {
+                        return new Core.V6.V6Singer(v) as USinger;
+                    }
                     return new ClassicSinger(v) as USinger;
             }
         }

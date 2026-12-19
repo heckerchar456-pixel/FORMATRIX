@@ -1,0 +1,2257 @@
+[
+  {
+    "name": "japanese-romaji-phones",
+    "phonemes": [
+      {
+        "name": "a",
+        "type": "vowel",
+        "token": "a"
+      },
+      {
+        "name": "i",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "u",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "e",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "o",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "N",
+        "type": "vowel",
+        "token": "N"
+      },
+      {
+        "name": "cl",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "t",
+        "type": "stop",
+        "token": "th"
+      },
+      {
+        "name": "d",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "s",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "sh",
+        "type": "fricative",
+        "token": "s\\"
+      },
+      {
+        "name": "j",
+        "type": "affricate",
+        "token": "ts\\"
+      },
+      {
+        "name": "z",
+        "type": "affricate",
+        "token": "ts"
+      },
+      {
+        "name": "ts",
+        "type": "affricate",
+        "token": "tsh"
+      },
+      {
+        "name": "k",
+        "type": "stop",
+        "token": "kh"
+      },
+      {
+        "name": "kw",
+        "type": "stop",
+        "token": "ROM_kw"
+      },
+      {
+        "name": "g",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "gw",
+        "type": "stop",
+        "token": "ROM_gw"
+      },
+      {
+        "name": "h",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "b",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "p",
+        "type": "stop",
+        "token": "ph"
+      },
+      {
+        "name": "f",
+        "type": "fricative",
+        "token": "f"
+      },
+      {
+        "name": "ch",
+        "type": "affricate",
+        "token": "ts\\h"
+      },
+      {
+        "name": "ry",
+        "type": "liquid",
+        "token": "ROM_ry"
+      },
+      {
+        "name": "ky",
+        "type": "stop",
+        "token": "ROM_ky"
+      },
+      {
+        "name": "py",
+        "type": "stop",
+        "token": "ROM_py"
+      },
+      {
+        "name": "dy",
+        "type": "stop",
+        "token": "ROM_dy"
+      },
+      {
+        "name": "ty",
+        "type": "stop",
+        "token": "ROM_ty"
+      },
+      {
+        "name": "ny",
+        "type": "nasal",
+        "token": "ROM_ny"
+      },
+      {
+        "name": "hy",
+        "type": "aspirate",
+        "token": "ROM_hy"
+      },
+      {
+        "name": "my",
+        "type": "nasal",
+        "token": "ROM_my"
+      },
+      {
+        "name": "gy",
+        "type": "stop",
+        "token": "ROM_gy"
+      },
+      {
+        "name": "by",
+        "type": "stop",
+        "token": "ROM_by"
+      },
+      {
+        "name": "n",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": "m",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "r",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "w",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "v",
+        "type": "semivowel",
+        "token": "ARP_v"
+      },
+      {
+        "name": "y",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "pau",
+        "type": "silence",
+        "token": "pau"
+      },
+      {
+        "name": "sil",
+        "type": "silence",
+        "token": "sil"
+      },
+      {
+        "name": "br",
+        "type": "breath",
+        "token": "br"
+      }
+    ]
+  },
+  {
+    "name": "mandarin-xsampa-phones",
+    "phonemes": [
+      {
+        "name": "a",
+        "type": "vowel",
+        "token": "a"
+      },
+      {
+        "name": "A",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "o",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "@",
+        "type": "vowel",
+        "token": "@"
+      },
+      {
+        "name": "e",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "7",
+        "type": "vowel",
+        "token": "7"
+      },
+      {
+        "name": "U",
+        "type": "vowel",
+        "token": "U"
+      },
+      {
+        "name": "u",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "i",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "i\\",
+        "type": "vowel",
+        "token": "i\\"
+      },
+      {
+        "name": "i`",
+        "type": "vowel",
+        "token": "i`"
+      },
+      {
+        "name": "y",
+        "type": "vowel",
+        "token": "y"
+      },
+      {
+        "name": "AU",
+        "type": "diphthong",
+        "token": "AU"
+      },
+      {
+        "name": "@U",
+        "type": "diphthong",
+        "token": "@U"
+      },
+      {
+        "name": "ia",
+        "type": "diphthong",
+        "token": "ia"
+      },
+      {
+        "name": "iA",
+        "type": "diphthong",
+        "token": "iA"
+      },
+      {
+        "name": "iAU",
+        "type": "diphthong",
+        "token": "iAU"
+      },
+      {
+        "name": "ie",
+        "type": "diphthong",
+        "token": "ie"
+      },
+      {
+        "name": "iE",
+        "type": "diphthong",
+        "token": "iE"
+      },
+      {
+        "name": "iU",
+        "type": "diphthong",
+        "token": "iU"
+      },
+      {
+        "name": "i@U",
+        "type": "diphthong",
+        "token": "i@U"
+      },
+      {
+        "name": "y{",
+        "type": "diphthong",
+        "token": "y{"
+      },
+      {
+        "name": "yE",
+        "type": "diphthong",
+        "token": "yE"
+      },
+      {
+        "name": "ua",
+        "type": "diphthong",
+        "token": "ua"
+      },
+      {
+        "name": "uA",
+        "type": "diphthong",
+        "token": "uA"
+      },
+      {
+        "name": "u@",
+        "type": "diphthong",
+        "token": "u@"
+      },
+      {
+        "name": "ue",
+        "type": "diphthong",
+        "token": "ue"
+      },
+      {
+        "name": "uo",
+        "type": "diphthong",
+        "token": "uo"
+      },
+      {
+        "name": ":\\i",
+        "type": "coda",
+        "token": ":\\i"
+      },
+      {
+        "name": "r\\`",
+        "type": "coda",
+        "token": "r\\`"
+      },
+      {
+        "name": ":n",
+        "type": "coda",
+        "token": ":n"
+      },
+      {
+        "name": "N",
+        "type": "coda",
+        "token": "N"
+      },
+      {
+        "name": "p",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "ph",
+        "type": "stop",
+        "token": "ph"
+      },
+      {
+        "name": "t",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "th",
+        "type": "stop",
+        "token": "th"
+      },
+      {
+        "name": "k",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "kh",
+        "type": "stop",
+        "token": "kh"
+      },
+      {
+        "name": "ts\\",
+        "type": "affricate",
+        "token": "ts\\"
+      },
+      {
+        "name": "ts",
+        "type": "affricate",
+        "token": "ts"
+      },
+      {
+        "name": "tsh",
+        "type": "affricate",
+        "token": "tsh"
+      },
+      {
+        "name": "ts`",
+        "type": "affricate",
+        "token": "ts`"
+      },
+      {
+        "name": "ts`h",
+        "type": "affricate",
+        "token": "ts`h"
+      },
+      {
+        "name": "x",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "f",
+        "type": "fricative",
+        "token": "f"
+      },
+      {
+        "name": "s",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "s`",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "ts\\h",
+        "type": "fricative",
+        "token": "ts\\h"
+      },
+      {
+        "name": "s\\",
+        "type": "fricative",
+        "token": "s\\"
+      },
+      {
+        "name": "m",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "n",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": "l",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "z`",
+        "type": "semivowel",
+        "token": "z`"
+      },
+      {
+        "name": "w",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "j",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "pau",
+        "type": "silence",
+        "token": "pau"
+      },
+      {
+        "name": "sil",
+        "type": "silence",
+        "token": "sil"
+      },
+      {
+        "name": "cl",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "br",
+        "type": "breath",
+        "token": "br"
+      }
+    ]
+  },
+  {
+    "name": "english-arpabet-phones",
+    "phonemes": [
+      {
+        "name": "aa",
+        "type": "vowel",
+        "token": "a"
+      },
+      {
+        "name": "ae",
+        "type": "vowel",
+        "token": "ARP_ae"
+      },
+      {
+        "name": "ah",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "ao",
+        "type": "vowel",
+        "token": "ARP_ao"
+      },
+      {
+        "name": "aw",
+        "type": "diphthong",
+        "token": "AU"
+      },
+      {
+        "name": "ax",
+        "type": "vowel",
+        "token": "ARP_ax"
+      },
+      {
+        "name": "ay",
+        "type": "diphthong",
+        "token": "ARP_ay"
+      },
+      {
+        "name": "b",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "ch",
+        "type": "affricate",
+        "token": "ts`h"
+      },
+      {
+        "name": "d",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "dx",
+        "type": "stop",
+        "token": "ARP_dx"
+      },
+      {
+        "name": "dr",
+        "type": "affricate",
+        "token": "ARP_dr"
+      },
+      {
+        "name": "dw",
+        "type": "affricate",
+        "token": "ARP_dw"
+      },
+      {
+        "name": "dh",
+        "type": "fricative",
+        "token": "ARP_dh"
+      },
+      {
+        "name": "eh",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "er",
+        "type": "vowel",
+        "token": "ARP_er"
+      },
+      {
+        "name": "ey",
+        "type": "diphthong",
+        "token": "ARP_ey"
+      },
+      {
+        "name": "f",
+        "type": "fricative",
+        "token": "f"
+      },
+      {
+        "name": "g",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "hh",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "ih",
+        "type": "vowel",
+        "token": "ARP_ih"
+      },
+      {
+        "name": "iy",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "jh",
+        "type": "affricate",
+        "token": "ts`"
+      },
+      {
+        "name": "k",
+        "type": "stop",
+        "token": "kh"
+      },
+      {
+        "name": "l",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "m",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "n",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": "ng",
+        "type": "nasal",
+        "token": "N"
+      },
+      {
+        "name": "ow",
+        "type": "diphthong",
+        "token": "@U"
+      },
+      {
+        "name": "oy",
+        "type": "diphthong",
+        "token": "ARP_oy"
+      },
+      {
+        "name": "p",
+        "type": "stop",
+        "token": "ph"
+      },
+      {
+        "name": "q",
+        "type": "stop",
+        "token": "ARP_q"
+      },
+      {
+        "name": "r",
+        "type": "semivowel",
+        "token": "z`"
+      },
+      {
+        "name": "s",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "sh",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "t",
+        "type": "stop",
+        "token": "th"
+      },
+      {
+        "name": "tr",
+        "type": "affricate",
+        "token": "ARP_tr"
+      },
+      {
+        "name": "tw",
+        "type": "affricate",
+        "token": "ARP_tw"
+      },
+      {
+        "name": "th",
+        "type": "fricative",
+        "token": "ARP_th"
+      },
+      {
+        "name": "uh",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "uw",
+        "type": "vowel",
+        "token": "y"
+      },
+      {
+        "name": "v",
+        "type": "fricative",
+        "token": "ARP_v"
+      },
+      {
+        "name": "w",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "y",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "z",
+        "type": "fricative",
+        "token": "ts"
+      },
+      {
+        "name": "zh",
+        "type": "fricative",
+        "token": "ARP_zh"
+      },
+      {
+        "name": "pau",
+        "type": "silence",
+        "token": "pau"
+      },
+      {
+        "name": "sil",
+        "type": "silence",
+        "token": "sil"
+      },
+      {
+        "name": "cl",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "br",
+        "type": "breath",
+        "token": "br"
+      }
+    ]
+  },
+  {
+    "name": "cantonese-xsampa-phones",
+    "phonemes": [
+      {
+        "name": "a",
+        "type": "vowel",
+        "token": "a"
+      },
+      {
+        "name": "&",
+        "type": "vowel",
+        "token": "9"
+      },
+      {
+        "name": "A",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "Q",
+        "type": "vowel",
+        "token": "ARP_ao"
+      },
+      {
+        "name": "{",
+        "type": "vowel",
+        "token": "ARP_ae"
+      },
+      {
+        "name": "6",
+        "type": "vowel",
+        "token": "6"
+      },
+      {
+        "name": "E",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "9",
+        "type": "vowel",
+        "token": "9"
+      },
+      {
+        "name": "3",
+        "type": "vowel",
+        "token": "@"
+      },
+      {
+        "name": "V",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "O",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "8",
+        "type": "vowel",
+        "token": "8"
+      },
+      {
+        "name": "e",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "2",
+        "type": "vowel",
+        "token": "8"
+      },
+      {
+        "name": "@",
+        "type": "vowel",
+        "token": "ARP_ax"
+      },
+      {
+        "name": "7",
+        "type": "vowel",
+        "token": "7"
+      },
+      {
+        "name": "o",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "I",
+        "type": "vowel",
+        "token": "ARP_ih"
+      },
+      {
+        "name": "U",
+        "type": "vowel",
+        "token": "U"
+      },
+      {
+        "name": "i",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "y",
+        "type": "vowel",
+        "token": "y"
+      },
+      {
+        "name": "1",
+        "type": "vowel",
+        "token": "ARP_ih"
+      },
+      {
+        "name": "}",
+        "type": "vowel",
+        "token": "i\\"
+      },
+      {
+        "name": "M",
+        "type": "vowel",
+        "token": "i\\"
+      },
+      {
+        "name": "u",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "3`",
+        "type": "vowel",
+        "token": "ARP_er"
+      },
+      {
+        "name": "i`",
+        "type": "vowel",
+        "token": "i`"
+      },
+      {
+        "name": "N=",
+        "type": "vowel",
+        "token": "N"
+      },
+      {
+        "name": "m=",
+        "type": "vowel",
+        "token": "m"
+      },
+      {
+        "name": "au",
+        "type": "diphthong",
+        "token": "AU"
+      },
+      {
+        "name": "ai",
+        "type": "diphthong",
+        "token": "ARP_ay"
+      },
+      {
+        "name": "ei",
+        "type": "diphthong",
+        "token": "ARP_ey"
+      },
+      {
+        "name": "ou",
+        "type": "diphthong",
+        "token": "@U"
+      },
+      {
+        "name": "@u",
+        "type": "diphthong",
+        "token": "@U"
+      },
+      {
+        "name": "oi",
+        "type": "diphthong",
+        "token": "ARP_oy"
+      },
+      {
+        "name": "ia",
+        "type": "diphthong",
+        "token": "ia"
+      },
+      {
+        "name": "ie",
+        "type": "diphthong",
+        "token": "ie"
+      },
+      {
+        "name": "iu",
+        "type": "diphthong",
+        "token": "iU"
+      },
+      {
+        "name": ":i",
+        "type": "coda",
+        "token": ":\\i"
+      },
+      {
+        "name": ":u",
+        "type": "coda",
+        "token": ":u"
+      },
+      {
+        "name": "m",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": ":m",
+        "type": "coda",
+        "token": ":m"
+      },
+      {
+        "name": "F",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "n",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": ":n",
+        "type": "coda",
+        "token": ":n"
+      },
+      {
+        "name": "J",
+        "type": "nasal",
+        "token": "ROM_ny"
+      },
+      {
+        "name": "N",
+        "type": "nasal",
+        "token": "YUE_N"
+      },
+      {
+        "name": "N\\",
+        "type": "vowel",
+        "token": "N"
+      },
+      {
+        "name": ":N",
+        "type": "coda",
+        "token": "N"
+      },
+      {
+        "name": "p",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "ph",
+        "type": "stop",
+        "token": "ph"
+      },
+      {
+        "name": ":p_}",
+        "type": "coda",
+        "token": ":p_}"
+      },
+      {
+        "name": "b",
+        "type": "stop",
+        "token": "b"
+      },
+      {
+        "name": "t",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "th",
+        "type": "stop",
+        "token": "th"
+      },
+      {
+        "name": ":t_}",
+        "type": "coda",
+        "token": ":t_}"
+      },
+      {
+        "name": "d",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "k",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "kh",
+        "type": "stop",
+        "token": "kh"
+      },
+      {
+        "name": ":k_}",
+        "type": "coda",
+        "token": ":k_}"
+      },
+      {
+        "name": "g",
+        "type": "stop",
+        "token": "g"
+      },
+      {
+        "name": "?",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "p\\",
+        "type": "fricative",
+        "token": "B"
+      },
+      {
+        "name": "B",
+        "type": "stop",
+        "token": "B"
+      },
+      {
+        "name": "f",
+        "type": "fricative",
+        "token": "f"
+      },
+      {
+        "name": "v",
+        "type": "fricative",
+        "token": "ARP_v"
+      },
+      {
+        "name": "T",
+        "type": "fricative",
+        "token": "ARP_th"
+      },
+      {
+        "name": "D",
+        "type": "fricative",
+        "token": "ARP_dh"
+      },
+      {
+        "name": "s",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "z",
+        "type": "fricative",
+        "token": "ts"
+      },
+      {
+        "name": "S",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "Z",
+        "type": "fricative",
+        "token": "ARP_zh"
+      },
+      {
+        "name": "s`",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "z`",
+        "type": "semivowel",
+        "token": "z`"
+      },
+      {
+        "name": "C",
+        "type": "fricative",
+        "token": "ARP_th"
+      },
+      {
+        "name": "r\\`",
+        "type": "coda",
+        "token": "r\\`"
+      },
+      {
+        "name": "j",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "M\\",
+        "type": "semivowel",
+        "token": "i\\"
+      },
+      {
+        "name": "x",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "R",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "h",
+        "type": "fricative",
+        "token": "x"
+      },
+      {
+        "name": "r",
+        "type": "liquid",
+        "token": "r"
+      },
+      {
+        "name": "rr",
+        "type": "trill",
+        "token": "rr"
+      },
+      {
+        "name": "4",
+        "type": "liquid",
+        "token": "ARP_dx"
+      },
+      {
+        "name": "l",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "l\\",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "L",
+        "type": "semivowel",
+        "token": "ll"
+      },
+      {
+        "name": "w",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "H",
+        "type": "semivowel",
+        "token": "y"
+      },
+      {
+        "name": "s\\",
+        "type": "fricative",
+        "token": "s\\"
+      },
+      {
+        "name": "tsh",
+        "type": "affricate",
+        "token": "tsh"
+      },
+      {
+        "name": "ts",
+        "type": "affricate",
+        "token": "ts"
+      },
+      {
+        "name": "tSh",
+        "type": "affricate",
+        "token": "ts`h"
+      },
+      {
+        "name": "tS",
+        "type": "affricate",
+        "token": "ts`"
+      },
+      {
+        "name": "ts\\h",
+        "type": "affricate",
+        "token": "ts\\h"
+      },
+      {
+        "name": "ts\\",
+        "type": "affricate",
+        "token": "ts\\"
+      },
+      {
+        "name": "kw",
+        "type": "stop",
+        "token": "ROM_gw"
+      },
+      {
+        "name": "kwh",
+        "type": "stop",
+        "token": "ROM_kw"
+      },
+      {
+        "name": "tSw",
+        "type": "affricate",
+        "token": "ARP_tr"
+      },
+      {
+        "name": "dZw",
+        "type": "affricate",
+        "token": "ARP_dr"
+      },
+      {
+        "name": "l\\'",
+        "type": "liquid",
+        "token": "ROM_ry"
+      },
+      {
+        "name": "k'",
+        "type": "liquid",
+        "token": "ROM_ky"
+      },
+      {
+        "name": "p'",
+        "type": "stop",
+        "token": "ROM_py"
+      },
+      {
+        "name": "d'",
+        "type": "stop",
+        "token": "ROM_dy"
+      },
+      {
+        "name": "t'",
+        "type": "stop",
+        "token": "ROM_ty"
+      },
+      {
+        "name": "n'",
+        "type": "nasal",
+        "token": "ROM_ny"
+      },
+      {
+        "name": "h'",
+        "type": "aspirate",
+        "token": "ROM_hy"
+      },
+      {
+        "name": "m'",
+        "type": "nasal",
+        "token": "ROM_my"
+      },
+      {
+        "name": "g'",
+        "type": "stop",
+        "token": "ROM_gy"
+      },
+      {
+        "name": "b'",
+        "type": "stop",
+        "token": "ROM_by"
+      },
+      {
+        "name": "r'",
+        "type": "liquid",
+        "token": "ROM_ry"
+      },
+      {
+        "name": "pau",
+        "type": "silence",
+        "token": "pau"
+      },
+      {
+        "name": "sil",
+        "type": "silence",
+        "token": "sil"
+      },
+      {
+        "name": "cl",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "br",
+        "type": "breath",
+        "token": "br"
+      }
+    ]
+  },
+  {
+    "name": "spanish-xsampa-phones",
+    "phonemes": [
+      {
+        "name": "a.",
+        "type": "vowel",
+        "token": "a"
+      },
+      {
+        "name": "&.",
+        "type": "vowel",
+        "token": "9"
+      },
+      {
+        "name": "A.",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "Q.",
+        "type": "vowel",
+        "token": "ARP_ao"
+      },
+      {
+        "name": "{.",
+        "type": "vowel",
+        "token": "ARP_ae"
+      },
+      {
+        "name": "6.",
+        "type": "vowel",
+        "token": "6"
+      },
+      {
+        "name": "E.",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "9.",
+        "type": "vowel",
+        "token": "9"
+      },
+      {
+        "name": "3.",
+        "type": "vowel",
+        "token": "@"
+      },
+      {
+        "name": "V.",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "O.",
+        "type": "vowel",
+        "token": "ARP_ao"
+      },
+      {
+        "name": "8.",
+        "type": "vowel",
+        "token": "8"
+      },
+      {
+        "name": "e.",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "2.",
+        "type": "vowel",
+        "token": "8"
+      },
+      {
+        "name": "@.",
+        "type": "vowel",
+        "token": "ARP_ax"
+      },
+      {
+        "name": "7.",
+        "type": "vowel",
+        "token": "7"
+      },
+      {
+        "name": "o.",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "I.",
+        "type": "vowel",
+        "token": "ARP_ih"
+      },
+      {
+        "name": "U.",
+        "type": "vowel",
+        "token": "U"
+      },
+      {
+        "name": "i.",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "y.",
+        "type": "vowel",
+        "token": "y"
+      },
+      {
+        "name": "1.",
+        "type": "vowel",
+        "token": "ARP_ih"
+      },
+      {
+        "name": "}.",
+        "type": "vowel",
+        "token": "i\\"
+      },
+      {
+        "name": "M.",
+        "type": "vowel",
+        "token": "i\\"
+      },
+      {
+        "name": "u.",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "3`.",
+        "type": "vowel",
+        "token": "ARP_er"
+      },
+      {
+        "name": "i`.",
+        "type": "vowel",
+        "token": "i`"
+      },
+      {
+        "name": "N=.",
+        "type": "vowel",
+        "token": "N"
+      },
+      {
+        "name": "m=.",
+        "type": "vowel",
+        "token": "m"
+      },
+      {
+        "name": "au.",
+        "type": "diphthong",
+        "token": "AU"
+      },
+      {
+        "name": "ai.",
+        "type": "diphthong",
+        "token": "ARP_ay"
+      },
+      {
+        "name": "ei.",
+        "type": "diphthong",
+        "token": "ARP_ey"
+      },
+      {
+        "name": "ou.",
+        "type": "diphthong",
+        "token": "@U"
+      },
+      {
+        "name": "@u.",
+        "type": "diphthong",
+        "token": "@U"
+      },
+      {
+        "name": "oi.",
+        "type": "diphthong",
+        "token": "ARP_oy"
+      },
+      {
+        "name": "ia.",
+        "type": "diphthong",
+        "token": "ia"
+      },
+      {
+        "name": "ie.",
+        "type": "diphthong",
+        "token": "ie"
+      },
+      {
+        "name": "iu.",
+        "type": "diphthong",
+        "token": "iU"
+      },
+      {
+        "name": ":i.",
+        "type": "coda",
+        "token": ":\\i"
+      },
+      {
+        "name": ":u.",
+        "type": "coda",
+        "token": ":u"
+      },
+      {
+        "name": "m.",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": ":m.",
+        "type": "coda",
+        "token": ":m"
+      },
+      {
+        "name": "F.",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "n.",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": ":n.",
+        "type": "coda",
+        "token": ":n"
+      },
+      {
+        "name": "J.",
+        "type": "nasal",
+        "token": "ROM_ny"
+      },
+      {
+        "name": "N.",
+        "type": "nasal",
+        "token": "YUE_N"
+      },
+      {
+        "name": "N\\.",
+        "type": "vowel",
+        "token": "N"
+      },
+      {
+        "name": ":N.",
+        "type": "coda",
+        "token": "N"
+      },
+      {
+        "name": "p.",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "ph.",
+        "type": "stop",
+        "token": "ph"
+      },
+      {
+        "name": ":p.",
+        "type": "coda",
+        "token": ":p_}"
+      },
+      {
+        "name": "b.",
+        "type": "stop",
+        "token": "b"
+      },
+      {
+        "name": "t.",
+        "type": "stop",
+        "token": "th"
+      },
+      {
+        "name": "th.",
+        "type": "stop",
+        "token": "th"
+      },
+      {
+        "name": ":t.",
+        "type": "coda",
+        "token": ":t_}"
+      },
+      {
+        "name": "d.",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "k.",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "kh.",
+        "type": "stop",
+        "token": "kh"
+      },
+      {
+        "name": ":k.",
+        "type": "coda",
+        "token": ":k_}"
+      },
+      {
+        "name": "g.",
+        "type": "stop",
+        "token": "g"
+      },
+      {
+        "name": "?.",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "p\\.",
+        "type": "fricative",
+        "token": "B"
+      },
+      {
+        "name": "B.",
+        "type": "stop",
+        "token": "B"
+      },
+      {
+        "name": "f.",
+        "type": "fricative",
+        "token": "f"
+      },
+      {
+        "name": "v.",
+        "type": "fricative",
+        "token": "ARP_v"
+      },
+      {
+        "name": "T.",
+        "type": "fricative",
+        "token": "ARP_th"
+      },
+      {
+        "name": "D.",
+        "type": "fricative",
+        "token": "ARP_dh"
+      },
+      {
+        "name": "s.",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "z.",
+        "type": "fricative",
+        "token": "ts"
+      },
+      {
+        "name": "S.",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "Z.",
+        "type": "fricative",
+        "token": "ARP_zh"
+      },
+      {
+        "name": "s`.",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "z`.",
+        "type": "semivowel",
+        "token": "z`"
+      },
+      {
+        "name": "C.",
+        "type": "fricative",
+        "token": "ARP_th"
+      },
+      {
+        "name": "r\\`.",
+        "type": "coda",
+        "token": "r\\`"
+      },
+      {
+        "name": "j.",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "M\\.",
+        "type": "semivowel",
+        "token": "i\\"
+      },
+      {
+        "name": "x.",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "R.",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "h.",
+        "type": "aspirate",
+        "token": "x"
+      },
+      {
+        "name": "r.",
+        "type": "liquid",
+        "token": "r"
+      },
+      {
+        "name": "rr.",
+        "type": "trill",
+        "token": "rr"
+      },
+      {
+        "name": "4.",
+        "type": "liquid",
+        "token": "ARP_dx"
+      },
+      {
+        "name": "l.",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "l\\.",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "L.",
+        "type": "semivowel",
+        "token": "ll"
+      },
+      {
+        "name": "w.",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "H.",
+        "type": "semivowel",
+        "token": "y"
+      },
+      {
+        "name": "s\\.",
+        "type": "fricative",
+        "token": "s\\"
+      },
+      {
+        "name": "ts.",
+        "type": "affricate",
+        "token": "tsh"
+      },
+      {
+        "name": "dz.",
+        "type": "affricate",
+        "token": "ts"
+      },
+      {
+        "name": "tS.",
+        "type": "affricate",
+        "token": "ts`h"
+      },
+      {
+        "name": "dZ.",
+        "type": "affricate",
+        "token": "ts`"
+      },
+      {
+        "name": "ts\\.",
+        "type": "affricate",
+        "token": "ts\\h"
+      },
+      {
+        "name": "dz\\.",
+        "type": "affricate",
+        "token": "ts\\"
+      },
+      {
+        "name": "kw.",
+        "type": "stop",
+        "token": "ROM_gw"
+      },
+      {
+        "name": "kwh.",
+        "type": "stop",
+        "token": "ROM_kw"
+      },
+      {
+        "name": "tSw.",
+        "type": "affricate",
+        "token": "ARP_tr"
+      },
+      {
+        "name": "dZw.",
+        "type": "affricate",
+        "token": "ARP_dr"
+      },
+      {
+        "name": "l\\'.",
+        "type": "liquid",
+        "token": "ROM_ry"
+      },
+      {
+        "name": "k'.",
+        "type": "liquid",
+        "token": "ROM_ky"
+      },
+      {
+        "name": "p'.",
+        "type": "stop",
+        "token": "ROM_py"
+      },
+      {
+        "name": "d'.",
+        "type": "stop",
+        "token": "ROM_dy"
+      },
+      {
+        "name": "t'.",
+        "type": "stop",
+        "token": "ROM_ty"
+      },
+      {
+        "name": "n'.",
+        "type": "nasal",
+        "token": "ROM_ny"
+      },
+      {
+        "name": "h'.",
+        "type": "aspirate",
+        "token": "ROM_hy"
+      },
+      {
+        "name": "m'.",
+        "type": "nasal",
+        "token": "ROM_my"
+      },
+      {
+        "name": "g'.",
+        "type": "stop",
+        "token": "ROM_gy"
+      },
+      {
+        "name": "b'.",
+        "type": "stop",
+        "token": "ROM_by"
+      },
+      {
+        "name": "r'.",
+        "type": "liquid",
+        "token": "ROM_ry"
+      },
+      {
+        "name": "a",
+        "type": "vowel",
+        "token": "a"
+      },
+      {
+        "name": "e",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "i",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "o",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "u",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "U",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "I",
+        "type": "semivowel",
+        "token": "ES_I"
+      },
+      {
+        "name": "y",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "ll",
+        "type": "semivowel",
+        "token": "ll"
+      },
+      {
+        "name": "b",
+        "type": "stop",
+        "token": "b"
+      },
+      {
+        "name": "B",
+        "type": "stop",
+        "token": "B"
+      },
+      {
+        "name": "d",
+        "type": "stop",
+        "token": "d"
+      },
+      {
+        "name": "D",
+        "type": "stop",
+        "token": "D"
+      },
+      {
+        "name": "g",
+        "type": "stop",
+        "token": "g"
+      },
+      {
+        "name": "k",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "p",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "t",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "l",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "rr",
+        "type": "trill",
+        "token": "rr"
+      },
+      {
+        "name": "r",
+        "type": "liquid",
+        "token": "r"
+      },
+      {
+        "name": "m",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "n",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": "N",
+        "type": "nasal",
+        "token": "N"
+      },
+      {
+        "name": "J",
+        "type": "nasal",
+        "token": "ROM_ny"
+      },
+      {
+        "name": "f",
+        "type": "fricative",
+        "token": "f"
+      },
+      {
+        "name": "s",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "C",
+        "type": "fricative",
+        "token": "ARP_th"
+      },
+      {
+        "name": "sh",
+        "type": "fricative",
+        "token": "s`"
+      },
+      {
+        "name": "ch",
+        "type": "affricate",
+        "token": "ts`h"
+      },
+      {
+        "name": "x",
+        "type": "fricative",
+        "token": "x"
+      },
+      {
+        "name": "pau",
+        "type": "silence",
+        "token": "pau"
+      },
+      {
+        "name": "sil",
+        "type": "silence",
+        "token": "sil"
+      },
+      {
+        "name": "cl",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "br",
+        "type": "breath",
+        "token": "br"
+      }
+    ]
+  },
+  {
+    "name": "korean-xsampa-phones",
+    "phonemes": [
+      {
+        "name": "4",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "6",
+        "type": "vowel",
+        "token": "6"
+      },
+      {
+        "name": "b",
+        "type": "stop",
+        "token": "b"
+      },
+      {
+        "name": "d",
+        "type": "stop",
+        "token": "d"
+      },
+      {
+        "name": "dz\\",
+        "type": "affricate",
+        "token": "ts\\"
+      },
+      {
+        "name": "e_o",
+        "type": "vowel",
+        "token": "e"
+      },
+      {
+        "name": "g",
+        "type": "stop",
+        "token": "g"
+      },
+      {
+        "name": "h",
+        "type": "fricative",
+        "token": "x"
+      },
+      {
+        "name": "i",
+        "type": "vowel",
+        "token": "i"
+      },
+      {
+        "name": "j",
+        "type": "semivowel",
+        "token": "j"
+      },
+      {
+        "name": "ts\\h",
+        "type": "affricate",
+        "token": "ts\\h"
+      },
+      {
+        "name": "k",
+        "type": "stop",
+        "token": "k"
+      },
+      {
+        "name": "k_t",
+        "type": "stop",
+        "token": "k_t"
+      },
+      {
+        "name": "l",
+        "type": "liquid",
+        "token": "l"
+      },
+      {
+        "name": "M",
+        "type": "vowel",
+        "token": "U"
+      },
+      {
+        "name": "M_",
+        "type": "semivowel",
+        "token": "u"
+      },
+      {
+        "name": "m",
+        "type": "nasal",
+        "token": "m"
+      },
+      {
+        "name": "n",
+        "type": "nasal",
+        "token": "n"
+      },
+      {
+        "name": "N",
+        "type": "coda",
+        "token": "N"
+      },
+      {
+        "name": "o",
+        "type": "vowel",
+        "token": "o"
+      },
+      {
+        "name": "p",
+        "type": "stop",
+        "token": "p"
+      },
+      {
+        "name": "p_t",
+        "type": "stop",
+        "token": "p_t"
+      },
+      {
+        "name": "s",
+        "type": "fricative",
+        "token": "s"
+      },
+      {
+        "name": "s_t",
+        "type": "fricative",
+        "token": "s_t"
+      },
+      {
+        "name": "t",
+        "type": "stop",
+        "token": "t"
+      },
+      {
+        "name": "t_t",
+        "type": "stop",
+        "token": "t_t"
+      },
+      {
+        "name": "ts\\_h",
+        "type": "affricate",
+        "token": "ts`h"
+      },
+      {
+        "name": "u",
+        "type": "vowel",
+        "token": "u"
+      },
+      {
+        "name": "V",
+        "type": "vowel",
+        "token": "A"
+      },
+      {
+        "name": "w",
+        "type": "semivowel",
+        "token": "w"
+      },
+      {
+        "name": "pau",
+        "type": "silence",
+        "token": "pau"
+      },
+      {
+        "name": "sil",
+        "type": "silence",
+        "token": "sil"
+      },
+      {
+        "name": "cl",
+        "type": "stop",
+        "token": "cl"
+      },
+      {
+        "name": "br",
+        "type": "breath",
+        "token": "br"
+      }
+    ]
+  }
+]

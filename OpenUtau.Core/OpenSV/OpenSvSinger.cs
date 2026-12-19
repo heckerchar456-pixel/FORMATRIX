@@ -79,7 +79,7 @@ public sealed class OpenSvSinger : USinger
 
 	public override string BasePath => SingletonBase<PathManager>.Inst.SingersPath;
 
-	public override USingerType SingerType => USingerType.OpenSv;
+	public override USingerType SingerType => EngineSingerTypes.OpenSv;
 
 	public override string Author { get; }
 

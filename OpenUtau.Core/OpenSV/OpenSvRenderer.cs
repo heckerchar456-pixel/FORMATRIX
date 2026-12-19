@@ -40,7 +40,7 @@ public sealed class OpenSvRenderer : IRenderer
 
 	private static readonly ConditionalWeakTable<RenderPhrase, Task<float[]>> BasePitches = new ConditionalWeakTable<RenderPhrase, Task<float[]>>();
 
-	public USingerType SingerType => USingerType.OpenSv;
+	public USingerType SingerType => EngineSingerTypes.OpenSv;
 
 	public bool SupportsRenderPitch => true;
 
