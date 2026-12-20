@@ -57,6 +57,11 @@ namespace OpenUtau.Core.Render {
             VOCALOID6_LOCAL,
             VOCALOID6_EXP2_LOCAL,
         };
+        // 没有外部宿主进程的平台（如 Android、iOS）只能使用进程内合成的 LOCAL 渲染器。
+        static readonly string[] v6LocalRenderers = new[] {
+            VOCALOID6_LOCAL,
+            VOCALOID6_EXP2_LOCAL,
+        };
         static readonly string[] v7Renderers = new[] { VOCALOID7 };
         static readonly string[] noRenderers = new string[0];
         static readonly HashSet<string> builtinRendererNames = new HashSet<string> {
@@ -133,7 +138,7 @@ namespace OpenUtau.Core.Render {
                 case EngineSingerTypes.Vocaloid:
                     return vocaloidRenderers;
                 case EngineSingerTypes.V6:
-                    return v6Renderers;
+                    return V6.V6Host.HostSupported ? v6Renderers : v6LocalRenderers;
                 case EngineSingerTypes.V7:
                     return v7Renderers;
                 default:

@@ -1,0 +1,53 @@
+--- a/OpenUtau.Core/V6/V6Host.cs
++++ b/OpenUtau.Core/V6/V6Host.cs
+@@ -152,6 +152,14 @@
+ 		return WinePath(path);
+ 	}
+ 
++	/// <summary>
++	/// 外部 V6 宿主进程是否可在当前平台运行（与 <see cref="CreateStartInfo"/> 的平台检查一致）。
++	/// 不支持时只能使用进程内的 LOCAL 渲染器。
++	/// </summary>
++	public static bool HostSupported => OperatingSystem.IsWindows()
++		? RuntimeInformation.ProcessArchitecture == Architecture.X64
++		: OperatingSystem.IsLinux() || OperatingSystem.IsMacOS();
++
+ 	public ProcessStartInfo CreateStartInfo()
+ 	{
+ 		if (OperatingSystem.IsWindows() && RuntimeInformation.ProcessArchitecture != Architecture.X64)
+--- a/OpenUtau.Core/Render/Renderers.cs
++++ b/OpenUtau.Core/Render/Renderers.cs
+@@ -57,6 +57,11 @@
+             VOCALOID6_LOCAL,
+             VOCALOID6_EXP2_LOCAL,
+         };
++        // 没有外部宿主进程的平台（如 Android、iOS）只能使用进程内合成的 LOCAL 渲染器。
++        static readonly string[] v6LocalRenderers = new[] {
++            VOCALOID6_LOCAL,
++            VOCALOID6_EXP2_LOCAL,
++        };
+         static readonly string[] v7Renderers = new[] { VOCALOID7 };
+         static readonly string[] noRenderers = new string[0];
+         static readonly HashSet<string> builtinRendererNames = new HashSet<string> {
+@@ -133,7 +138,7 @@
+                 case EngineSingerTypes.Vocaloid:
+                     return vocaloidRenderers;
+                 case EngineSingerTypes.V6:
+-                    return v6Renderers;
++                    return V6.V6Host.HostSupported ? v6Renderers : v6LocalRenderers;
+                 case EngineSingerTypes.V7:
+                     return v7Renderers;
+                 default:
+--- a/OpenUtauMobile/Services/SingerPlugins/SingerPluginRegistry.cs
++++ b/OpenUtauMobile/Services/SingerPlugins/SingerPluginRegistry.cs
+@@ -115,7 +115,8 @@
+                 new("builtin:synthv-std", OpenUtau.Core.EngineSingerTypes.SynthVStd, "SynthV STD", [Renderers.SYNTHV_STD], Renderers.SYNTHV_STD),
+                 new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID], Renderers.VOCALOID),
+                 new("builtin:vocaloid6", OpenUtau.Core.EngineSingerTypes.V6, "VOCALOID6",
+-                    [Renderers.VOCALOID6, Renderers.VOCALOID6_EXP, Renderers.VOCALOID6_EXP2, Renderers.VOCALOID6_LOCAL, Renderers.VOCALOID6_EXP2_LOCAL], Renderers.VOCALOID6),
++                    [.. Renderers.GetSupportedRenderers(OpenUtau.Core.EngineSingerTypes.V6)],
++                    Renderers.GetDefaultRenderer(OpenUtau.Core.EngineSingerTypes.V6)),
+                 new("builtin:vocaloid7", OpenUtau.Core.EngineSingerTypes.V7, "VOCALOID7", [Renderers.VOCALOID7], Renderers.VOCALOID7),
+             ];
+             RegisteredSingerType[] types = descriptors.Select(descriptor => new RegisteredSingerType("opum.builtin", descriptor)).ToArray();
+

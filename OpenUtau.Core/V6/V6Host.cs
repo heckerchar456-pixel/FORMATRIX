@@ -152,6 +152,14 @@ public sealed class V6Host : IDisposable
 		return WinePath(path);
 	}
 
+	/// <summary>
+	/// 外部 V6 宿主进程是否可在当前平台运行（与 <see cref="CreateStartInfo"/> 的平台检查一致）。
+	/// 不支持时只能使用进程内的 LOCAL 渲染器。
+	/// </summary>
+	public static bool HostSupported => OperatingSystem.IsWindows()
+		? RuntimeInformation.ProcessArchitecture == Architecture.X64
+		: OperatingSystem.IsLinux() || OperatingSystem.IsMacOS();
+
 	public ProcessStartInfo CreateStartInfo()
 	{
 		if (OperatingSystem.IsWindows() && RuntimeInformation.ProcessArchitecture != Architecture.X64)
