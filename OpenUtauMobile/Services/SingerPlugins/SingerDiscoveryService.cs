@@ -76,7 +76,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 SingerPluginSnapshot registry = SingerPluginService.Registry.Snapshot;
                 ImmutableArray<SingerRoot> roots = SingerPluginRuntime.Roots();
                 List<USinger> found = scanBuiltins
-                    ? await Task.Run(() => ClassicSingerLoader.FindAllSingers().Concat(VogenSingerLoader.FindAllSingers()).ToList(), cancellationToken)
+                    ? await Task.Run(() => ClassicSingerLoader.FindAllSingers().Concat(VogenSingerLoader.FindAllSingers()).Concat(FindEngineSingers()).ToList(), cancellationToken)
                     : await Dispatcher.UIThread.InvokeAsync(() => SingerManager.Inst.Singers.Values
                         .Where(singer => !providerInstances.TryGetValue(singer, out _)).ToList());
                 if (scanBuiltins) owned.AddRange(found);
@@ -168,6 +168,25 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 }
                 gate.Release();
             }
+        }
+
+        /// <summary>OpenSV、OpenOV、Std、V7 不经过经典加载器；单个引擎扫描失败不影响其余歌手。</summary>
+        private static IEnumerable<USinger> FindEngineSingers()
+        {
+            List<USinger> result = [];
+            Func<IEnumerable<USinger>>[] scanners =
+            [
+                () => OpenUtau.Core.OpenSv.OpenSvSinger.FindAll(),
+                () => OpenUtau.Core.OpenOv.OpenOvSinger.FindAll(),
+                () => OpenUtau.Core.StdOfflineSinger.FindAll(),
+                () => OpenUtau.Core.V7.V7Singer.FindAll(),
+            ];
+            foreach (Func<IEnumerable<USinger>> scan in scanners)
+            {
+                try { result.AddRange(scan()); }
+                catch (Exception exception) { Serilog.Log.Warning(exception, "Engine singer scan failed."); }
+            }
+            return result;
         }
 
         private static bool RendererReady(USinger singer)
