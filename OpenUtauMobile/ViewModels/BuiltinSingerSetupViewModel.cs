@@ -224,6 +224,10 @@ namespace OpenUtauMobile.ViewModels
         /// <summary>文件名和文本样例分别最多产生 50 项，编码声明单独从归档中查找。</summary>
         private PreviewResult ReadPreview(int step, Encoding archiveEncoding, Encoding textEncoding, bool readEncoding, CancellationToken token)
         {
+            if (!IsArchive && installer.Id != "builtin:vogen")
+            {
+                return new([], null, (Path.GetFileNameWithoutExtension(ArchiveFilePath), ""));
+            }
             if (!IsArchive)
             {
                 return new([], null, VogenPackage.ReadMetadata(ArchiveFilePath, token));

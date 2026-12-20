@@ -25,6 +25,12 @@ namespace OpenUtauMobile.Services
             new("builtin:enunu", "ENUNU", "enunu", [".zip", ".rar", ".uar"]),
             new("builtin:vogen", "Vogen", null, [".vogeon"]),
             new("builtin:neutrino", "NEUTRINO", "neutrino", [".zip", ".rar", ".uar"]),
+            new("builtin:v6", "V6", null, [".zip", ".rar"]),
+            new("builtin:v7", "V7", null, [".zip", ".rar"]),
+            new("builtin:omnivocal", "Omnivocal", null, [".zip", ".rar"]),
+            new("builtin:std", "Std", null, [".svpk"]),
+            new("builtin:opensv", "OpenSV", null, [".sfpk", ".sfpks", ".svpk"]),
+            new("builtin:vocaloid", "Vocaloid", null, [".zip", ".rar"]),
         ];
 
         /// <summary>沿用桌面解包规则，通过会话暂存与文件变更记录提供取消和回滚。</summary>
@@ -32,6 +38,11 @@ namespace OpenUtauMobile.Services
             string singerType, Encoding archiveEncoding, Encoding textEncoding,
             IProgress<(double Percent, string Message)> progress, CancellationToken cancellationToken = default)
         {
+            if (EngineSingerInstallers.Handles(installer.Id))
+            {
+                await Task.Run(() => EngineSingerInstallers.InstallAsync(installer.Id, source, progress, cancellationToken), cancellationToken);
+                return;
+            }
             BuiltinSingerInstallTransaction transaction = new(progress);
             await Task.Run(() => transaction.RunAsync(installer, source, singerType, archiveEncoding, textEncoding, cancellationToken), cancellationToken);
         }
