@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using OpenUtau.Core;
 using OpenUtau.Core.OpenSv;
 using OpenUtau.Core.OpenOv;
+using OpenUtauMobile.Services.SingerPlugins;
 using SharpCompress.Archives;
 using SharpCompress.Readers;
 
