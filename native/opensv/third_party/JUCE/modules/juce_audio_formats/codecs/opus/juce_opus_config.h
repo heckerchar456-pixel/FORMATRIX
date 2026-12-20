@@ -53,10 +53,10 @@
   #define HAVE_LRINTF 1
  #endif
 
- #if JUCE_ARM && JUCE_64BIT
-  #define OPUS_ARM_MAY_HAVE_NEON_INTR 1
-  #define OPUS_ARM_PRESUME_NEON_INTR 1
- #endif
+ // The Arm NEON tier is intentionally left off: the vendored libopus tree
+ // (see vendor.py) does not ship the celt/arm and silk/arm sources, so enabling
+ // it fails to compile on arm64 (missing arm/mathops_arm.h). The portable C
+ // paths are used instead.
 
  #if JUCE_INTEL && JUCE_64BIT
   #define OPUS_X86_MAY_HAVE_SSE 1
