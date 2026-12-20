@@ -170,15 +170,7 @@ public sealed class OpenOvRenderer : IRenderer
 			{
 				if (File.Exists(text2))
 				{
-					AudioFileReader val3 = new AudioFileReader(text2);
-					try
-					{
-						samples = Wave.GetSamples((ISampleProvider)(object)val3);
-					}
-					finally
-					{
-						((IDisposable)val3)?.Dispose();
-					}
+					samples = Wave.ReadSamples44k(text2);
 				}
 				else
 				{

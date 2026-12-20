@@ -102,6 +102,29 @@ namespace OpenUtau.Core.Format {
             return samples.ToArray();
         }
 
+        /// <summary>
+        /// 读取音频文件的全部浮点采样，不重采样、不改变声道；用来替代仅限 Windows 的 NAudio AudioFileReader。
+        /// </summary>
+        public static float[] ReadFloatSamples(string path) {
+            using var reader = OpenFile(path);
+            var provider = reader.ToSampleProvider();
+            var samples = new List<float>();
+            float[] buffer = new float[44100];
+            int n;
+            while ((n = provider.Read(buffer, 0, buffer.Length)) > 0) {
+                samples.AddRange(new ArraySegment<float>(buffer, 0, n));
+            }
+            return samples.ToArray();
+        }
+
+        /// <summary>
+        /// 读取音频文件并重采样到 44100 Hz，等价于对文件调用 <see cref="GetSamples"/>。
+        /// </summary>
+        public static float[] ReadSamples44k(string path) {
+            using var reader = OpenFile(path);
+            return GetSamples(reader.ToSampleProvider());
+        }
+
         public static DiscreteSignal GetSignal(ISampleProvider sampleProvider) {
             List<float> samples = new List<float>();
             float[] buffer = new float[sampleProvider.WaveFormat.SampleRate];

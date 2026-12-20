@@ -29,10 +29,14 @@ namespace OpenUtau.Core.Pipeline {
         public readonly int Extends;
         public readonly VibratoSource Vibrato;
         public readonly List<PitchPoint> PitchPoints;
+        /// <summary>音符上各表情的取值（取音符第一个音素的值），键为表情缩写；供按音符读取表情的渲染器使用。</summary>
+        public readonly IReadOnlyDictionary<string, float> Expressions;
 
         internal NoteSource(
                 int index, UNote note, TimeAxis axis, int partPosition,
-                int prev, int next, int extends) {
+                int prev, int next, int extends,
+                IReadOnlyDictionary<string, float> expressions) {
+            Expressions = expressions;
             Index = index;
             Position = note.position;
             Duration = note.duration;
@@ -200,6 +204,16 @@ namespace OpenUtau.Core.Pipeline {
         public readonly string Phoneme;
         public readonly int Tone;
         public readonly int NoteIndex;
+        /// <summary>音素在所属音符内的序号，与 <see cref="UPhoneme.index"/> 一致。</summary>
+        public readonly int Index;
+        /// <summary>音素器给出的所属乐谱音符位置（分片相对 tick）；未给出时为 null。</summary>
+        public readonly int? ScorePosition;
+        /// <summary>音素器给出的语言 ID；未给出时为 null。</summary>
+        public readonly int? LanguageId;
+        /// <summary>首音符（领头音符）的位置（分片相对 tick）。</summary>
+        public readonly int LeaderPosition;
+        /// <summary>音素被用户手动移动之前的绝对毫秒位置。</summary>
+        public readonly double OriginalPositionMs;
 
         // Time.
         public readonly UTempo[] Tempos;
@@ -255,6 +269,11 @@ namespace OpenUtau.Core.Pipeline {
             NextAdjacent = phoneme.Next != null && phoneme.End == phoneme.Next.position;
 
             UNote note = phoneme.Parent;
+            Index = phoneme.index;
+            ScorePosition = phoneme.scorePosition;
+            LanguageId = phoneme.languageId;
+            LeaderPosition = note?.position ?? phoneme.position;
+            OriginalPositionMs = axis.TickPosToMsPos(partPosition + phoneme.rawPosition);
             Phoneme = phoneme.phoneme;
             Tone = note?.tone ?? 0;
             NoteIndex = noteIndex;
@@ -339,6 +358,11 @@ namespace OpenUtau.Core.Pipeline {
             Phoneme = phoneme;
             Tone = note.Tone;
             NoteIndex = note.Index;
+            Index = 0;
+            ScorePosition = null;
+            LanguageId = null;
+            LeaderPosition = note.Position;
+            OriginalPositionMs = PositionMs;
             Tempos = axis.TemposBetweenTicks(partPosition + note.Position, partPosition + note.End);
             NoteTempos = Tempos;
             Tempo = Tempos.Length > 0 ? Tempos[0].bpm : 120;
@@ -474,12 +498,22 @@ namespace OpenUtau.Core.Pipeline {
                 noteIndexByNote[notes[i]] = i;
             }
             Notes = new NoteSource[notes.Count];
+            var noteExpressionDescriptors = UPhoneme.GetExpressionDescriptors(project, track)
+                .Where(d => d.type != UExpressionType.Curve)
+                .ToList();
             for (int i = 0; i < notes.Count; i++) {
                 var n = notes[i];
+                // 音符级表情取第一个音素的值；音素尚未生成时取表情的默认值。
+                var noteExpressions = new Dictionary<string, float>();
+                foreach (var descriptor in noteExpressionDescriptors) {
+                    var values = n.GetExpression(project, track, descriptor.abbr);
+                    noteExpressions[descriptor.abbr] = values.Count > 0 ? values[0].Item1 : descriptor.CustomDefaultValue;
+                }
                 Notes[i] = new NoteSource(i, n, Axis, part.position,
                     n.Prev != null ? noteIndexByNote[n.Prev] : -1,
                     n.Next != null ? noteIndexByNote[n.Next] : -1,
-                    n.Extends != null ? noteIndexByNote[n.Extends] : -1);
+                    n.Extends != null ? noteIndexByNote[n.Extends] : -1,
+                    noteExpressions);
             }
             Curves = part.curves
                 .Select(c => new CurveSource(c, (int)(c.descriptor?.defaultValue ?? 0)))

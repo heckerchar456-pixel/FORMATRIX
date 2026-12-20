@@ -24,7 +24,18 @@ namespace OpenUtau.Core.Render {
         public readonly double durationMs;
         public readonly double endMs;
 
-        public RenderNote(Pipeline.NoteSource note, TimeAxis axis, int partPosition, int phrasePosition) {
+        /// <summary>音符上各表情的取值，键为表情缩写。</summary>
+        public readonly IReadOnlyDictionary<string, float> expressions;
+        /// <summary>音素器为该音符生成的音素名，按音素序号排列。</summary>
+        public readonly string[] phonemes;
+        /// <summary>音素器给出的语言 ID；未给出时为 null。</summary>
+        public readonly int? languageId;
+
+        public RenderNote(Pipeline.NoteSource note, TimeAxis axis, int partPosition, int phrasePosition,
+                string[]? notePhonemes = null, int? notePhonemeLanguageId = null) {
+            expressions = note.Expressions;
+            phonemes = notePhonemes ?? Array.Empty<string>();
+            languageId = notePhonemeLanguageId;
             lyric = note.Lyric;
             tone = note.Tone;
             tuning = note.Tuning;
@@ -47,6 +58,18 @@ namespace OpenUtau.Core.Render {
         public readonly int end;
         public readonly int leading;
         public readonly bool positionOverridden;
+        /// <summary>音素是否被用户手动移动过。</summary>
+        public bool positionEdited => positionOverridden;
+        /// <summary>音素在所属音符内的序号。</summary>
+        public readonly int index;
+        /// <summary>音素器给出的所属乐谱音符位置（乐句相对 tick）；未给出时为 null。</summary>
+        public readonly int? scorePosition;
+        /// <summary>首音符（领头音符）的位置（乐句相对 tick）。</summary>
+        public readonly int leaderPosition;
+        /// <summary>音素器给出的语言 ID；未给出时为 null。</summary>
+        public readonly int? languageId;
+        /// <summary>音素被手动移动之前的绝对毫秒位置。</summary>
+        public readonly double originalPositionMs;
 
         // Absolute milliseconds
         public readonly double positionMs;
@@ -104,6 +127,13 @@ namespace OpenUtau.Core.Render {
             duration = phoneme.Duration;
             end = position + duration;
             positionOverridden = phoneme.PositionOverridden;
+            index = phoneme.Index;
+            scorePosition = phoneme.ScorePosition.HasValue
+                ? source.PartPosition + phoneme.ScorePosition.Value - phrasePosition
+                : null;
+            leaderPosition = source.PartPosition + phoneme.LeaderPosition - phrasePosition;
+            languageId = phoneme.LanguageId;
+            originalPositionMs = phoneme.OriginalPositionMs;
             positionMs = phoneme.PositionMs;
             durationMs = phoneme.DurationMs;
             endMs = phoneme.EndMs;
@@ -191,6 +221,8 @@ namespace OpenUtau.Core.Render {
 
         public readonly float[] pitches;
         public readonly float[] pitchesBeforeDeviation;
+        /// <summary>乐句内是否有用户绘制的音高点或 PITD 曲线。</summary>
+        public readonly bool hasPitchEdits;
         public readonly float[] dynamics;
         public readonly float[] gender;
         public readonly float[] breathiness;
@@ -265,8 +297,14 @@ namespace OpenUtau.Core.Render {
             end = source.PartPosition + phrasePhonemes.Last().End;
             duration = end - position;
 
+            var phonemesByNote = phonemes.ToLookup(p => p.NoteIndex);
             notes = uNotes
-                .Select(n => new RenderNote(notesOf[n], timeAxis, source.PartPosition, position))
+                .Select(n => {
+                    var notePhonemes = phonemesByNote[n].OrderBy(p => p.Index).ToList();
+                    return new RenderNote(notesOf[n], timeAxis, source.PartPosition, position,
+                        notePhonemes.Select(p => p.Phoneme).ToArray(),
+                        notePhonemes.Select(p => p.LanguageId).FirstOrDefault(id => id.HasValue));
+                })
                 .ToArray();
             // 快照索引对应整个分片，Neutrino 需要当前乐句内的音符索引。
             Dictionary<int, int> noteIndexByNote = uNotes
@@ -461,6 +499,9 @@ namespace OpenUtau.Core.Render {
             // PITD
             pitchesBeforeDeviation = pitches.ToArray();
             var pitchCurve = source.Curves.FirstOrDefault(c => c.Abbr == Format.Ustx.PITD);
+            // 用户画过音高点或 PITD 曲线即视为有音高编辑。
+            hasPitchEdits = uNotes.Any(n => notesOf[n].PitchPoints.Any(p => !p.autoCompleted))
+                || (pitchCurve != null && !pitchCurve.IsEmpty);
             if (pitchCurve != null && !pitchCurve.IsEmpty) {
                 for (int i = 0; i < pitches.Length; ++i) {
                     pitches[i] += pitchCurve.Sample(pitchStart + i * pitchInterval);

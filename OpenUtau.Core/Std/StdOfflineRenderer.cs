@@ -310,15 +310,7 @@ public sealed class StdOfflineRenderer : IRenderer
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
-		AudioFileReader val = new AudioFileReader(path);
-		try
-		{
-			return Wave.GetSamples((ISampleProvider)(object)val);
-		}
-		finally
-		{
-			((IDisposable)val)?.Dispose();
-		}
+		return Wave.ReadSamples44k(path);
 	}
 
 	internal static async Task<float[]> Synthesize(RenderPhrase phrase, CancellationToken token, string? toolsDir = null)

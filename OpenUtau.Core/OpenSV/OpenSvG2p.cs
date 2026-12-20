@@ -495,7 +495,7 @@ public static class OpenSvG2p
 
 	private static string[] Chinese(string lyric, string language)
 	{
-		return lyric.Split(' ', StringSplitOptions.RemoveEmptyEntries).SelectMany((string word) => word.All((char character) => ((ChineseG2p)Pinyin.Instance).IsHanzi(character.ToString())) ? word.Select((char character) => character.ToString()) : new string[1] { word }).SelectMany((string syllable) => ChineseSyllable(syllable, language))
+		return lyric.Split(' ', StringSplitOptions.RemoveEmptyEntries).SelectMany((string word) => word.All((char character) => Pinyin.Pinyin.Instance.IsHanzi(character.ToString())) ? word.Select((char character) => character.ToString()) : new string[1] { word }).SelectMany((string syllable) => ChineseSyllable(syllable, language))
 			.ToArray();
 	}
 
@@ -510,7 +510,7 @@ public static class OpenSvG2p
 			List<string> list = new List<string>(num);
 			CollectionsMarshal.SetCount(list, num);
 			CollectionsMarshal.AsSpan(list)[0] = lyric;
-			obj = ((IEnumerable<PinyinRes>)instance.HanziToPinyin(list, (Style)0, (Error)0, true)).First().pinyin;
+			obj = instance.HanziToPinyin(list, CanTone.Style.NORMAL, Pinyin.Error.Default).First().pinyin;
 		}
 		else
 		{

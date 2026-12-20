@@ -222,6 +222,8 @@ namespace OpenUtau.Core.Ustx {
                                     rawPosition = resp.phonemes[i][j].position - position,
                                     rawPhoneme = resp.phonemes[i][j].phoneme,
                                     index = resp.phonemes[i][j].index ?? j,
+                                    scorePosition = resp.phonemes[i][j].scorePosition - position,
+                                    languageId = resp.phonemes[i][j].languageId,
                                     Parent = note,
                                     ErrorException = resp.phonemes[i][j].error
                                 };

@@ -1097,21 +1097,6 @@ public sealed class V7Renderer : IRenderer
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
-		AudioFileReader val = new AudioFileReader(path);
-		try
-		{
-			int num = (int)(((Stream)(object)val).Length / 4);
-			float[] array = new float[num];
-			int num2 = val.Read(array, 0, num);
-			if (num2 < num)
-			{
-				Array.Resize(ref array, num2);
-			}
-			return array;
-		}
-		finally
-		{
-			((IDisposable)val)?.Dispose();
-		}
+		return OpenUtau.Core.Format.Wave.ReadFloatSamples(path);
 	}
 }

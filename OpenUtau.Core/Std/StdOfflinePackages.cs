@@ -87,26 +87,12 @@ public static class StdOfflinePackages
 			}
 			catch (IOException ex) when (File.Exists(target))
 			{
-				FileStream output2 = File.OpenRead(target);
-				object obj = null;
-				try
+				await using (FileStream existing = File.OpenRead(target))
 				{
-					if (Convert.ToHexString(await SHA256.HashDataAsync(output2)).Substring(0, 16) != hash)
+					if (Convert.ToHexString(await SHA256.HashDataAsync(existing)).Substring(0, 16) != hash)
 					{
-						ExceptionDispatchInfo.Capture((ex as Exception) ?? throw ex).Throw();
+						ExceptionDispatchInfo.Capture(ex).Throw();
 					}
-				}
-				catch (object obj2)
-				{
-					obj = obj2;
-				}
-				if (output2 != null)
-				{
-					await output2.DisposeAsync();
-				}
-				if (obj != null)
-				{
-					throw;
 				}
 			}
 			string display = Path.Combine(directory, "std-name.json");

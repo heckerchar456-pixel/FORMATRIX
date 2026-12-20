@@ -67,6 +67,11 @@ namespace OpenUtau.Api {
             public int duration;
 
             /// <summary>
+            /// 音符指定的语言 ID；未指定时为 null，由音素器使用自己的默认语言。
+            /// </summary>
+            public int? languageId;
+
+            /// <summary>
             /// Phoneme overrides. Not guaranteed to exist or be ordered.
             /// </summary>
             public PhonemeAttributes[] phonemeAttributes;
@@ -125,6 +130,21 @@ namespace OpenUtau.Api {
             /// Use TickToMs() and MsToTick() to convert between ticks and milliseconds.
             /// </summary>
             public int position;
+
+            /// <summary>
+            /// 音素结束位置，单位为 tick，坐标系与 <see cref="position"/> 相同；未指定时为 null。
+            /// </summary>
+            public int? end;
+
+            /// <summary>
+            /// 该音素所属乐谱音符的位置（与 <see cref="Note.position"/> 同一坐标系，即工程绝对 tick）；未指定时为 null。
+            /// </summary>
+            public int? scorePosition;
+
+            /// <summary>
+            /// 该音素所用的语言 ID；未指定时为 null。
+            /// </summary>
+            public int? languageId;
 
             /// <summary>
             /// Error from the phonemizer, if this phoneme represents an error.

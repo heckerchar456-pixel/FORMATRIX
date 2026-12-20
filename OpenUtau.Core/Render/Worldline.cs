@@ -190,6 +190,22 @@ namespace OpenUtau.Core.Render {
                 spEnv.Data<double>().Address, ap.Data<double>().Address);
         }
 
+        /// <summary>
+        /// 与 <see cref="WorldAnalysisF0In(ref AnalysisConfig, float[], double[], out NDArray, out NDArray)"/> 相同，
+        /// 但把频谱包络和非周期性按行优先（帧 × (fft_size / 2 + 1)）展平为一维数组返回。
+        /// </summary>
+        public static unsafe void WorldAnalysisF0InFlat(ref AnalysisConfig config, float[] samples,
+            double[] f0In, out double[] spEnv, out double[] ap) {
+            int numFrames = f0In.Length;
+            int spSize = config.fft_size / 2 + 1;
+            spEnv = new double[numFrames * spSize];
+            ap = new double[numFrames * spSize];
+            fixed (double* spPtr = spEnv)
+            fixed (double* apPtr = ap) {
+                WorldAnalysisF0In(ref config, samples, samples.Length, f0In, numFrames, spPtr, apPtr);
+            }
+        }
+
         [DllImport("worldline", CallingConvention = CallingConvention.Cdecl)]
         static extern int WorldSynthesisSampleCount(int f0Length, double framePeriod, int fs);
 

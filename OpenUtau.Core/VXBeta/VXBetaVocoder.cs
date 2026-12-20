@@ -218,9 +218,7 @@ public sealed class VXBetaVocoder
 		val.SetFeedMode(true);
 		val.SetRates((double)from, (double)to);
 		int num = samples.Length + from / 10;
-		float[] array = default;
-		int num3 = default;
-		int num2 = val.ResamplePrepare(num, 1, ref array, ref num3);
+		int num2 = val.ResamplePrepare(num, 1, out float[] array, out int num3);
 		Array.Clear(array, num3, num2);
 		Array.Copy(samples, 0, array, num3, samples.Length);
 		float[] array2 = new float[(int)Math.Ceiling((double)num * (double)to / (double)from)];

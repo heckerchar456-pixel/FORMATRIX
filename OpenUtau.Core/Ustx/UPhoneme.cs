@@ -10,6 +10,10 @@ namespace OpenUtau.Core.Ustx {
         public int rawPosition;
         public string rawPhoneme = "a";
         public int index;
+        /// <summary>音素器给出的所属乐谱音符位置，相对分片起点；仅运行时使用，不写入工程文件。</summary>
+        [YamlIgnore] public int? scorePosition;
+        /// <summary>音素器给出的语言 ID；仅运行时使用，不写入工程文件。</summary>
+        [YamlIgnore] public int? languageId;
 
         public int position { get; set; }
         public string phoneme { get; set; }
