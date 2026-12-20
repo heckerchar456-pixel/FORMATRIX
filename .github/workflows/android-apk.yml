@@ -1,0 +1,150 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  AVALONIA_TELEMETRY_OPTOUT: "1"
+  Configuration: Release
+  # Increases on every run so a new build always installs over the previous one.
+  BuildNumber: ${{ github.run_number }}
+  SourceCommit: ${{ github.sha }}
+  ActionRunId: ${{ github.run_id }}
+
+jobs:
+  build:
+    name: Build Android ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            rid: android-arm64
+          - arch: armhf
+            rid: android-arm
+          - arch: x64
+            rid: android-x64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
+          log-accepted-android-sdk-licenses: false
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Set up native build tools
+        uses: ./.github/actions/setup-worldline
+
+      - name: Install Android NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "ndk;$(tr -d '\r\n' < native/android-ndk-version.txt)"
+
+      - name: Create swap space
+        shell: bash
+        run: |
+          SWAP_FILE=/runner-swapfile
+          sudo fallocate -l 6G "$SWAP_FILE"
+          sudo chmod 600 "$SWAP_FILE"
+          sudo mkswap "$SWAP_FILE"
+          sudo swapon "$SWAP_FILE"
+
+      - name: Collect build metadata
+        shell: bash
+        run: |
+          echo "BuildTimestamp=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_ENV"
+          echo "BuildMachine=${RUNNER_OS} / $(uname -srm)" >> "$GITHUB_ENV"
+
+      # The signing key is created inside the workflow and kept in the Actions
+      # cache, so every build is signed with the same key and updates install
+      # over older builds. No repository secrets are needed. For sideloading only.
+      - name: Restore signing key cache
+        id: keystore-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .android-signing
+          key: android-signing-keystore-v1
+
+      - name: Generate signing key
+        if: steps.keystore-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .android-signing
+          openssl rand -hex 16 > .android-signing/store.pass
+          PASS="$(cat .android-signing/store.pass)"
+          keytool -genkeypair -keystore .android-signing/signing.keystore \
+            -storepass "$PASS" -keypass "$PASS" \
+            -alias openutau -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=OpenUtauMobile, O=FORMATRIX, C=US"
+
+      - name: Save signing key cache
+        if: steps.keystore-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .android-signing
+          key: android-signing-keystore-v1
+
+      - name: Build and sign APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          PASS="$(cat .android-signing/store.pass)"
+          echo "::add-mask::$PASS"
+          dotnet publish OpenUtauMobile.Android/OpenUtauMobile.Android.csproj \
+            --runtime "${{ matrix.rid }}" \
+            -p:AndroidKeyStore=true \
+            "-p:AndroidSigningKeyStore=$GITHUB_WORKSPACE/.android-signing/signing.keystore" \
+            "-p:AndroidSigningStorePass=$PASS" \
+            "-p:AndroidSigningKeyAlias=openutau" \
+            "-p:AndroidSigningKeyPass=$PASS"
+
+      - name: Collect APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          PUBLISH_DIR="OpenUtauMobile.Android/bin/Release/net11.0-android37.0/${{ matrix.rid }}/publish"
+          mkdir -p artifacts
+          SIGNED_APK="$(find "$PUBLISH_DIR" -maxdepth 1 -type f -iname '*-signed.apk' -print -quit)"
+          if [ -z "$SIGNED_APK" ]; then
+            echo "::error::No signed APK found in $PUBLISH_DIR"
+            ls -la "$PUBLISH_DIR" || true
+            exit 1
+          fi
+          cp "$SIGNED_APK" "artifacts/OpenUtauMobile-android-${{ matrix.arch }}.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: OpenUtauMobile-android-${{ matrix.arch }}
+          path: artifacts/OpenUtauMobile-android-${{ matrix.arch }}.apk
+          if-no-files-found: error
+          archive: true
+          compression-level: 1
