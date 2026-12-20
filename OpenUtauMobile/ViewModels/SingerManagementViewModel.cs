@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -81,11 +81,11 @@ namespace OpenUtauMobile.ViewModels
         {
             Singers.Load(SingerListHelper.GetOrderedSingers());
             InstallChoice[] installers = Installers();
-            List<FabMenuAction> actions = [.. installers.Take(installers.Length > 12 ? 11 : 12).Select(item =>
+            List<FabMenuAction> actions = [.. installers.Take(installers.Length > 6 ? 5 : 6).Select(item =>
                 new FabMenuAction(item.Id, item.DisplayName,
                     Enum.TryParse(item.IconKey, out PackIconPhosphorIconsKind icon) && Enum.IsDefined(icon)
                         ? icon : PackIconPhosphorIconsKind.DownloadSimple))];
-            if (installers.Length > 12) actions.Add(new(moreId, L.S("SingerSetup.MoreInstallers"), PackIconPhosphorIconsKind.DotsThree));
+            if (installers.Length > 6) actions.Add(new(moreId, L.S("SingerSetup.MoreInstallers"), PackIconPhosphorIconsKind.DotsThree));
             InstallerActions = actions;
         }
 
@@ -99,7 +99,7 @@ namespace OpenUtauMobile.ViewModels
             selecting = true;
             try
             {
-                InstallChoice[] options = overflowOnly ? [.. Installers().Skip(11)] : Installers();
+                InstallChoice[] options = overflowOnly ? [.. Installers().Skip(5)] : Installers();
                 if (options.Length == 0) return;
                 string? selected = null;
                 using GraphItemPickerViewModel picker = new(L.S("SingerSetup.SelectInstaller"), "",
