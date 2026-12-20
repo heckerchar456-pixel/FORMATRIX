@@ -238,6 +238,7 @@ namespace OpenUtau.Core.Ustx {
         public virtual string Sample { get; }
         public virtual string DefaultPhonemizer { get; }
         public virtual Encoding TextFileEncoding => Encoding.UTF8;
+        public virtual bool AllowsTrailingPhonemes => false;
         public virtual IList<USubbank> Subbanks { get; }
         public virtual IList<UOto> Otos => emptyOtos;
 
