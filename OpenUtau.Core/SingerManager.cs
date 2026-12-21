@@ -37,6 +37,7 @@ namespace OpenUtau.Core {
                 .Concat(StdOfflineSinger.FindAll())
                 .Concat(V7.V7Singer.FindAll())
                 .Concat(Vocaloid.VocaloidSingerLoader.FindAllSingers())
+                .Concat(DefaultLoid.DefaultLoidSinger.FindAll())
                 .ToList();
             // Singers with the same id are equal (see USinger.Equals), so this keeps the first.
             var singers = found.Distinct();

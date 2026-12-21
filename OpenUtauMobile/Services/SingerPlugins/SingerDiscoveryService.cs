@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
@@ -180,6 +180,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 () => OpenUtau.Core.OpenOv.OpenOvSinger.FindAll(),
                 () => OpenUtau.Core.StdOfflineSinger.FindAll(),
                 () => OpenUtau.Core.V7.V7Singer.FindAll(),
+                () => OpenUtau.Core.DefaultLoid.DefaultLoidSinger.FindAll(),
             ];
             foreach (Func<IEnumerable<USinger>> scan in scanners)
             {

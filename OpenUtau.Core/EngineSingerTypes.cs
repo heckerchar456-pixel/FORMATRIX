@@ -23,5 +23,8 @@ namespace OpenUtau.Core {
 
         /// <summary>SynthV 离线标准引擎。</summary>
         public const USingerType SynthVStd = (USingerType)0x15;
+
+        /// <summary>DefaultLoid：内置的源滤波合成歌手，不需要安装文件。</summary>
+        public const USingerType DefaultLoid = (USingerType)0x16;
     }
 }

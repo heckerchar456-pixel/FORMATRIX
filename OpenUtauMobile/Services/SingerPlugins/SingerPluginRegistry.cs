@@ -115,9 +115,9 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 new("builtin:synthv-std", OpenUtau.Core.EngineSingerTypes.SynthVStd, "SynthV STD", [Renderers.SYNTHV_STD], Renderers.SYNTHV_STD),
                 new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID], Renderers.VOCALOID),
                 new("builtin:vocaloid6", OpenUtau.Core.EngineSingerTypes.V6, "VOCALOID6",
-                    [.. Renderers.GetSupportedRenderers(OpenUtau.Core.EngineSingerTypes.V6)],
-                    Renderers.GetDefaultRenderer(OpenUtau.Core.EngineSingerTypes.V6)),
+                    [Renderers.VOCALOID6, Renderers.VOCALOID6_EXP, Renderers.VOCALOID6_EXP2, Renderers.VOCALOID6_LOCAL, Renderers.VOCALOID6_EXP2_LOCAL], Renderers.VOCALOID6),
                 new("builtin:vocaloid7", OpenUtau.Core.EngineSingerTypes.V7, "VOCALOID7", [Renderers.VOCALOID7], Renderers.VOCALOID7),
+                new("builtin:defaultloid", OpenUtau.Core.EngineSingerTypes.DefaultLoid, "DefaultLoid", [Renderers.DEFAULTLOID], Renderers.DEFAULTLOID),
             ];
             RegisteredSingerType[] types = descriptors.Select(descriptor => new RegisteredSingerType("opum.builtin", descriptor)).ToArray();
             return new(
