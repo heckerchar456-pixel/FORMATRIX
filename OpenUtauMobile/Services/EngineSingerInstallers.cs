@@ -34,12 +34,16 @@ namespace OpenUtauMobile.Services
                     });
                     break;
                 case "builtin:omnivocal":
-                    await InstallFolderAsync(source, progress, token, root => IsOmnivocalRoot(root),
-                        "Omnivocal voicebank needs definition/ and model/ folders.", (root, name) =>
+                    await InstallFolderAsync(source, progress, token,
+                        root => IsOmnivocalRoot(root) || File.Exists(Path.Combine(root, "omnivocal.yaml")),
+                        "Omnivocal voice needs omnivocal.yaml with models/, or definition/ and model/ folders.", (root, name) =>
                         {
                             string destination = OpenOvSinger.VoicesPath;
                             Directory.CreateDirectory(destination);
-                            OpenOV.VoiceImporter.Import(root, destination);
+                            if (File.Exists(Path.Combine(root, "omnivocal.yaml")))
+                                CopyDirectory(root, Path.Combine(destination, name));
+                            else
+                                OpenOV.VoiceImporter.Import(root, destination);
                         });
                     break;
                 case "builtin:v6":
