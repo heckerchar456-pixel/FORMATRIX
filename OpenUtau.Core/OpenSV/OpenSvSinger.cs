@@ -42,7 +42,7 @@ public sealed class OpenSvSinger : USinger
 
 	public string ConfigurationPath { get; }
 
-	public string ModelDirectory => ResolveModelDirectory(ConfigurationPath, Models, ModelsPath);
+	public string ModelDirectory => ResolveModelDirectory(ConfigurationPath, Models, ModelsPath, Languages);
 
 	public static string LibraryVoicesPath
 	{
@@ -127,7 +127,7 @@ public sealed class OpenSvSinger : USinger
 		}
 	}
 
-	internal static string ResolveModelDirectory(string configurationPath, IReadOnlyDictionary<string, string> models, string configured)
+	internal static string ResolveModelDirectory(string configurationPath, IReadOnlyDictionary<string, string> models, string configured, IReadOnlyCollection<string>? languages = null)
 	{
 		if (models.Count == 0 || models.All((KeyValuePair<string, string> m) => File.Exists(ModelPath(m.Key, m.Value, configured))))
 		{
@@ -145,7 +145,11 @@ public sealed class OpenSvSinger : USinger
 			num++;
 			parent = parent.Parent;
 		}
-		return configured;
+		// 声库只携带部分模型时，借用其他已完整安装声库的同族共享模型。
+		IEnumerable<OpenSvModelDonor> donors = SingletonBase<SingerManager>.Inst.Singers.Values.OfType<OpenSvSinger>()
+			.Where((OpenSvSinger s) => s.ConfigurationPath != configurationPath)
+			.Select((OpenSvSinger s) => new OpenSvModelDonor(s.Languages, s.Models));
+		return OpenSvModelFallback.TryBuild(configurationPath, configured, models, languages, donors) ?? configured;
 	}
 
 	internal string ResolvedModelPath(string family, string id)
