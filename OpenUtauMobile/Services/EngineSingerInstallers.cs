@@ -59,7 +59,11 @@ namespace OpenUtauMobile.Services
                 case "builtin:std":
                     throw new NotSupportedException("Synthesizer V Std installation needs the Windows Creator CLI (utau2svdc2.exe), which cannot run on Android.");
                 case "builtin:vocaloid":
-                    throw new NotSupportedException("Vocaloid voices are loaded through the Windows registry, which does not exist on Android. No Android loader is implemented yet.");
+                    await InstallFolderAsync(source, progress, token,
+                        root => Directory.EnumerateFiles(root, "*.ddi").Any() && Directory.EnumerateFiles(root, "*.ddb").Any(),
+                        "VOCALOID2-4 bank needs a .ddi and a .ddb in the same folder (zip/rar).", (root, name) =>
+                            CopyDirectory(root, Path.Combine(PathManager.Inst.SingersInstallPath, OpenUtau.Core.VocaloidLocal.VocaloidLocalSinger.FolderName, name)));
+                    break;
                 default:
                     throw new InvalidOperationException("Unknown installer: " + id);
             }

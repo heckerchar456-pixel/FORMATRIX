@@ -33,6 +33,7 @@ namespace OpenUtau.Core.Render {
         public const string OPENOV = "OPENOV";
         public const string SYNTHV_STD = "SYNTHV STD";
         public const string VOCALOID = "VOCALOID";
+        public const string VOCALOID_LOCAL = "VOCALOID LOCAL";
         public const string VOCALOID6 = "VOCALOID6";
         public const string VOCALOID6_EXP = "VOCALOID6 EXP";
         public const string VOCALOID6_EXP2 = "VOCALOID6 EXP 2";
@@ -50,7 +51,7 @@ namespace OpenUtau.Core.Render {
         static readonly string[] openSvRenderers = new[] { OPENSV };
         static readonly string[] openOvRenderers = new[] { OPENOV };
         static readonly string[] synthVStdRenderers = new[] { SYNTHV_STD };
-        static readonly string[] vocaloidRenderers = new[] { VOCALOID };
+        static readonly string[] vocaloidRenderers = new[] { VOCALOID_LOCAL, VOCALOID };
         static readonly string[] v6Renderers = new[] {
             VOCALOID6,
             VOCALOID6_EXP,
@@ -75,6 +76,7 @@ namespace OpenUtau.Core.Render {
             OPENOV,
             SYNTHV_STD,
             VOCALOID,
+            VOCALOID_LOCAL,
             VOCALOID6,
             VOCALOID6_EXP,
             VOCALOID6_EXP2,
@@ -197,6 +199,8 @@ namespace OpenUtau.Core.Render {
                 return new OpenOv.OpenOvRenderer();
             } else if (renderer == SYNTHV_STD) {
                 return new StdOfflineRenderer();
+            } else if (renderer == VOCALOID_LOCAL) {
+                return new VocaloidLocal.VocaloidLocalRenderer();
             } else if (renderer == VOCALOID) {
                 return new Vocaloid.VocaloidRenderer();
             } else if (renderer == VOCALOID6) {

@@ -113,7 +113,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 new("builtin:opensv", OpenUtau.Core.EngineSingerTypes.OpenSv, "OpenSV", [Renderers.OPENSV], Renderers.OPENSV),
                 new("builtin:openov", OpenUtau.Core.EngineSingerTypes.OpenOv, "OpenOV", [Renderers.OPENOV], Renderers.OPENOV),
                 new("builtin:synthv-std", OpenUtau.Core.EngineSingerTypes.SynthVStd, "SynthV STD", [Renderers.SYNTHV_STD], Renderers.SYNTHV_STD),
-                new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID], Renderers.VOCALOID),
+                new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID_LOCAL, Renderers.VOCALOID], Renderers.VOCALOID_LOCAL),
                 new("builtin:vocaloid6", OpenUtau.Core.EngineSingerTypes.V6, "VOCALOID6",
                     [Renderers.VOCALOID6, Renderers.VOCALOID6_EXP, Renderers.VOCALOID6_EXP2, Renderers.VOCALOID6_LOCAL, Renderers.VOCALOID6_EXP2_LOCAL], Renderers.VOCALOID6),
                 new("builtin:vocaloid7", OpenUtau.Core.EngineSingerTypes.V7, "VOCALOID7", [Renderers.VOCALOID7], Renderers.VOCALOID7),

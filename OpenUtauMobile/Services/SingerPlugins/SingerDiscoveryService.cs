@@ -181,6 +181,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 () => OpenUtau.Core.StdOfflineSinger.FindAll(),
                 () => OpenUtau.Core.V7.V7Singer.FindAll(),
                 () => OpenUtau.Core.DefaultLoid.DefaultLoidSinger.FindAll(),
+                () => OpenUtau.Core.VocaloidLocal.VocaloidLocalSinger.FindAll(),
             ];
             foreach (Func<IEnumerable<USinger>> scan in scanners)
             {
