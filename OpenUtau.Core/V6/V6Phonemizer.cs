@@ -43,6 +43,12 @@ public abstract class V6Phonemizer : Phonemizer
 		this.singer = singer as V6Singer;
 	}
 
+	/// <summary>为同一个词的各个音符分配原生音素；派生类可替换歌词转换方式。</summary>
+	protected virtual string[] AssignNotes(string lyric, string? hint, bool[] extend, string nativeDirectory)
+	{
+		return V6G2p.Assign(lyric, hint, LanguageId, extend, nativeDirectory);
+	}
+
 	public static bool Owns(string phonemizerName, Phonemizer? trackPhonemizer, Phonemizer self, string? noteOverride)
 	{
 		if (!string.IsNullOrEmpty(noteOverride))
@@ -93,7 +99,7 @@ public abstract class V6Phonemizer : Phonemizer
 				{
 					text = (Arpabet ? string.Join(" ", Tokens(text.Trim().Trim(new char[2] { '[', ']' })).Select(PhonemeConversion.FromArpabet)) : V6G2p.NormalizeEnglishHint(text));
 				}
-				assigned[array[num]] = V6G2p.Assign(array3[num], text, LanguageId, array[num].Select((Note note) =>
+				assigned[array[num]] = AssignNotes(array3[num], text, array[num].Select((Note note) =>
 				{
 					bool flag = IsVowelExtension(note);
 					if (!flag)
