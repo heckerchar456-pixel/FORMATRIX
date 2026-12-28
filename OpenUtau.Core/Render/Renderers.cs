@@ -30,6 +30,7 @@ namespace OpenUtau.Core.Render {
         public const string VOICEVOX = "VOICEVOX";
         public const string NEUTRINO = "NEUTRINO";
         public const string OPENSV = "OPENSV";
+        public const string LITESV = "LITESV";
         public const string OPENOV = "OPENOV";
         public const string SYNTHV_STD = "SYNTHV STD";
         public const string VOCALOID = "VOCALOID";
@@ -48,15 +49,15 @@ namespace OpenUtau.Core.Render {
         static readonly string[] diffSingerRenderers = new[] { DIFFSINGER };
         static readonly string[] voicevoxRenderers = new[] { VOICEVOX };
         static readonly string[] neutrinoRenderers = new[] { NEUTRINO };
-        static readonly string[] openSvRenderers = new[] { OPENSV };
+        static readonly string[] openSvRenderers = new[] { OPENSV, LITESV };
         static readonly string[] openOvRenderers = new[] { OPENOV };
         static readonly string[] synthVStdRenderers = new[] { SYNTHV_STD };
         static readonly string[] vocaloidRenderers = new[] { VOCALOID_LOCAL, VOCALOID };
         static readonly string[] v6Renderers = new[] {
+            VOCALOID6_LOCAL,
             VOCALOID6,
             VOCALOID6_EXP,
             VOCALOID6_EXP2,
-            VOCALOID6_LOCAL,
             VOCALOID6_EXP2_LOCAL,
         };
         static readonly string[] v7Renderers = new[] { VOCALOID7 };
@@ -73,6 +74,7 @@ namespace OpenUtau.Core.Render {
             VOICEVOX,
             NEUTRINO,
             OPENSV,
+            LITESV,
             OPENOV,
             SYNTHV_STD,
             VOCALOID,
@@ -195,6 +197,8 @@ namespace OpenUtau.Core.Render {
                 return new Neutrino.NeutrinoRenderer();
             } else if (renderer == OPENSV) {
                 return new OpenSv.OpenSvRenderer();
+            } else if (renderer == LITESV) {
+                return new OpenSv.LiteSvRenderer();
             } else if (renderer == OPENOV) {
                 return new OpenOv.OpenOvRenderer();
             } else if (renderer == SYNTHV_STD) {

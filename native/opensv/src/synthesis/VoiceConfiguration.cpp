@@ -335,7 +335,15 @@ juce::Result VoiceConfiguration::load(VoiceDatabase& database)
         }
         if (auto result = readModelReference(replacement.entries, database, "model_vocoder", "model_vocoder_arch", replacement.vocoder); result.failed())
         {
+#ifdef OPENSV_LITE
+            // Lite voices have no neural vocoder: the plugin renders them with LiteVocoder.
+            replacement.vocoder = {};
+#else
+            for (const auto& entry : replacement.entries)
+                if (entry.name == "model_vocoder" && entry.strings.size() == 1 && entry.strings[0].getSize() == 0)
+                    return juce::Result::fail("OPENSV_LITE_REQUIRED: this is a Lite voicebank (it has no neural vocoder). Install the OPENSV-LITE plugin from Downloadable dependencies.");
             return result;
+#endif
         }
         *this = std::move(replacement);
         return juce::Result::ok();

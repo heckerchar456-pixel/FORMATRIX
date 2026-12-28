@@ -1,5 +1,7 @@
 #include "synthesis/VoiceDatabase.h"
 #include "synthesis/VoiceSynthesizer.h"
+#include "synthesis/LiteScore.h"
+#include "synthesis/VoiceConfiguration.h"
 #include <cmath>
 #include <memory>
 #include <stdexcept>
@@ -84,6 +86,11 @@ OPENSV_API void* opensv_execute(void* handle, const char* operation, const char*
         const auto shouldCancel = [cancelled, cancellationContext] { return cancelled && cancelled(cancellationContext) != 0; };
         if (shouldCancel()) throw std::runtime_error("Cancelled");
         const std::string action(operation);
+#ifdef OPENSV_LITE
+        if (engine.isLite() && action == "duration") { lite::predictDurations(request, *object); }
+        else if (engine.isLite() && action == "pitch") { lite::predictPitch(request, *object); }
+        else
+#endif
         if (action == "duration") {
             auto notes = syllables(request);
             std::vector<PhonemeDuration> durations;
@@ -222,6 +229,17 @@ OPENSV_API void* opensv_inspect(const char* voice) {
         object->setProperty("styles", juce::var(styles));
         const auto rap = juce::StringArray::fromTokens(metadata.properties[".feature_rap_languages"], false);
         if (!rap.isEmpty()) object->setProperty("rap_languages", stringArray(rap));
+        {
+            // Lite voicebanks have no neural vocoder and need the OPENSV-LITE plugin library.
+            VoiceConfiguration configuration;
+            const auto loaded = configuration.load(database);
+#ifdef OPENSV_LITE
+            const bool lite = loaded.wasOk() && configuration.getVocoderModel().key.getSize() == 0;
+#else
+            const bool lite = loaded.failed() && loaded.getErrorMessage().startsWith("OPENSV_LITE_REQUIRED");
+#endif
+            if (lite) object->setProperty("lite", true);
+        }
         // Legacy containers carry their models inside the file.
         object->setProperty("embedded", true);
         output->json = juce::JSON::toString(document).toStdString();

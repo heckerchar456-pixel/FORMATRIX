@@ -1,0 +1,55 @@
+--- a/OpenUtau.Core/Render/RenderEngine.cs
++++ b/OpenUtau.Core/Render/RenderEngine.cs
+@@ -362,8 +362,7 @@
+                 bool useXsy = phrase.xsy != null && phrase.xsy.Any(x => x > 0);
+                 if (!useXsy) {
+                     var task = phrase.renderer.Render(phrase, progress, request.trackNo, cancellation, true, renderEvents);
+-                    task.Wait();
+-                    if (cancellation.IsCancellationRequested) {
++                    if (!WaitForRender(task, cancellation) || cancellation.IsCancellationRequested) {
+                         break;
+                     }
+                     planner.RegisterPcm(request.part, phrase.hash, tuple.offsetMs, tuple.estimatedLengthMs, 1, task.Result.samples);
+@@ -372,8 +371,7 @@
+                         string.Join(",", phrase.phones.Select(p => $"{p.oto2?.Set}:{p.oto2?.Alias}"));
+                     if (!XsyBlendCache.TryGetValue(xsyKey, out var blended)) {
+                         var taskA = phrase.renderer.Render(phrase, progress, request.trackNo, cancellation, true, renderEvents);
+-                        taskA.Wait();
+-                        if (cancellation.IsCancellationRequested) {
++                        if (!WaitForRender(taskA, cancellation) || cancellation.IsCancellationRequested) {
+                             break;
+                         }
+                         float[] samplesA = taskA.Result.samples;
+@@ -381,8 +379,7 @@
+                         // substituted, so the live phrase is never mutated.
+                         var variant = RenderPhrase.BuildXsyVariant(phrase);
+                         var taskB = phrase.renderer.Render(variant, progress, request.trackNo, cancellation, true);
+-                        taskB.Wait();
+-                        if (cancellation.IsCancellationRequested) {
++                        if (!WaitForRender(taskB, cancellation) || cancellation.IsCancellationRequested) {
+                             break;
+                         }
+                         float[] samplesB = taskB.Result.samples;
+@@ -437,6 +434,21 @@
+             DocManager.Inst.ExecuteCmd(new WaveformReadyNotification());
+         }
+ 
++        /// <summary>
++        /// 等待渲染任务完成。部分渲染器在取消时会让任务以取消异常结束，
++        /// 取消请求已发出时这属于正常中断，不应作为渲染错误上报。
++        /// </summary>
++        /// <returns>任务正常结束返回 true；因已请求的取消而中断返回 false。</returns>
++        private static bool WaitForRender(Task task, CancellationTokenSource cancellation) {
++            try {
++                task.Wait();
++            } catch (AggregateException e) when (cancellation.IsCancellationRequested
++                    && e.Flatten().InnerExceptions.All(inner => inner is OperationCanceledException)) {
++                return false;
++            }
++            return true;
++        }
++
+         private RealCurveUpdate[]? PublishRealCurveUpdates(UVoicePart part, RenderPhrase phrase) {
+             if (!phrase.renderer.SupportsRealCurve) {
+                 return null;
+

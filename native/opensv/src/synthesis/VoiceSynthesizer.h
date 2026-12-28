@@ -42,6 +42,7 @@ public:
     [[nodiscard]] juce::Result load(const juce::File& voice, const juce::File& modelsRoot = {});
     // Returns zero until a voice has been loaded successfully.
     [[nodiscard]] float getFrameIntervalSeconds() const noexcept;
+    [[nodiscard]] bool isLite() const noexcept { return lite; }
     [[nodiscard]] float getPitchFrameIntervalSeconds() const noexcept;
     [[nodiscard]] juce::Result predict(std::span<const TimingSyllable> syllables, std::vector<PhonemeDuration>& output) const;
     // Takes score notes and internal rests, without acoustic preroll/release.
@@ -62,5 +63,6 @@ private:
     std::vector<float> defaultStyle;
     std::map<std::string, std::vector<float>> vocalModes;
     float frameIntervalSeconds = 0.0f;
+    bool lite = false; // OPENSV-LITE voice: acoustic model + LiteVocoder only
 };
 } // namespace sv::synthesis

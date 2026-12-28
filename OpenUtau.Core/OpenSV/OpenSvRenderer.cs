@@ -15,7 +15,7 @@ using OpenUtau.Core.Util;
 
 namespace OpenUtau.Core.OpenSv;
 
-public sealed class OpenSvRenderer : IRenderer
+public class OpenSvRenderer : IRenderer
 {
 	private sealed class FloatProvider(float[] samples, int rate) : ISampleProvider
 	{
@@ -64,9 +64,11 @@ public sealed class OpenSvRenderer : IRenderer
 		OpenSvExpressions.PrepareTrack(project, track);
 	}
 
+	protected virtual string RendererName => "OPENSV";
+
 	public override string ToString()
 	{
-		return "OPENSV";
+		return RendererName;
 	}
 
 	public bool SupportsExpression(UExpressionDescriptor descriptor)

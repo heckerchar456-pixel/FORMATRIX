@@ -1,0 +1,9 @@
+id: opensv-lite
+version: 0.1.0
+description: >-
+  OPENSV-LITE: lets OpenSV render Synthesizer V Lite voicebanks (voices without a neural vocoder)
+  with a classical harmonic+noise vocoder. Lower quality than full voices; limited to the
+  voicebank's own language. Duration and pitch use simple rules, not the voicebank's models.
+entrypoints:
+  - loader: OpenSvLiteNative
+    path: libopensv_lite.so

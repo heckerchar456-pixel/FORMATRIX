@@ -10,6 +10,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 option(OPENSV_BUILD_CLI "Build the opensv-plus command-line program" ON)
 option(OPENSV_BUILD_SHARED "Build the versioned OpenSV C shared library" ON)
+option(OPENSV_LITE "Build the OPENSV-LITE plugin library (classical vocoder for Lite voicebanks)" OFF)
 set(OPENSV_JUCE_DIR "" CACHE PATH "Use an installed JUCE 9.0.3 source tree instead of the included copy")
 
 if(OPENSV_JUCE_DIR)
@@ -43,6 +44,9 @@ target_include_directories(opensv_synthesis PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>"
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>")
 target_compile_definitions(opensv_synthesis PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+if(OPENSV_LITE)
+    target_compile_definitions(opensv_synthesis PUBLIC OPENSV_LITE=1)
+endif()
 target_link_libraries(opensv_synthesis PUBLIC
     juce::juce_core juce::juce_audio_basics juce::juce_audio_formats juce::juce_dsp)
 
@@ -61,7 +65,7 @@ if(OPENSV_BUILD_SHARED)
     add_library(opensv_native ${opensv_library_kind} src/api/OpenSVApi.cpp)
     add_library(OpenSVPlus::C ALIAS opensv_native)
     set_target_properties(opensv_native PROPERTIES
-        OUTPUT_NAME opensv_native
+        OUTPUT_NAME $<IF:$<BOOL:${OPENSV_LITE}>,opensv_lite,opensv_native>
         VERSION ${PROJECT_VERSION}
         SOVERSION ${PROJECT_VERSION_MAJOR}
         CXX_VISIBILITY_PRESET hidden

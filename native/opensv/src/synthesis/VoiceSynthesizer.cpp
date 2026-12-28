@@ -6,6 +6,7 @@
 #include "VoiceConfiguration.h"
 #include "VoiceDatabase.h"
 #include "VoiceEmbeddings.h"
+#include "LiteVocoder.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -109,6 +110,10 @@ try
     }
     candidate.defaultStyle = embeddings.acousticStyle;
     candidate.vocalModes = embeddings.vocalModes;
+#ifdef OPENSV_LITE
+    candidate.lite = configuration.getVocoderModel().key.getSize() == 0;
+#endif
+    if (!candidate.lite)
     {
         const auto* entry = database.findEntry("f0model-dds");
         if (entry == nullptr)
@@ -130,6 +135,7 @@ try
             return juce::Result::fail("Voice synthesizer pitch model: " + result.getErrorMessage());
         }
     }
+    if (!candidate.lite)
     {
         DnniReader reader;
         if (const auto result = readModel(database, configuration.getDurationModel(), "gen2a", "duration", reader); result.failed())
@@ -156,6 +162,7 @@ try
             return result;
         }
     }
+    if (!candidate.lite)
     {
         DnniReader reader;
         if (const auto result = readModel(database, configuration.getVocoderModel(), "nhv", "vocoder", reader); result.failed())
@@ -188,6 +195,7 @@ float VoiceSynthesizer::getPitchFrameIntervalSeconds() const noexcept
 juce::Result VoiceSynthesizer::predictPitch(std::span<const PitchNote> notes, std::vector<float>& midiPitch, const std::function<bool()>& shouldCancel, SynthesisStatistics* statistics, State* state, std::span<const float> vibratoEnvelope, PitchControls* predictedControls, std::span<const PhonemeDuration> suppliedPhonemes) const
 try
 {
+    if (lite) return juce::Result::fail("OPENSV-LITE voices have no pitch model; supply the pitch curve in the render request.");
     if (frameIntervalSeconds == 0.0f || notes.empty())
     {
         return juce::Result::fail("Pitch prediction requires a loaded voice and score notes.");
@@ -251,6 +259,7 @@ catch (const std::bad_alloc&)
 juce::Result VoiceSynthesizer::predict(std::span<const TimingSyllable> syllables, std::vector<PhonemeDuration>& output) const
 try
 {
+    if (lite) return juce::Result::fail("OPENSV-LITE voices have no duration model; supply phoneme frames in the render request.");
     if (frameIntervalSeconds == 0.0f)
     {
         return juce::Result::fail("Voice synthesizer: no voice has been loaded");
@@ -315,6 +324,14 @@ try
         return juce::Result::fail("Cancelled");
     }
     NeuralVocoderOutput candidate;
+#ifdef OPENSV_LITE
+    if (lite)
+    {
+        if (const auto result = LiteVocoder::run(frames, candidate, shouldCancel); result.failed()) return result;
+        output = std::move(candidate);
+        return juce::Result::ok();
+    }
+#endif
     const dnnidump::Scope vocoderScope("vocoder");
     std::vector<float> shape;
     for (const auto value : controls.tension) shape.push_back(-value);

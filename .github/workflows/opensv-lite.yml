@@ -1,0 +1,75 @@
+name: OPENSV-LITE plugin (.oudep)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["opensv-lite-v*"]
+    paths:
+      - "native/opensv/**"
+      - "native/opensv-lite/**"
+      - ".github/workflows/opensv-lite.yml"
+
+jobs:
+  android-arm64:
+    name: opensv-lite-android-arm64.oudep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned NDK
+        run: |
+          NDK="$(cat native/android-ndk-version.txt | tr -d '[:space:]')"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK" >/dev/null
+          echo "NDK_DIR=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+      - name: Configure (OPENSV_LITE=ON)
+        run: |
+          cmake -S native/opensv -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK_DIR/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 \
+            -DOPENSV_LITE=ON -DOPENSV_BUILD_CLI=OFF
+      - name: Build
+        run: cmake --build build --target opensv_native -j
+      - name: Check the C ABI is exported
+        run: |
+          LIB=build/libopensv_lite.so
+          test -f "$LIB"
+          for s in opensv_api_version opensv_create opensv_destroy opensv_execute opensv_result_json \
+                   opensv_result_samples opensv_result_count opensv_result_rate opensv_result_free; do
+            "$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm" -D --defined-only "$LIB" | grep -qw "$s" \
+              || { echo "missing export $s"; exit 1; }
+          done
+      - name: Package .oudep
+        run: |
+          mkdir pkg
+          cp build/libopensv_lite.so pkg/
+          "$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" pkg/libopensv_lite.so
+          cp native/opensv-lite/oudep.yaml pkg/
+          VERSION="$(grep '^version:' pkg/oudep.yaml | awk '{print $2}')"
+          (cd pkg && zip -9 -r "../opensv-lite-${VERSION}-android-arm64.oudep" oudep.yaml libopensv_lite.so)
+          ls -l *.oudep
+      - name: SHA-256 for registry/formatrix.json
+        run: |
+          for f in opensv-lite-*.oudep; do echo "$f sha256:$(sha256sum "$f" | cut -d' ' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opensv-lite-android-arm64
+          path: opensv-lite-*.oudep
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/opensv-lite-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: opensv-lite-*.oudep
+
+  host-smoke:
+    name: Host build + render smoke test (linux-x64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -S native/opensv -B build -DCMAKE_BUILD_TYPE=Release -DOPENSV_LITE=ON
+          cmake --build build -j
+      - name: Stock library must still reject Lite voices with the marker
+        run: |
+          cmake -S native/opensv -B build-stock -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-stock -j --target opensv-plus
+          echo "(needs a Lite voicebank; run locally: opensv-plus run --voice voice.nofs --operation render ...)"

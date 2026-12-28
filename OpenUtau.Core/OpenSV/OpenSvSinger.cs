@@ -42,7 +42,7 @@ public sealed class OpenSvSinger : USinger
 
 	public string ConfigurationPath { get; }
 
-	public string ModelDirectory => ResolveModelDirectory(ConfigurationPath, Models, ModelsPath, Languages);
+	public string ModelDirectory => ResolveModelDirectory(ConfigurationPath, Models, ModelsPath);
 
 	public static string LibraryVoicesPath
 	{
@@ -58,6 +58,9 @@ public sealed class OpenSvSinger : USinger
 	}
 
 	public string SingingLanguage { get; }
+
+	/// <summary>Synthesizer V Lite voicebank (no neural vocoder); rendered by the OPENSV-LITE plugin.</summary>
+	public bool IsLite { get; }
 
 	public string[] Languages { get; }
 
@@ -98,7 +101,7 @@ public sealed class OpenSvSinger : USinger
 
 	public override IList<USubbank> Subbanks { get; } = new List<USubbank>();
 
-	public Type DefaultPhonemizerType => SingingLanguage switch
+	public Type DefaultPhonemizerType => IsLite ? LitePhonemizerType : SingingLanguage switch
 	{
 		"english" => typeof(OpenSvEnglishPhonemizer), 
 		"japanese" => typeof(OpenSvJapanesePhonemizer), 
@@ -107,6 +110,17 @@ public sealed class OpenSvSinger : USinger
 		"spanish" => typeof(OpenSvSpanishPhonemizer), 
 		"korean" => typeof(OpenSvKoreanPhonemizer), 
 		_ => throw new NotSupportedException("Unsupported NOFS default language: " + SingingLanguage), 
+	};
+
+	private Type LitePhonemizerType => SingingLanguage switch
+	{
+		"english" => typeof(LiteSvEnglishPhonemizer), 
+		"japanese" => typeof(LiteSvJapanesePhonemizer), 
+		"mandarin" => typeof(LiteSvMandarinPhonemizer), 
+		"cantonese" => typeof(LiteSvCantonesePhonemizer), 
+		"spanish" => typeof(LiteSvSpanishPhonemizer), 
+		"korean" => typeof(LiteSvKoreanPhonemizer), 
+		_ => typeof(LiteSvAutoPhonemizer), 
 	};
 
 	public override string DefaultPhonemizer => DefaultPhonemizerType.FullName;
@@ -127,7 +141,7 @@ public sealed class OpenSvSinger : USinger
 		}
 	}
 
-	internal static string ResolveModelDirectory(string configurationPath, IReadOnlyDictionary<string, string> models, string configured, IReadOnlyCollection<string>? languages = null)
+	internal static string ResolveModelDirectory(string configurationPath, IReadOnlyDictionary<string, string> models, string configured)
 	{
 		if (models.Count == 0 || models.All((KeyValuePair<string, string> m) => File.Exists(ModelPath(m.Key, m.Value, configured))))
 		{
@@ -145,11 +159,7 @@ public sealed class OpenSvSinger : USinger
 			num++;
 			parent = parent.Parent;
 		}
-		// 声库只携带部分模型时，借用其他已完整安装声库的同族共享模型。
-		IEnumerable<OpenSvModelDonor> donors = SingletonBase<SingerManager>.Inst.Singers.Values.OfType<OpenSvSinger>()
-			.Where((OpenSvSinger s) => s.ConfigurationPath != configurationPath)
-			.Select((OpenSvSinger s) => new OpenSvModelDonor(s.Languages, s.Models));
-		return OpenSvModelFallback.TryBuild(configurationPath, configured, models, languages, donors) ?? configured;
+		return configured;
 	}
 
 	internal string ResolvedModelPath(string family, string id)
@@ -175,6 +185,7 @@ public sealed class OpenSvSinger : USinger
 		Version = rootElement.GetProperty("version").ToString();
 		Author = (rootElement.TryGetProperty("vendor", out var value) ? (value.GetString() ?? "") : "");
 		SingingLanguage = rootElement.GetProperty("language").GetString() ?? "english";
+		IsLite = rootElement.TryGetProperty("lite", out var liteValue) && liteValue.ValueKind == JsonValueKind.True;
 		Languages = (rootElement.TryGetProperty("support_languages", out var value2) ? value2.EnumerateArray().Select((JsonElement p) =>
 		{
 			JsonElement jsonElement = p;

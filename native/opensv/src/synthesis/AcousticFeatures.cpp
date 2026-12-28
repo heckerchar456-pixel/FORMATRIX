@@ -141,6 +141,8 @@ juce::Result AcousticFeatures::findLanguageIndex(std::string_view language, std:
         {
             if (found != phoneSets.size())
             {
+                // Lite voices embed the same table twice; identical tables are not ambiguous.
+                if (phoneSets[candidate].symbols == phoneSets[found].symbols) continue;
                 return juce::Result::fail("Acoustic phoneme language matches more than one phone set.");
             }
             found = candidate;

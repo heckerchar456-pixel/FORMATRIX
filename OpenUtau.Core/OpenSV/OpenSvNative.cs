@@ -127,6 +127,10 @@ public static class OpenSvNative
 
 	public unsafe static NativeResult Execute(OpenSvSinger singer, string operation, object request, CancellationToken cancellation = default(CancellationToken))
 	{
+		if (OpenSvLiteNative.IsLiteVoice(singer.ConfigurationPath))
+		{
+			return OpenSvLiteNative.Execute(singer, operation, request, cancellation);
+		}
 		Gate.Wait(cancellation);
 		try
 		{
@@ -154,7 +158,14 @@ public static class OpenSvNative
 					nint num = opensv_create(singer.ConfigurationPath, singer.ModelDirectory, array2, array2.Length);
 					if (num == IntPtr.Zero)
 					{
-						throw new InvalidDataException(Encoding.UTF8.GetString(array2).TrimEnd('\0'));
+						string createError = Encoding.UTF8.GetString(array2).TrimEnd('\0');
+						if (createError.StartsWith("OPENSV_LITE_REQUIRED"))
+						{
+							// Lite voicebank (no neural vocoder): rendered by the OPENSV-LITE plugin.
+							OpenSvLiteNative.MarkLite(singer.ConfigurationPath);
+							return OpenSvLiteNative.Execute(singer, operation, request, cancellation);
+						}
+						throw new InvalidDataException(createError);
 					}
 					CachedVoice?.Dispose();
 					CachedVoice = new VoiceHandle(num);
