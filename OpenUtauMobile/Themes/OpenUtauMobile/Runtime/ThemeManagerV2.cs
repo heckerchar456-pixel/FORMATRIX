@@ -13,6 +13,7 @@ public static class ThemeManagerV2
 {
     private static readonly ThemeResourceBridge ResourceBridge = new();
     private static ThemeVariant? _currentVariant;
+    private static int _currentMode = -1;
 
     private static readonly IReadOnlyDictionary<string, string> LegacyBrushAliases = new Dictionary<string, string>
     {
@@ -98,7 +99,7 @@ public static class ThemeManagerV2
     {
         Color seed = ThemeSeedResolver.ResolveSeed(provider, out source, out fallbackReason);
         ThemeVariant variant = Application.Current?.ActualThemeVariant ?? ThemeVariant.Default;
-        if (seed == CurrentSeed && variant == _currentVariant)
+        if (seed == CurrentSeed && variant == _currentVariant && LunaiThemes.Current == _currentMode)
         {
             return seed;
         }
@@ -116,6 +117,7 @@ public static class ThemeManagerV2
 
         CurrentSeed = seed;
         _currentVariant = variant;
+        _currentMode = LunaiThemes.Current;
 
         ThemeScheme scheme = ThemeGenerator.Generate(seed, variant);
         ResourceBridge.EnsureAttached(Application.Current);

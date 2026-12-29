@@ -108,7 +108,6 @@ try
             for (const auto& language : *languages) candidate.rapLanguages.push_back(language.toString().toStdString());
         }
     }
-    candidate.defaultStyle = embeddings.acousticStyle;
     candidate.vocalModes = embeddings.vocalModes;
 #ifdef OPENSV_LITE
     candidate.lite = configuration.getVocoderModel().key.getSize() == 0;
@@ -157,6 +156,9 @@ try
         {
             return result;
         }
+        // NOFS 可能只提供命名模式而没有 (default)，此时沿用声学模型自带的默认风格。
+        const auto style = candidate.acoustic.getDefaultStyle();
+        candidate.defaultStyle.assign(style.begin(), style.end());
         if (const auto result = readFrameInterval(reader, candidate.frameIntervalSeconds); result.failed())
         {
             return result;

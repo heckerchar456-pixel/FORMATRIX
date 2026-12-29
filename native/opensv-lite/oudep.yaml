@@ -1,5 +1,5 @@
 id: opensv-lite
-version: 0.1.0
+version: 0.1.1
 description: >-
   OPENSV-LITE: lets OpenSV render Synthesizer V Lite voicebanks (voices without a neural vocoder)
   with a classical harmonic+noise vocoder. Lower quality than full voices; limited to the

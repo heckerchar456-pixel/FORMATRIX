@@ -411,7 +411,7 @@
     <value>Переключение светлой и тёмной темы, следование системной теме и другое.</value>
   </data>
   <data name="Settings.Appearance.ThemeColor.Desc" xml:space="preserve">
-    <value>Использовать акцентный цвет системы или выбрать собственный исходный цвет.</value>
+    <value>Выберите тему. Для полного вида UTAU перезапустите приложение.</value>
   </data>
   <data name="Settings.Appearance.ThemeColor.Mode.FollowSystem" xml:space="preserve">
     <value>Следовать системе</value>
@@ -549,7 +549,7 @@
     <value>Удалить из списка</value>
   </data>
   <data name="Home.Brand.Name" xml:space="preserve">
-    <value>Formatrix X Studio (FX)</value>
+    <value>OpenUtau Mobile</value>
   </data>
   <data name="Home.Recovery.Message" xml:space="preserve">
     <value>Восстановлено после аварийного завершения: </value>
@@ -975,52 +975,25 @@
     <value>О программе</value>
   </data>
   <data name="About.Version" xml:space="preserve">
-    <value>Версия</value>
+    <value>Версия </value>
   </data>
   <data name="About.CoreVersion" xml:space="preserve">
-    <value>Версия ядра</value>
+    <value>Версия ядра </value>
   </data>
   <data name="About.BuildNumber" xml:space="preserve">
-    <value>Номер сборки</value>
+    <value>Номер сборки </value>
   </data>
   <data name="About.BuildTime" xml:space="preserve">
-    <value>Время сборки (UTC)</value>
+    <value>Время сборки (UTC) </value>
   </data>
   <data name="About.BuildMachine" xml:space="preserve">
-    <value>Система сборки</value>
+    <value>Система сборки </value>
   </data>
   <data name="About.CommitId" xml:space="preserve">
-    <value>ID коммита</value>
+    <value>ID коммита </value>
   </data>
   <data name="About.ActionId" xml:space="preserve">
-    <value>ID запуска Action</value>
-  </data>
-  <data name="About.PluginCompatibility" xml:space="preserve">
-    <value>Совместимость плагинов</value>
-  </data>
-  <data name="About.MinimumContractVersion" xml:space="preserve">
-    <value>Минимальная версия контракта</value>
-  </data>
-  <data name="About.BuildInformation" xml:space="preserve">
-    <value>Сведения о сборке</value>
-  </data>
-  <data name="About.Update.Check" xml:space="preserve">
-    <value>Проверить обновления</value>
-  </data>
-  <data name="About.Update.Checking" xml:space="preserve">
-    <value>Проверка…</value>
-  </data>
-  <data name="About.Update.Now" xml:space="preserve">
-    <value>Обновить сейчас</value>
-  </data>
-  <data name="About.Update.Error" xml:space="preserve">
-    <value>Не удалось проверить обновления</value>
-  </data>
-  <data name="About.Update.UpToDate" xml:space="preserve">
-    <value>Установлена последняя версия</value>
-  </data>
-  <data name="About.Update.Found" xml:space="preserve">
-    <value>Доступна новая версия</value>
+    <value>ID запуска Action </value>
   </data>
   <data name="About.ProjectHome" xml:space="preserve">
     <value>Страница проекта</value>
@@ -1035,7 +1008,7 @@
     <value>Сторонние библиотеки и участники</value>
   </data>
   <data name="About.Contribute" xml:space="preserve">
-    <value>Помогите сделать Formatrix X Studio (FX) лучше</value>
+    <value>Помогите сделать OpenUtau Mobile лучше</value>
   </data>
   <data name="About.Contribute.Desc" xml:space="preserve">
     <value>Сообщить об ошибке | Предложить функцию | Внести вклад в код</value>
@@ -1053,7 +1026,7 @@
     <value>Не удалось открыть ссылку</value>
   </data>
   <data name="ErrorDialog.Title" xml:space="preserve">
-    <value>Ошибка выполнения Formatrix X Studio (FX)</value>
+    <value>Ошибка выполнения OpenUtau Mobile</value>
   </data>
   <data name="ErrorDialog.UnknownError" xml:space="preserve">
     <value>Неизвестная ошибка</value>
@@ -1175,29 +1148,9 @@
   <data name="Picker.Singer.Title" xml:space="preserve">
     <value>Выбрать банк</value>
   </data>
-  <data name="Picker.Singer.Clear" xml:space="preserve"><value>Очистить банк</value></data>
-  <data name="Picker.Singer.Cleared" xml:space="preserve"><value>Банк для дорожки «{0}» очищен.</value></data>
   <data name="Picker.Phonemizer.Title" xml:space="preserve">
     <value>Выбрать фонемайзер</value>
   </data>
-  <data name="Picker.Phonemizer.Language.DE" xml:space="preserve"><value>Немецкий</value></data>
-  <data name="Picker.Phonemizer.Language.EN" xml:space="preserve"><value>Английский</value></data>
-  <data name="Picker.Phonemizer.Language.ES" xml:space="preserve"><value>Испанский</value></data>
-  <data name="Picker.Phonemizer.Language.FI" xml:space="preserve"><value>Финский</value></data>
-  <data name="Picker.Phonemizer.Language.FIL" xml:space="preserve"><value>Филиппинский</value></data>
-  <data name="Picker.Phonemizer.Language.FR" xml:space="preserve"><value>Французский</value></data>
-  <data name="Picker.Phonemizer.Language.IT" xml:space="preserve"><value>Итальянский</value></data>
-  <data name="Picker.Phonemizer.Language.JA" xml:space="preserve"><value>Японский</value></data>
-  <data name="Picker.Phonemizer.Language.KO" xml:space="preserve"><value>Корейский</value></data>
-  <data name="Picker.Phonemizer.Language.PL" xml:space="preserve"><value>Польский</value></data>
-  <data name="Picker.Phonemizer.Language.PT" xml:space="preserve"><value>Португальский</value></data>
-  <data name="Picker.Phonemizer.Language.RU" xml:space="preserve"><value>Русский</value></data>
-  <data name="Picker.Phonemizer.Language.TH" xml:space="preserve"><value>Тайский</value></data>
-  <data name="Picker.Phonemizer.Language.TR" xml:space="preserve"><value>Турецкий</value></data>
-  <data name="Picker.Phonemizer.Language.UK" xml:space="preserve"><value>Украинский</value></data>
-  <data name="Picker.Phonemizer.Language.VI" xml:space="preserve"><value>Вьетнамский</value></data>
-  <data name="Picker.Phonemizer.Language.ZH" xml:space="preserve"><value>Китайский</value></data>
-  <data name="Picker.Phonemizer.Language.ZH-YUE" xml:space="preserve"><value>Кантонский</value></data>
   <data name="Picker.Renderer.Title" xml:space="preserve">
     <value>Выбрать рендерер</value>
   </data>
@@ -1439,7 +1392,7 @@
     <value>Добро пожаловать</value>
   </data>
   <data name="SetupWizard.Step0.Desc" xml:space="preserve">
-    <value>Formatrix X Studio (FX) — это кроссплатформенный редактор синтеза вокала, поддерживающий UTAU, DiffSinger, Vogen и другие движки. Уделите минуту базовой настройке, чтобы начать творить.</value>
+    <value>OpenUtau Mobile — это кроссплатформенный редактор синтеза вокала, поддерживающий UTAU, DiffSinger, Vogen и другие движки. Уделите минуту базовой настройке, чтобы начать творить.</value>
   </data>
   <data name="SetupWizard.Step0.Skip" xml:space="preserve">
     <value>Пропустить</value>
@@ -1493,7 +1446,7 @@
     <value>Настройка завершена</value>
   </data>
   <data name="SetupWizard.Step3.Desc" xml:space="preserve">
-    <value>Вы готовы использовать Formatrix X Studio (FX)!</value>
+    <value>Вы готовы использовать OpenUtau Mobile!</value>
   </data>
   <data name="SetupWizard.Finish" xml:space="preserve">
     <value>Готово</value>
@@ -2136,10 +2089,6 @@
   <data name="PianoRoll.PitchTarget.FollowGraph" xml:space="preserve"><value>Цель рисования: по графу ({0})</value></data>
   <data name="PianoRoll.PitchTarget.Deviation" xml:space="preserve"><value>Цель рисования: отклонение (PITD)</value></data>
   <data name="PianoRoll.PitchTarget.Override" xml:space="preserve"><value>Цель рисования: переопределение (PITO)</value></data>
-  <data name="PianoRoll.PitchTarget.Title" xml:space="preserve"><value>Цель кисти высоты тона</value></data>
-  <data name="PianoRoll.PitchTarget.Option.Auto" xml:space="preserve"><value>По графу (G)</value></data>
-  <data name="PianoRoll.PitchTarget.Option.Deviation" xml:space="preserve"><value>Отклонение (PITD)</value></data>
-  <data name="PianoRoll.PitchTarget.Option.Override" xml:space="preserve"><value>Переопределение (PITO)</value></data>
   <data name="Settings.Edit.ShowPitchPenHitArea" xml:space="preserve"><value>Показывать область кисти высоты тона</value></data>
   <data name="RendererSettings.Title" xml:space="preserve">
     <value>Настройки рендеринга дорожки</value>
@@ -2187,7 +2136,7 @@
     <value>Невозможно выполнить граф выражений «{0}»: {1}</value>
   </data>
   <data name="RendererSettings.Warning.HifiSampler" xml:space="preserve">
-    <value>Предупреждение: это встроенная реализация HIFISAMPLER в Formatrix X Studio (FX). Рекомендуем переключиться на CLASSIC → hifisampler, чтобы использовать официальную реализацию.</value>
+    <value>Предупреждение: это встроенная реализация HIFISAMPLER в OpenUtau Mobile. Рекомендуем переключиться на CLASSIC → hifisampler, чтобы использовать официальную реализацию.</value>
   </data>
   <data name="RendererSettings.Warning.WorldlineR2" xml:space="preserve">
     <value>Предупреждение: разработка Worldline-R2 не завершена, и он устарел. Использование не рекомендуется.</value>
@@ -2244,7 +2193,7 @@
     <value>Вы доверяете плагину «{0}»?</value>
   </data>
   <data name="PluginManager.TrustMessage" xml:space="preserve">
-    <value>Плагины имеют те же разрешения, что и приложение. Вредоносные плагины могут читать или раскрывать личную информацию, изменять или удалять файлы либо выполнять другие вредоносные действия.&#10;&#10;Разработчики Formatrix X Studio (FX) не несут ответственности за поведение плагинов. Устанавливайте плагины только из надёжных источников.</value>
+    <value>Плагины имеют те же разрешения, что и приложение. Вредоносные плагины могут читать или раскрывать личную информацию, изменять или удалять файлы либо выполнять другие вредоносные действия.&#10;&#10;Разработчики OpenUtau Mobile не несут ответственности за поведение плагинов. Устанавливайте плагины только из надёжных источников.</value>
   </data>
   <data name="PluginManager.Continue" xml:space="preserve">
     <value>Продолжить</value>
@@ -2397,13 +2346,32 @@
   <data name="PianoRoll.Selection.Copied" xml:space="preserve">
     <value>Скопировано нот: {0}</value>
   </data>
+  <data name="TrackSettings.Title" xml:space="preserve"><value>Настройки дорожки</value></data>
+  <data name="TrackSettings.HoldHint" xml:space="preserve"><value>Нажмите и удерживайте название или фон дорожки, чтобы открыть настройки</value></data>
   <data name="TrackSettings.Singer" xml:space="preserve"><value>Банк</value></data>
+  <data name="TrackSettings.ChooseSinger" xml:space="preserve"><value>Выбрать банк</value></data>
   <data name="TrackSettings.Phonemizer" xml:space="preserve"><value>Фонемайзер</value></data>
+  <data name="TrackSettings.ChoosePhonemizer" xml:space="preserve"><value>Выбрать фонемайзер</value></data>
   <data name="TrackSettings.Renderer" xml:space="preserve"><value>Рендерер</value></data>
+  <data name="TrackSettings.Resampler" xml:space="preserve"><value>Ресемплер</value></data>
+  <data name="TrackSettings.Wavtool" xml:space="preserve"><value>Wavtool</value></data>
+  <data name="TrackSettings.Expressions" xml:space="preserve"><value>Значения выражений…</value></data>
+  <data name="TrackSettings.Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="TrackSettings.NoSinger" xml:space="preserve"><value>Банк не выбран</value></data>
+  <data name="TrackSettings.NoRenderers" xml:space="preserve"><value>Для этого банка нет поддерживаемых рендереров.</value></data>
+  <data name="TrackSettings.MissingSinger" xml:space="preserve"><value>Выберите банк для настройки рендеринга.</value></data>
+  <data name="TrackSettings.NoCompatibleTools" xml:space="preserve"><value>Нет совместимой пары ресемплера и wavtool.</value></data>
+  <data name="TrackSettings.Error.Stale" xml:space="preserve"><value>Дорожка изменилась, пока были открыты настройки. Закройте и откройте настройки снова.</value></data>
+  <data name="TrackSettings.Error.Busy" xml:space="preserve"><value>Выполняется другое изменение. Завершите его перед применением настроек дорожки.</value></data>
+  <data name="TrackSettings.Error.MissingSinger" xml:space="preserve"><value>Выберите установленный банк перед изменением настроек рендеринга.</value></data>
+  <data name="TrackSettings.Error.SingerUnavailable" xml:space="preserve"><value>Выбранный банк больше недоступен. Выберите его снова.</value></data>
+  <data name="TrackSettings.Error.PhonemizerUnavailable" xml:space="preserve"><value>Выбранный фонемайзер больше недоступен. Выберите его снова.</value></data>
+  <data name="TrackSettings.Error.Renderer" xml:space="preserve"><value>Выберите рендерер, совместимый с этим банком.</value></data>
+  <data name="TrackSettings.Error.Tools" xml:space="preserve"><value>Выберите совместимые ресемплер и wavtool.</value></data>
+  <data name="TrackSettings.Error.Apply" xml:space="preserve"><value>Не удалось применить настройки дорожки.</value></data>
   <data name="NoteProperties.PhonemizerUnavailable" xml:space="preserve"><value>Фонемайзер «{0}» недоступен.</value></data>
   <data name="Picker.Phonemizer.Empty" xml:space="preserve"><value>Нет доступных фонемайзеров.</value></data>
   <data name="SingerManagement.NoResults" xml:space="preserve"><value>Нет банков, соответствующих запросу.</value></data>
-  <data name="SingerManagement.FilterAll" xml:space="preserve"><value>Все</value></data>
   <data name="ExpressionGraph.Title" xml:space="preserve"><value>Expression graphs</value></data>
   <data name="ExpressionGraph.LibraryTitle" xml:space="preserve"><value>Графы выражений проекта</value></data>
   <data name="ExpressionGraph.AllRenderers" xml:space="preserve"><value>All renderers</value></data>
@@ -2674,24 +2642,6 @@ Applying replaces the source of this input.</value></data>
   <data name="Settings.Edit.ShowGhostNotes.Desc" xml:space="preserve">
     <value>Показывать на фоне пианоролла ноты других дорожек, пересекающихся с текущим фрагментом.</value>
   </data>
-  <data name="Settings.Edit.NoteCreationPreview" xml:space="preserve">
-    <value>Показывать заготовку перед созданием ноты</value>
-  </data>
-  <data name="Settings.Edit.NoteCreationPreview.Desc" xml:space="preserve">
-    <value>Щелчок по пустому месту показывает заготовку «+», нажмите её, чтобы создать ноту. Если выключено, нота создаётся сразу (на компьютере — двойным щелчком).</value>
-  </data>
-  <data name="Settings.Edit.NoteVerticalInset" xml:space="preserve">
-    <value>Вертикальный отступ нот</value>
-  </data>
-  <data name="Settings.Edit.NoteVerticalInset.Desc" xml:space="preserve">
-    <value>Пустое место над и под каждой нотой в пиано-ролле, в пикселях.</value>
-  </data>
-  <data name="Settings.Edit.NoteCornerRadius" xml:space="preserve">
-    <value>Скругление углов нот</value>
-  </data>
-  <data name="Settings.Edit.NoteCornerRadius.Desc" xml:space="preserve">
-    <value>Радиус скругления углов нот в пиано-ролле, в пикселях.</value>
-  </data>
   <data name="Common.More" xml:space="preserve">
     <value>Другие действия</value>
   </data>
@@ -2752,17 +2702,55 @@ Applying replaces the source of this input.</value></data>
   <data name="PluginDetails.ContractVersion" xml:space="preserve"><value>Версия контракта</value></data>
   <data name="PluginDetails.Phonemizer" xml:space="preserve"><value>Фонемайзер</value></data>
   <data name="PluginDetails.BatchEdit" xml:space="preserve"><value>Инструмент пакетного редактирования</value></data>
-  <data name="Settings.Edit.SingerNameLanguage" xml:space="preserve"><value>Язык отображения имён певцов</value></data>
-  <data name="Settings.Edit.SingerNameLanguage.Original" xml:space="preserve"><value>Исходное имя</value></data>
-  <data name="Settings.Edit.Metronome.Volume" xml:space="preserve"><value>Громкость</value></data>
-  <data name="Settings.Edit.Metronome.HighFrequency" xml:space="preserve"><value>Высокая частота</value></data>
-  <data name="Settings.Edit.Metronome.LowFrequency" xml:space="preserve"><value>Низкая частота</value></data>
-  <data name="Settings.Render.SkipRenderingMutedTracks" xml:space="preserve"><value>Пропускать заглушённые дорожки при рендеринге</value></data>
-  <data name="Settings.Render.MergePhrases" xml:space="preserve"><value>Интервал объединения фраз</value></data>
-  <data name="Settings.Render.MergePhrases.Auto" xml:space="preserve"><value>Автообъединение</value></data>
-  <data name="Settings.Render.DiffSingerDepth" xml:space="preserve"><value>Глубина рендеринга</value></data>
-  <data name="Settings.Render.DiffSingerTensorCache" xml:space="preserve"><value>Кэш тензоров</value></data>
-  <data name="Settings.Render.DiffSingerVarianceLocalPitchPatch" xml:space="preserve"><value>Сохранять детали вокала в неизменённых участках</value></data>
-  <data name="Settings.Render.DiffSingerLangCodeHide" xml:space="preserve"><value>Скрывать языковые префиксы в редакторе фонем</value></data>
-  <data name="Settings.File.RememberFileTypes" xml:space="preserve"><value>Запоминать файлы этих форматов в списке недавних</value></data>
+  <data name="Settings.Appearance.ThemeColor.SelectColor" xml:space="preserve">
+    <value>Select Color</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme" xml:space="preserve">
+    <value>My theme</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Background" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Surface" xml:space="preserve">
+    <value>Surfaces</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Panel" xml:space="preserve">
+    <value>Panels</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Accent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.WhiteKey" xml:space="preserve">
+    <value>White keys</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.BlackKey" xml:space="preserve">
+    <value>Black keys</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Import" xml:space="preserve">
+    <value>Import theme</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Export" xml:space="preserve">
+    <value>Export theme</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Exported" xml:space="preserve">
+    <value>Theme exported</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Invalid" xml:space="preserve">
+    <value>That file is not a valid theme</value>
+  </data>
+  <data name="Settings.Appearance.Background" xml:space="preserve">
+    <value>Piano roll background</value>
+  </data>
+  <data name="Settings.Appearance.Background.Choose" xml:space="preserve">
+    <value>Choose image</value>
+  </data>
+  <data name="Settings.Appearance.Background.Remove" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
 </root>

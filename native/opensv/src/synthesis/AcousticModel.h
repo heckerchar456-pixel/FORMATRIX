@@ -36,6 +36,8 @@ public:
 
     [[nodiscard]] juce::Result load(const DnniReader& reader, std::size_t rootNode = 0,
                                    std::span<const float> speakerOverride = {}, std::span<const float> styleOverride = {});
+    // 32-channel default style (NOFS override or the model's serialized value).
+    [[nodiscard]] std::span<const float> getDefaultStyle() const noexcept { return defaultStyle; }
     // Whole-utterance inference with the database's default vocal mode and supplied timing/F0.
     // The seed selects our deterministic noise stream, not the original editor's retake schedule.
     [[nodiscard]] juce::Result run(std::span<const TimedPhoneme> phonemes, std::span<const float> logF0, DnniTensor& output, std::uint32_t noiseSeed = 5489, State* state = nullptr, const std::function<bool()>& shouldCancel = {}, DnniRunStatistics* statistics = nullptr, const DnniTensor* style = nullptr, std::span<const float> toneShift = {}) const;

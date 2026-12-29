@@ -1,0 +1,41 @@
+--- a/native/opensv/src/synthesis/AcousticModel.h
++++ b/native/opensv/src/synthesis/AcousticModel.h
+@@ -36,6 +36,8 @@
+ 
+     [[nodiscard]] juce::Result load(const DnniReader& reader, std::size_t rootNode = 0,
+                                    std::span<const float> speakerOverride = {}, std::span<const float> styleOverride = {});
++    // 32-channel default style (NOFS override or the model's serialized value).
++    [[nodiscard]] std::span<const float> getDefaultStyle() const noexcept { return defaultStyle; }
+     // Whole-utterance inference with the database's default vocal mode and supplied timing/F0.
+     // The seed selects our deterministic noise stream, not the original editor's retake schedule.
+     [[nodiscard]] juce::Result run(std::span<const TimedPhoneme> phonemes, std::span<const float> logF0, DnniTensor& output, std::uint32_t noiseSeed = 5489, State* state = nullptr, const std::function<bool()>& shouldCancel = {}, DnniRunStatistics* statistics = nullptr, const DnniTensor* style = nullptr, std::span<const float> toneShift = {}) const;
+--- a/native/opensv/src/synthesis/VoiceSynthesizer.cpp
++++ b/native/opensv/src/synthesis/VoiceSynthesizer.cpp
+@@ -108,7 +108,6 @@
+             for (const auto& language : *languages) candidate.rapLanguages.push_back(language.toString().toStdString());
+         }
+     }
+-    candidate.defaultStyle = embeddings.acousticStyle;
+     candidate.vocalModes = embeddings.vocalModes;
+ #ifdef OPENSV_LITE
+     candidate.lite = configuration.getVocoderModel().key.getSize() == 0;
+@@ -157,6 +156,9 @@
+         {
+             return result;
+         }
++        // NOFS 可能只提供命名模式而没有 (default)，此时沿用声学模型自带的默认风格。
++        const auto style = candidate.acoustic.getDefaultStyle();
++        candidate.defaultStyle.assign(style.begin(), style.end());
+         if (const auto result = readFrameInterval(reader, candidate.frameIntervalSeconds); result.failed())
+         {
+             return result;
+--- a/native/opensv-lite/oudep.yaml
++++ b/native/opensv-lite/oudep.yaml
+@@ -1,5 +1,5 @@
+ id: opensv-lite
+-version: 0.1.0
++version: 0.1.1
+ description: >-
+   OPENSV-LITE: lets OpenSV render Synthesizer V Lite voicebanks (voices without a neural vocoder)
+   with a classical harmonic+noise vocoder. Lower quality than full voices; limited to the
+

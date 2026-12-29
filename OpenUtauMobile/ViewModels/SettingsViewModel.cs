@@ -1,6 +1,5 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reactive;
@@ -284,24 +283,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     [Reactive]
     public LanguageOption? SelectedLanguageOption { get; set; }
 
-    /// <summary>歌手原名和可选译名的语言。</summary>
-    public IReadOnlyList<LanguageOption> SingerNameLanguages { get; private set; } = [];
-
-    /// <summary>当前歌手名称显示语言。</summary>
-    [Reactive] public LanguageOption? SelectedSingerNameLanguage { get; set; }
-
-    private static readonly Preferences.SerializablePreferences DefaultSettings = new();
-
-    /// <summary>节拍器滑块双击时恢复的默认值。</summary>
-    public static double DefaultMetronomeVolume => DefaultSettings.MetronomeVolume;
-    public static double DefaultMetronomeHighFrequency => DefaultSettings.MetronomeHighFrequency;
-    public static double DefaultMetronomeLowFrequency => DefaultSettings.MetronomeLowFrequency;
-
-    /// <summary>节拍器的音量百分比及强拍、弱拍频率。</summary>
-    [Reactive] public int MetronomeVolume { get; set; }
-    [Reactive] public int MetronomeHighFrequency { get; set; }
-    [Reactive] public int MetronomeLowFrequency { get; set; }
-
     // ── Appearance ───────────────────────────────────────────────────
     /// <summary>可选主题列表，Light / Dark / Follow System。</summary>
     public IReadOnlyList<ThemeOption> AvailableThemes { get; } = new List<ThemeOption>
@@ -318,13 +299,40 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     /// <summary>主题色模式选项。</summary>
     public IReadOnlyList<ThemeColorModeOption> AvailableThemeColorModes { get; } = new List<ThemeColorModeOption>
     {
-        new((int)ThemeColorMode.FollowSystem, L.S("Settings.Appearance.ThemeColor.Mode.FollowSystem")),
-        new((int)ThemeColorMode.Custom, L.S("Settings.Appearance.ThemeColor.Mode.Custom")),
+        new(LunaiThemes.OpenUtau, "OpenUtau"),
+        new(LunaiThemes.Lunai, "LUNAI OpenUTAU"),
+        new(LunaiThemes.Utau, "UTAU"),
+        new(LunaiThemes.Master, "OldUI"),
+        new((int)ThemeColorMode.Custom, L.S("Settings.Appearance.ThemeColor.SelectColor")),
+        new(CustomTheme.Mode, L.S("Settings.Appearance.CustomTheme")),
     };
 
     /// <summary>当前主题色模式。</summary>
     [Reactive]
     public ThemeColorModeOption? SelectedThemeColorMode { get; set; }
+
+    /// <summary>选择 OldUI 后需要重启应用才能完整生效，用于显示全屏重启提示。</summary>
+    [Reactive]
+    public bool IsRestartRequired { get; set; }
+
+    /// <summary>OpenUtau 主题的播放特效设置（仅该主题下显示）。</summary>
+    [Reactive]
+    public bool IsOpenUtauTheme { get; set; }
+    [Reactive]
+    public bool ThemeFxEnabled { get; set; }
+    [Reactive]
+    public double ThemeFxGlow { get; set; }
+    [Reactive]
+    public double ThemeFxTrail { get; set; }
+    [Reactive]
+    public double ThemeFxParticles { get; set; }
+
+    /// <summary>应用是否以 OldUI 模式启动（决定是否显示“返回 Dev UI”按钮）。</summary>
+    [Reactive]
+    public bool IsOldUi { get; set; }
+
+    /// <summary>从 OldUI 返回 Dev UI（LUNAI 主题）并要求重启。</summary>
+    public ReactiveCommand<Unit, Unit> BackToDevCommand { get; private set; } = null!;
 
     /// <summary>预设主题色集合。</summary>
     [Reactive]
@@ -551,24 +559,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     [Reactive]
     public bool ShowGhostNotes { get; set; }
 
-    /// <summary>单击空白处是否先显示新音符占位框。</summary>
-    [Reactive]
-    public bool NoteCreationPreview { get; set; }
-
-    /// <summary>音符圆角半径（像素）。</summary>
-    [Reactive]
-    public int NoteCornerRadius { get; set; }
-
-    /// <summary>音符上下间距（像素）。</summary>
-    [Reactive]
-    public int NoteVerticalInset { get; set; }
-
-    /// <summary>音符间距滑块的上限。</summary>
-    public const double NoteVerticalInsetSliderMaximum = PianoRollViewModel.NoteVerticalInsetMaximum;
-
-    /// <summary>音符圆角滑块的上限。</summary>
-    public const double NoteCornerRadiusSliderMaximum = PianoRollViewModel.NoteCornerRadiusMaximum;
-
     /// <summary>扩展音符命中范围前后增加的 Tick 数。</summary>
     [Reactive]
     public int PitchPenNoteHitTickExtension { get; set; }
@@ -593,11 +583,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     [Reactive]
     public bool AutoSaveEnabled { get; set; }
 
-    /// <summary>最近打开记录中允许添加的导入文件格式。</summary>
-    [Reactive] public bool RememberMid { get; set; }
-    [Reactive] public bool RememberUst { get; set; }
-    [Reactive] public bool RememberVsqx { get; set; }
-
     // ── Render & Performance ────────────────────────────────────────
     /// <summary>是否显示全局性能监视悬浮层。</summary>
     [Reactive]
@@ -615,28 +600,9 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     [Reactive]
     public int DiffSingerStepsPitch { get; set; }
 
-    /// <summary>DiffSinger 渲染深度百分比。</summary>
-    [Reactive] public double DiffSingerDepthPercent { get; set; }
-
-    /// <summary>DiffSinger 张量缓存、局部音高补丁和语言前缀显示偏好。</summary>
-    [Reactive] public bool DiffSingerTensorCache { get; set; }
-    [Reactive] public bool DiffSingerVarianceLocalPitchPatch { get; set; }
-    [Reactive] public bool DiffSingerLangCodeHide { get; set; }
-
-    /// <summary>乐句合并间隔秒数，零表示自动。</summary>
-    [Reactive] public double MergePhrasesSec { get; set; }
-
-    /// <summary>乐句合并间隔的本地化读数。</summary>
-    public string MergePhrasesIntervalText => MergePhrasesSec == 0
-        ? L.S("Settings.Render.MergePhrases.Auto")
-        : string.Format(CultureInfo.CurrentCulture, "{0:0.#} s", MergePhrasesSec);
-
     /// <summary>是否启用预渲染。</summary>
     [Reactive]
     public bool PreRenderEnabled { get; set; }
-
-    /// <summary>渲染时是否跳过静音轨道。</summary>
-    [Reactive] public bool SkipRenderingMutedTracks { get; set; }
 
     /// <summary>在编曲分片内显示乐句渲染进度。</summary>
     [Reactive] public bool RenderStatusInTrackBar { get; set; }
@@ -923,7 +889,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
                 GraphicsBackendSettings.RefreshLocalization();
                 Preferences.Default.Language = opt.Code;
                 Preferences.Save();
-                this.RaisePropertyChanged(nameof(MergePhrasesIntervalText));
             })
             .DisposeWith(_disposables);
     }
@@ -931,13 +896,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     /// <summary>初始化文件与存储设置及变更订阅。</summary>
     private void InitializeStorageSettings()
     {
-        RememberMid = Preferences.Default.RememberMid;
-        RememberUst = Preferences.Default.RememberUst;
-        RememberVsqx = Preferences.Default.RememberVsqx;
-        SaveSetting(this.WhenAnyValue(x => x.RememberMid), value => Preferences.Default.RememberMid = value);
-        SaveSetting(this.WhenAnyValue(x => x.RememberUst), value => Preferences.Default.RememberUst = value);
-        SaveSetting(this.WhenAnyValue(x => x.RememberVsqx), value => Preferences.Default.RememberVsqx = value);
-
         // ── 额外歌手路径初始化 ──────────────────────────────────────
         AdditionalSingerPath = Preferences.Default.AdditionalSingerPath;
         AdditionalSingerPathEnabled = !string.IsNullOrEmpty(AdditionalSingerPath);
@@ -1097,13 +1055,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     /// <summary>初始化播放行为设置及变更订阅。</summary>
     private void InitializePlaybackSettings()
     {
-        MetronomeVolume = Preferences.Default.MetronomeVolume;
-        MetronomeHighFrequency = Preferences.Default.MetronomeHighFrequency;
-        MetronomeLowFrequency = Preferences.Default.MetronomeLowFrequency;
-        SaveSetting(this.WhenAnyValue(x => x.MetronomeVolume), value => Preferences.Default.MetronomeVolume = value);
-        SaveSetting(this.WhenAnyValue(x => x.MetronomeHighFrequency), value => Preferences.Default.MetronomeHighFrequency = value);
-        SaveSetting(this.WhenAnyValue(x => x.MetronomeLowFrequency), value => Preferences.Default.MetronomeLowFrequency = value);
-
         // 走带自动翻页行为初始化
         int autoScrollVal = Preferences.Default.PlaybackAutoScroll;
         SelectedAutoScrollBehavior = AvailableAutoScrollBehaviors.FirstOrDefault(b => b.Value == autoScrollVal)
@@ -1159,26 +1110,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
     /// <summary>初始化编辑行为设置及变更订阅。</summary>
     private void InitializeEditingSettings()
     {
-        string savedSingerLanguage = Preferences.Default.SortingOrder ?? Preferences.Default.Language;
-        string[] regionalSingerLanguages = ["zh-CN", "zh-TW", "en-US", "ja-JP", "ko-KR", "ru-RU", "uk-UA"];
-        Dictionary<string, string> cultureNames = CultureInfo.GetCultures(CultureTypes.AllCultures)
-            .ToDictionary(culture => culture.Name, culture => culture.NativeName, StringComparer.OrdinalIgnoreCase);
-        SingerNameLanguages =
-        [
-            new LanguageOption(string.Empty, L.S("Settings.Edit.SingerNameLanguage.Original")),
-            .. regionalSingerLanguages.Concat(LocalizationManager.AvailableLanguages.Select(language => language.Code))
-                .Concat(SingerManager.Inst.Singers.Values.SelectMany(singer => singer.LocalizedNames?.Keys.AsEnumerable() ?? []))
-                .Append(savedSingerLanguage)
-                .Where(code => !string.IsNullOrEmpty(code) && code != LocalizationManager.FollowSystemLanguageCode)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Select(code => new LanguageOption(code, cultureNames.GetValueOrDefault(code, code))),
-        ];
-        SelectedSingerNameLanguage = SingerNameLanguages.FirstOrDefault(option =>
-            string.Equals(option.Code, savedSingerLanguage, StringComparison.OrdinalIgnoreCase)) ?? SingerNameLanguages[0];
-        SaveSetting(this.WhenAnyValue(x => x.SelectedSingerNameLanguage)
-            .WhereNotNull().DistinctUntilChanged(option => option.Code),
-            value => Preferences.Default.SortingOrder = value.Code);
-
         // Android 显示行为
         int fullscreenModeValue = Preferences.Default.AndroidFullscreenMode;
         AndroidFullscreenMode fullscreenMode = fullscreenModeValue is >= 0 and <= 2
@@ -1229,11 +1160,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
         PitchPenCanvasDragEnabled = Preferences.Default.PitchPenCanvasDragEnabled;
         ShowPitchPenHitArea = Preferences.Default.ShowPitchPenHitArea;
         ShowGhostNotes = Preferences.Default.PianoRollShowGhostNotes;
-        NoteCreationPreview = Preferences.Default.PianoRollNoteCreationPreview ?? ServiceHub.DesktopWindowFactory == null;
-        NoteVerticalInset = Math.Clamp(Preferences.Default.PianoRollNoteVerticalInset
-            ?? PianoRollViewModel.DefaultNoteVerticalInset(ServiceHub.DesktopWindowFactory != null), 0, PianoRollViewModel.NoteVerticalInsetMaximum);
-        NoteCornerRadius = Math.Clamp(Preferences.Default.PianoRollNoteCornerRadius
-            ?? PianoRollViewModel.DefaultNoteCornerRadius(ServiceHub.DesktopWindowFactory != null), 0, PianoRollViewModel.NoteCornerRadiusMaximum);
         MagnifierMagnificationFactor = MagnifierSettings.Normalize(Preferences.Default.MagnifierMagnificationFactor);
         MagnifierSliderValue = MagnifierSettings.Snap(MagnifierMagnificationFactor);
         this.WhenAnyValue(x => x.MagnifierSliderValue)
@@ -1332,39 +1258,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
             })
             .DisposeWith(_disposables);
 
-        this.WhenAnyValue(x => x.NoteCreationPreview)
-            .Skip(1)
-            .Subscribe(enabled =>
-            {
-                Preferences.Default.PianoRollNoteCreationPreview = enabled;
-                Preferences.Save();
-            })
-            .DisposeWith(_disposables);
-
-        this.WhenAnyValue(x => x.NoteVerticalInset)
-            .Skip(1)
-            .Subscribe(value =>
-            {
-                int clamped = Math.Clamp(value, 0, PianoRollViewModel.NoteVerticalInsetMaximum);
-                if (clamped != value) { NoteVerticalInset = clamped; return; }
-                Preferences.Default.PianoRollNoteVerticalInset = clamped;
-                Preferences.Save();
-                MessageBus.Current.SendMessage(new NoteAppearanceChangedEvent());
-            })
-            .DisposeWith(_disposables);
-
-        this.WhenAnyValue(x => x.NoteCornerRadius)
-            .Skip(1)
-            .Subscribe(value =>
-            {
-                int clamped = Math.Clamp(value, 0, PianoRollViewModel.NoteCornerRadiusMaximum);
-                if (clamped != value) { NoteCornerRadius = clamped; return; }
-                Preferences.Default.PianoRollNoteCornerRadius = clamped;
-                Preferences.Save();
-                MessageBus.Current.SendMessage(new NoteAppearanceChangedEvent());
-            })
-            .DisposeWith(_disposables);
-
         this.WhenAnyValue(x => x.PitchPenNoteHitTickExtension)
             .Skip(1)
             .Subscribe(value =>
@@ -1441,38 +1334,10 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
         DiffSingerSteps = Preferences.Default.DiffSingerSteps;
         DiffSingerStepsVariance = Preferences.Default.DiffSingerStepsVariance;
         DiffSingerStepsPitch = Preferences.Default.DiffSingerStepsPitch;
-        DiffSingerDepthPercent = Preferences.Default.DiffSingerDepth * 100;
-        DiffSingerTensorCache = Preferences.Default.DiffSingerTensorCache;
-        DiffSingerVarianceLocalPitchPatch = Preferences.Default.DiffSingerVarianceLocalPitchPatch;
-        DiffSingerLangCodeHide = Preferences.Default.DiffSingerLangCodeHide;
-        MergePhrasesSec = Preferences.Default.MergePhrasesSec;
-        SkipRenderingMutedTracks = Preferences.Default.SkipRenderingMutedTracks;
         PreRenderEnabled = Preferences.Default.PreRender;
         RenderStatusInTrackBar = Preferences.Default.RenderStatusInTrackBar;
         PlaySineWhenNoSinger = Preferences.Default.PlaySineWhenNoSinger;
         NumRenderThreads = Preferences.Default.NumRenderThreads;
-
-        SaveSetting(this.WhenAnyValue(x => x.DiffSingerDepthPercent),
-            value => Preferences.Default.DiffSingerDepth = value / 100);
-        SaveSetting(this.WhenAnyValue(x => x.DiffSingerTensorCache),
-            value => Preferences.Default.DiffSingerTensorCache = value);
-        SaveSetting(this.WhenAnyValue(x => x.DiffSingerVarianceLocalPitchPatch),
-            value => Preferences.Default.DiffSingerVarianceLocalPitchPatch = value);
-        SaveSetting(this.WhenAnyValue(x => x.DiffSingerLangCodeHide),
-            value => Preferences.Default.DiffSingerLangCodeHide = value);
-        SaveSetting(this.WhenAnyValue(x => x.SkipRenderingMutedTracks),
-            value => Preferences.Default.SkipRenderingMutedTracks = value);
-        this.WhenAnyValue(x => x.MergePhrasesSec)
-            .Skip(1)
-            .Subscribe(value =>
-            {
-                Preferences.Default.MergePhrasesSec = (float)value;
-                Preferences.Save();
-                this.RaisePropertyChanged(nameof(MergePhrasesIntervalText));
-                DocManager.Inst.ExecuteCmd(new ValidateProjectNotification());
-                DocManager.Inst.ExecuteCmd(new PreRenderNotification());
-            })
-            .DisposeWith(_disposables);
 
         this.WhenAnyValue(x => x.PerformanceMonitorEnabled)
             .Skip(1)
@@ -1656,8 +1521,23 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
             : "#FF0000";
 
         SelectedThemeColorMode =
-            AvailableThemeColorModes.FirstOrDefault(m => m.Value == Preferences.Default.ThemeColorMode)
-            ?? AvailableThemeColorModes[0];
+            AvailableThemeColorModes.First(m => m.Value == LunaiThemes.Current);
+        IsOldUi = LunaiThemes.Current == LunaiThemes.Master;
+        IsOpenUtauTheme = LunaiThemes.Current == LunaiThemes.OpenUtau;
+        ThemeFxEnabled = Preferences.Default.ThemeFxEnabled;
+        ThemeFxGlow = Preferences.Default.ThemeFxGlow;
+        ThemeFxTrail = Preferences.Default.ThemeFxTrail;
+        ThemeFxParticles = Preferences.Default.ThemeFxParticles;
+        this.WhenAnyValue(x => x.ThemeFxEnabled).Skip(1).Subscribe(v => { Preferences.Default.ThemeFxEnabled = v; Preferences.Save(); }).DisposeWith(_disposables);
+        this.WhenAnyValue(x => x.ThemeFxGlow).Skip(1).Subscribe(v => { Preferences.Default.ThemeFxGlow = (int)v; Preferences.Save(); }).DisposeWith(_disposables);
+        this.WhenAnyValue(x => x.ThemeFxTrail).Skip(1).Subscribe(v => { Preferences.Default.ThemeFxTrail = (int)v; Preferences.Save(); }).DisposeWith(_disposables);
+        this.WhenAnyValue(x => x.ThemeFxParticles).Skip(1).Subscribe(v => { Preferences.Default.ThemeFxParticles = (int)v; Preferences.Save(); }).DisposeWith(_disposables);
+        BackToDevCommand = ReactiveCommand.Create(() =>
+        {
+            Preferences.Default.ThemeColorMode = LunaiThemes.Lunai;
+            Preferences.Save();
+            IsRestartRequired = true;
+        });
         IsCustomThemeColorMode = SelectedThemeColorMode.Value == (int)ThemeColorMode.Custom;
 
         string presetId = Preferences.Default.ThemeColorPresetId;
@@ -1694,7 +1574,14 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
                 Preferences.Save();
                 IsCustomThemeColorMode = mode.Value == (int)ThemeColorMode.Custom;
                 ApplyResolvedThemeColor();
+                // OldUI 需要重启后才完整生效
+                if (mode.Value == LunaiThemes.Master) IsRestartRequired = true;
             })
+            .DisposeWith(_disposables);
+
+        // 下方的主题卡片修改主题后，让下拉框跟随。
+        MessageBus.Current.Listen<CustomThemeAppliedEvent>()
+            .Subscribe(_ => SelectedThemeColorMode = AvailableThemeColorModes.First(m => m.Value == CustomTheme.Mode))
             .DisposeWith(_disposables);
 
         ApplyThemeSeedHexCommand = ReactiveCommand.Create(ApplyThemeSeedHex);
@@ -1879,16 +1766,6 @@ public partial class SettingsViewModel : NavigateViewModelBase, IDisposable
         {
             _ = RefreshCacheSizeAsync();
         }
-    }
-
-    /// <summary>将设置变更写回偏好，跳过初始值。</summary>
-    private void SaveSetting<T>(IObservable<T> changes, Action<T> update)
-    {
-        changes.Skip(1).Subscribe(value =>
-        {
-            update(value);
-            Preferences.Save();
-        }).DisposeWith(_disposables);
     }
 
     public void Dispose()
