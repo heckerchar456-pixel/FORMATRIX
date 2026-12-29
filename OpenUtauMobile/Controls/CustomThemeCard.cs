@@ -170,7 +170,7 @@ public class CustomThemeCard : UserControl
         Preferences.Default.ThemeColorMode = CustomTheme.Mode;
         Preferences.Save();
         MessageBus.Current.SendMessage(new CustomThemeAppliedEvent());
-        ThemeManagerV2.ApplyGlobalTheme(LunaiThemes.CurrentSeed,
+        ThemeManagerV2.ApplyGlobalTheme(theme.Get("Notes"),
             Application.Current?.ActualThemeVariant ?? ThemeVariant.Default);
         RebuildRows();
     }

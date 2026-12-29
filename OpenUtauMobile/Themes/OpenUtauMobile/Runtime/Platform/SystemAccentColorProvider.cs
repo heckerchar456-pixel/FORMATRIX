@@ -133,6 +133,14 @@ public static class ThemeSeedResolver
 {
     public static Color ResolveSeed(ISystemAccentColorProvider? provider, out string source, out string fallbackReason)
     {
+        // 完整自定义主题以音符色作为种子色。
+        if (Preferences.Default.ThemeColorMode == CustomTheme.Mode)
+        {
+            source = string.Empty;
+            fallbackReason = string.Empty;
+            return CustomTheme.Current.Get("Notes");
+        }
+
         ThemeColorMode mode = Preferences.Default.ThemeColorMode == (int)ThemeColorMode.Custom
             ? ThemeColorMode.Custom
             : ThemeColorMode.FollowSystem;

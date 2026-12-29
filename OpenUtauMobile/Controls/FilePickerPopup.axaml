@@ -97,6 +97,9 @@
             </StackPanel>
         </dialogs:DialogShell.Footer>
         <DockPanel>
+            <!-- 标题下方的主题色分隔线 -->
+            <Border DockPanel.Dock="Top" Height="2" CornerRadius="1" Margin="24,0,24,8"
+                    Background="{DynamicResource Sem.Color.Primary}" />
             <!-- 当前目录路径和目录操作 -->
             <Border Classes="DialogBodyBorder" DockPanel.Dock="Top">
                 <Grid ColumnDefinitions="Auto,*,Auto">
@@ -194,6 +197,7 @@
                                             <Border Classes="SegmentLeadingIcon" Margin="0,0,16,0">
                                                 <Panel>
                                                     <iconPacks:PackIconPhosphorIcons Kind="Folder"
+                                                        Foreground="{DynamicResource Sem.Color.Primary}"
                                                         IsVisible="{Binding Item, Converter={StaticResource IsFile}, ConverterParameter=invert}" />
                                                     <iconPacks:PackIconPhosphorIcons Kind="File"
                                                         IsVisible="{Binding Item, Converter={StaticResource IsFile}}" />

@@ -13,7 +13,6 @@ public static class ThemeManagerV2
 {
     private static readonly ThemeResourceBridge ResourceBridge = new();
     private static ThemeVariant? _currentVariant;
-    private static int _currentMode = -1;
 
     private static readonly IReadOnlyDictionary<string, string> LegacyBrushAliases = new Dictionary<string, string>
     {
@@ -71,6 +70,8 @@ public static class ThemeManagerV2
         ["toast-text"] = "Sem.Color.OnSurface",
     };
 
+    private static int _currentMode = -1;
+
     public static Color CurrentSeed { get; private set; } = Color.Parse("#FF0000");
 
     public static void Initialize(Color? seed = null)
@@ -99,7 +100,8 @@ public static class ThemeManagerV2
     {
         Color seed = ThemeSeedResolver.ResolveSeed(provider, out source, out fallbackReason);
         ThemeVariant variant = Application.Current?.ActualThemeVariant ?? ThemeVariant.Default;
-        if (seed == CurrentSeed && variant == _currentVariant && LunaiThemes.Current == _currentMode)
+        if (seed == CurrentSeed && variant == _currentVariant &&
+            OpenUtau.Core.Util.Preferences.Default.ThemeColorMode == _currentMode)
         {
             return seed;
         }
@@ -117,7 +119,7 @@ public static class ThemeManagerV2
 
         CurrentSeed = seed;
         _currentVariant = variant;
-        _currentMode = LunaiThemes.Current;
+        _currentMode = OpenUtau.Core.Util.Preferences.Default.ThemeColorMode;
 
         ThemeScheme scheme = ThemeGenerator.Generate(seed, variant);
         ResourceBridge.EnsureAttached(Application.Current);

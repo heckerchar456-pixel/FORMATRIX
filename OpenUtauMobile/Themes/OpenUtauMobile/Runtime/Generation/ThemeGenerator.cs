@@ -110,6 +110,23 @@ public static class ThemeGenerator
             semantic["Sem.Color." + background + "StatePressed"] = Blend(surface, ink, Tokens.Semantic.StateOpacityTokens.Pressed);
         }
 
+        // 完整自定义主题覆盖生成的配色（状态混合色随后按新颜色重新计算）。
+        if (OpenUtau.Core.Util.Preferences.Default.ThemeColorMode == CustomTheme.Mode)
+        {
+            CustomTheme.Current.Apply(semantic);
+            foreach ((string background, string foreground) in new[]
+            {
+                ("Primary", "OnPrimary"),
+                ("SecondaryContainer", "OnSecondaryContainer"),
+            })
+            {
+                Color surface = semantic["Sem.Color." + background];
+                Color ink = semantic["Sem.Color." + foreground];
+                semantic["Sem.Color." + background + "StateHover"] = Blend(surface, ink, Tokens.Semantic.StateOpacityTokens.Hover);
+                semantic["Sem.Color." + background + "StatePressed"] = Blend(surface, ink, Tokens.Semantic.StateOpacityTokens.Pressed);
+            }
+        }
+
         return new ThemeScheme(new ThemePalette(seed, variant, corePalette), semantic);
     }
 

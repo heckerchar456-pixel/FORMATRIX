@@ -79,7 +79,43 @@ public sealed class CustomTheme
             ? color
             : DefaultLoid().Get(role);
 
-    /// <summary>按 LunaiThemes 调色板的 18 项顺序展开。</summary>
+    /// <summary>把主题颜色写入语义色表，覆盖生成器的结果。</summary>
+    public void Apply(Dictionary<string, Color> colors)
+    {
+        Color[] palette = ToPalette();
+        Color C(int index) => palette[index];
+        void Set(Color value, params string[] keys)
+        {
+            foreach (string key in keys) colors["Sem.Color." + key] = value;
+        }
+
+        Set(C(0), "Background", "SurfaceContainerLowest");
+        Set(C(1), "Surface", "SurfaceBright", "SurfaceContainerLow");
+        Set(C(2), "SurfaceContainer", "SurfaceVariant", "SurfaceDim");
+        Set(C(3), "SurfaceContainerHigh", "SurfaceContainerHighest");
+        Set(C(4), "OnBackground", "OnSurface", "InverseSurface");
+        Set(C(0), "InverseOnSurface");
+        Set(C(5), "OnSurfaceVariant");
+        Set(C(6), "Outline");
+        Set(C(7), "OutlineVariant");
+        Set(C(8), "Primary", "Success");
+        Set(C(9), "OnPrimary");
+        Set(C(10), "PrimaryContainer", "PrimaryHover", "CenterKey", "SuccessContainer");
+        Set(C(11), "OnPrimaryContainer");
+        Set(C(10), "PrimaryPressed", "InversePrimary");
+        Set(C(12), "Secondary", "Tertiary");
+        Set(C(13), "OnSecondary", "OnTertiary");
+        Set(C(14), "SecondaryContainer", "TertiaryContainer");
+        Set(C(15), "OnSecondaryContainer", "OnTertiaryContainer");
+        Set(C(16), "WhiteKey");
+        Set(C(17), "BlackKey");
+        Set(C(1), "WhiteKey.Background");
+        Set(C(2), "BlackKey.Background");
+        Color surface = C(1);
+        Set(Color.FromArgb(0x99, surface.R, surface.G, surface.B), "GlassOverlay");
+    }
+
+    /// <summary>把 8 个颜色展开为界面所需的 18 项。</summary>
     public Color[] ToPalette()
     {
         Color background = Get("Background"), surface = Get("Surface"), panel = Get("Panel");
