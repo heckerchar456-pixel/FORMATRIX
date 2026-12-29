@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using OpenUtauMobile.Services.SingerPlugins;
 
 namespace OpenUtauMobile.Services
 {
@@ -45,6 +46,7 @@ namespace OpenUtauMobile.Services
             }
             BuiltinSingerInstallTransaction transaction = new(progress);
             await Task.Run(() => transaction.RunAsync(installer, source, singerType, archiveEncoding, textEncoding, cancellationToken), cancellationToken);
+            SingerDiscoveryService.Instance.RequestRefresh();
         }
     }
 }
