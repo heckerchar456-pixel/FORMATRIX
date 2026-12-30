@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <TargetFramework>net11.0-android37.0</TargetFramework>
@@ -59,4 +59,11 @@
     </Target>
 
     <Import Project="../native/NativeBuild.targets" />
+
+  <ItemGroup>
+    <AndroidNativeLibrary Include="jniLibs/arm64-v8a/libfxv4.so">
+      <Abi>arm64-v8a</Abi>
+    </AndroidNativeLibrary>
+  </ItemGroup>
+
 </Project>
