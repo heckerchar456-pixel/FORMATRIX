@@ -12,11 +12,11 @@ using SharpCompress.Readers;
 
 namespace OpenUtauMobile.Services
 {
-    /// <summary>OpenSV、Omnivocal、V6、V7、Std、Vocaloid 的单文件安装入口；不使用编码向导。</summary>
+    /// <summary>OpenSV、Omnivocal、V6、OpenLoidXV4、Std、Vocaloid 的单文件安装入口；不使用编码向导。</summary>
     internal static class EngineSingerInstallers
     {
         internal static bool Handles(string id) => id is "builtin:opensv" or "builtin:omnivocal"
-            or "builtin:v6" or "builtin:v7" or "builtin:std" or "builtin:vocaloid";
+            or "builtin:v6" or "builtin:v4" or "builtin:std" or "builtin:vocaloid";
 
         internal static async Task InstallAsync(string id, string source, IProgress<(double Percent, string Message)> progress,
             CancellationToken token)
@@ -51,10 +51,12 @@ namespace OpenUtauMobile.Services
                         root => File.Exists(Path.Combine(root, "v6.yaml")),
                         "VOCALOID6 voice needs v6.yaml (and character.txt / bank.json) in its folder.", CopyToSingers);
                     break;
-                case "builtin:v7":
+                case "builtin:v4":
                     await InstallFolderAsync(source, progress, token,
-                        root => Directory.EnumerateFiles(root, "*.vmanifest").Any(),
-                        "VOCALOID7 voice needs a *.vmanifest file in its folder.", CopyToSingers);
+                        root => File.Exists(Path.Combine(root, "voicebank.json"))
+                            || (Directory.EnumerateFiles(root, "*.ddi").Any() && Directory.EnumerateFiles(root, "*.ddb").Any()),
+                        "VOCALOID4 bank needs voicebank.json, or a .ddi and a .ddb in the same folder (zip/rar).", (root, name) =>
+                            CopyDirectory(root, Path.Combine(PathManager.Inst.SingersInstallPath, OpenUtau.Core.V4.V4Singer.FolderName, name)));
                     break;
                 case "builtin:std":
                     throw new NotSupportedException("Synthesizer V Std installation needs the Windows Creator CLI (utau2svdc2.exe), which cannot run on Android.");

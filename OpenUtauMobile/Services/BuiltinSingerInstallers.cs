@@ -27,7 +27,7 @@ namespace OpenUtauMobile.Services
             new("builtin:vogen", "Vogen", null, [".vogeon"]),
             new("builtin:neutrino", "NEUTRINO", "neutrino", [".zip", ".rar", ".uar"]),
             new("builtin:v6", "V6", null, [".zip", ".rar"]),
-            new("builtin:v7", "V7", null, [".zip", ".rar"]),
+            new("builtin:v4", "OpenLoidXV4", null, [".zip", ".rar"]),
             new("builtin:omnivocal", "Omnivocal", null, [".zip", ".rar"]),
             new("builtin:std", "Std", null, [".svpk"]),
             new("builtin:opensv", "OpenSV", null, [".sfpk", ".sfpks", ".svpk"]),

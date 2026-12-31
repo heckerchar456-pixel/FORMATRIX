@@ -35,7 +35,7 @@ namespace OpenUtau.Core {
                 .Concat(OpenSv.OpenSvSinger.FindAll())
                 .Concat(OpenOv.OpenOvSinger.FindAll())
                 .Concat(StdOfflineSinger.FindAll())
-                .Concat(V7.V7Singer.FindAll())
+                .Concat(V4.V4Singer.FindAll())
                 .Concat(Vocaloid.VocaloidSingerLoader.FindAllSingers())
                 .Concat(VocaloidLocal.VocaloidLocalSinger.FindAll())
                 .Concat(DefaultLoid.DefaultLoidSinger.FindAll())

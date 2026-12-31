@@ -173,7 +173,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
             }
         }
 
-        /// <summary>OpenSV、OpenOV、Std、V7 不经过经典加载器；单个引擎扫描失败不影响其余歌手。</summary>
+        /// <summary>OpenSV、OpenOV、Std、V4 不经过经典加载器；单个引擎扫描失败不影响其余歌手。</summary>
         private static IEnumerable<USinger> FindEngineSingers()
         {
             List<USinger> result = [];
@@ -182,7 +182,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 () => OpenUtau.Core.OpenSv.OpenSvSinger.FindAll(),
                 () => OpenUtau.Core.OpenOv.OpenOvSinger.FindAll(),
                 () => OpenUtau.Core.StdOfflineSinger.FindAll(),
-                () => OpenUtau.Core.V7.V7Singer.FindAll(),
+                () => OpenUtau.Core.V4.V4Singer.FindAll(),
                 () => OpenUtau.Core.DefaultLoid.DefaultLoidSinger.FindAll(),
                 () => OpenUtau.Core.VocaloidLocal.VocaloidLocalSinger.FindAll(),
             ];

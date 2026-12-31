@@ -1,0 +1,3256 @@
+diff -ruN a/OpenUtau.Core/EngineSingerTypes.cs b/OpenUtau.Core/EngineSingerTypes.cs
+--- a/OpenUtau.Core/EngineSingerTypes.cs	2026-12-31 20:43:25.541876436 +0000
++++ b/OpenUtau.Core/EngineSingerTypes.cs	2026-12-31 20:43:25.645201499 +0000
+@@ -15,8 +15,8 @@
+         /// <summary>VOCALOID6 引擎。</summary>
+         public const USingerType V6 = (USingerType)0x12;
+ 
+-        /// <summary>VOCALOID7 引擎。</summary>
+-        public const USingerType V7 = (USingerType)0x13;
++        /// <summary>OpenLoidXV4 引擎：VOCALOID4 声库，由原生库 fxv4 渲染。</summary>
++        public const USingerType V4 = (USingerType)0x17;
+ 
+         /// <summary>经典 VOCALOID 引擎（桥接）。</summary>
+         public const USingerType Vocaloid = (USingerType)0x14;
+diff -ruN a/OpenUtau.Core/Render/Renderers.cs b/OpenUtau.Core/Render/Renderers.cs
+--- a/OpenUtau.Core/Render/Renderers.cs	2026-12-31 20:43:25.552895377 +0000
++++ b/OpenUtau.Core/Render/Renderers.cs	2026-12-31 20:43:26.766232694 +0000
+@@ -40,7 +40,7 @@
+         public const string VOCALOID6_EXP2 = "VOCALOID6 EXP 2";
+         public const string VOCALOID6_LOCAL = "VOCALOID6 LOCAL";
+         public const string VOCALOID6_EXP2_LOCAL = "VOCALOID6 EXP 2 LOCAL";
+-        public const string VOCALOID7 = "VOCALOID7";
++        public const string VOCALOID4_LOCAL = "VOCALOID4 LOCAL";
+         public const string DEFAULTLOID = "DEFAULTLOID";
+ 
+         static readonly string[] classicRenderers = new[] { WORLDLINE_R, WORLDLINE_R11, WORLDLINE_R2, CLASSIC };
+@@ -60,7 +60,7 @@
+             VOCALOID6_EXP2,
+             VOCALOID6_EXP2_LOCAL,
+         };
+-        static readonly string[] v7Renderers = new[] { VOCALOID7 };
++        static readonly string[] v4Renderers = new[] { VOCALOID4_LOCAL };
+         static readonly string[] defaultLoidRenderers = new[] { DEFAULTLOID };
+         static readonly string[] noRenderers = new string[0];
+         static readonly HashSet<string> builtinRendererNames = new HashSet<string> {
+@@ -84,7 +84,7 @@
+             VOCALOID6_EXP2,
+             VOCALOID6_LOCAL,
+             VOCALOID6_EXP2_LOCAL,
+-            VOCALOID7,
++            VOCALOID4_LOCAL,
+             DEFAULTLOID,
+         };
+ 
+@@ -141,8 +141,8 @@
+                     return vocaloidRenderers;
+                 case EngineSingerTypes.V6:
+                     return v6Renderers;
+-                case EngineSingerTypes.V7:
+-                    return v7Renderers;
++                case EngineSingerTypes.V4:
++                    return v4Renderers;
+                 case EngineSingerTypes.DefaultLoid:
+                     return defaultLoidRenderers;
+                 default:
+@@ -217,8 +217,8 @@
+                 return new V6.V6Renderer(V6.V6Variant.Local);
+             } else if (renderer == VOCALOID6_EXP2_LOCAL) {
+                 return new V6.V6Renderer(V6.V6Variant.VXBetaVocoderLocal);
+-            } else if (renderer == VOCALOID7) {
+-                return new V7.V7Renderer();
++            } else if (renderer == VOCALOID4_LOCAL) {
++                return new V4.V4Renderer();
+             } else if (renderer == DEFAULTLOID) {
+                 return new DefaultLoid.DefaultLoidRenderer();
+             }
+diff -ruN a/OpenUtau.Core/SingerManager.cs b/OpenUtau.Core/SingerManager.cs
+--- a/OpenUtau.Core/SingerManager.cs	2026-12-31 20:43:25.553238200 +0000
++++ b/OpenUtau.Core/SingerManager.cs	2026-12-31 20:43:26.766583669 +0000
+@@ -35,7 +35,7 @@
+                 .Concat(OpenSv.OpenSvSinger.FindAll())
+                 .Concat(OpenOv.OpenOvSinger.FindAll())
+                 .Concat(StdOfflineSinger.FindAll())
+-                .Concat(V7.V7Singer.FindAll())
++                .Concat(V4.V4Singer.FindAll())
+                 .Concat(Vocaloid.VocaloidSingerLoader.FindAllSingers())
+                 .Concat(VocaloidLocal.VocaloidLocalSinger.FindAll())
+                 .Concat(DefaultLoid.DefaultLoidSinger.FindAll())
+diff -ruN a/OpenUtau.Core/V4/V4Client.cs b/OpenUtau.Core/V4/V4Client.cs
+--- a/OpenUtau.Core/V4/V4Client.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/OpenUtau.Core/V4/V4Client.cs	2026-12-31 20:43:26.775129998 +0000
+@@ -0,0 +1,173 @@
++// V4Client.cs - OpenLoidXV4 的托管封装：JSON 模型、异常、引擎句柄与缓存。
++// 原生库只在 Android 的 jniLibs 中提供；其余平台找不到库时 V4 视为不可用，不影响其他引擎。
++
++using System;
++using System.Collections.Concurrent;
++using System.Collections.Generic;
++using System.Runtime.InteropServices;
++using System.Text.Json;
++using System.Text.Json.Serialization;
++using System.Threading;
++
++namespace OpenUtau.Core.V4 {
++
++    public sealed class V4Exception : Exception {
++        public int Code { get; }
++        public V4Exception(int code, string message) : base(message) { Code = code; }
++    }
++
++    internal sealed record V4Bank(
++        [property: JsonPropertyName("name")] string Name,
++        [property: JsonPropertyName("bank_id")] string BankId,
++        [property: JsonPropertyName("folder")] string Folder,
++        [property: JsonPropertyName("root")] string Root,
++        [property: JsonPropertyName("voice_path")] string VoicePath,
++        [property: JsonPropertyName("ddb_path")] string DdbPath,
++        [property: JsonPropertyName("ddi_path")] string DdiPath,
++        [property: JsonPropertyName("profile")] string? Profile,
++        [property: JsonPropertyName("portrait")] string? Portrait);
++
++    internal sealed record V4InstallResult(
++        [property: JsonPropertyName("already_installed")] bool AlreadyInstalled,
++        [property: JsonPropertyName("voices")] List<V4Bank> Voices);
++
++    internal sealed record V4EngineInfo(
++        [property: JsonPropertyName("sample_rate")] int SampleRate,
++        [property: JsonPropertyName("name")] string Name,
++        [property: JsonPropertyName("bank_id")] string BankId,
++        [property: JsonPropertyName("languages")] List<string> Languages);
++
++    /// <summary>送入引擎的一个音符；可选字段为空时不写入 JSON，由引擎使用默认值。</summary>
++    internal sealed record V4Note(
++        [property: JsonPropertyName("lyric")] string Lyric,
++        [property: JsonPropertyName("pitch")] int Pitch,
++        [property: JsonPropertyName("start_seconds")] double StartSeconds,
++        [property: JsonPropertyName("end_seconds")] double EndSeconds,
++        [property: JsonPropertyName("velocity")] int? Velocity = null,
++        [property: JsonPropertyName("pitch_curve")] float[][]? PitchCurve = null);
++
++    internal sealed record V4Rendered(
++        float[] Samples,
++        int SampleRate,
++        bool Generated,
++        // Samples[0] 在时间轴上的帧位置（采样率为 SampleRate），工程起点附近可能为负。
++        long AudioStartFrame,
++        IReadOnlyList<string> Warnings);
++
++    internal static class V4Client {
++        private static readonly JsonSerializerOptions json = new() {
++            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
++        };
++        private static bool? available;
++
++        /// <summary>原生库是否可加载；结果缓存，找不到库时为 false。</summary>
++        public static bool IsAvailable {
++            get {
++                if (available is null) {
++                    try {
++                        V4Native.fxv4_version();
++                        available = true;
++                    } catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException) {
++                        available = false;
++                    }
++                }
++                return available.Value;
++            }
++        }
++
++        public static List<V4Bank> Scan(string root) {
++            Check(V4Native.fxv4_scan(root, out IntPtr text));
++            return Deserialize<List<V4Bank>>(TakeString(text)) ?? [];
++        }
++
++        public static bool ArchiveIsV4(string archive) => V4Native.fxv4_archive_is_v4(archive) == 1;
++
++        internal static string TakeString(IntPtr pointer) {
++            try {
++                return Marshal.PtrToStringUTF8(pointer) ?? string.Empty;
++            } finally {
++                if (pointer != IntPtr.Zero) V4Native.fxv4_free_string(pointer);
++            }
++        }
++
++        internal static T? Deserialize<T>(string text) => JsonSerializer.Deserialize<T>(text, json);
++
++        internal static string Serialize<T>(T value) => JsonSerializer.Serialize(value, json);
++
++        internal static void Check(int status) {
++            if (status == 0) return;
++            string message = Marshal.PtrToStringUTF8(V4Native.fxv4_last_error()) ?? string.Empty;
++            throw new V4Exception(status, string.IsNullOrEmpty(message) ? $"fxv4 error {status}" : message);
++        }
++    }
++
++    /// <summary>已打开的声库。原生层线程安全；渲染在此串行化，避免多线程同时占满 CPU。</summary>
++    internal sealed class V4Engine : IDisposable {
++        private static readonly SemaphoreSlim renderGate = new(1, 1);
++        private readonly ulong handle;
++        private bool disposed;
++
++        public V4EngineInfo Info { get; }
++
++        private V4Engine(ulong handle, V4EngineInfo info) {
++            this.handle = handle;
++            Info = info;
++        }
++
++        public static V4Engine Open(string voicePath) {
++            V4Client.Check(V4Native.fxv4_open(voicePath, out ulong handle));
++            try {
++                V4Client.Check(V4Native.fxv4_info(handle, out IntPtr text));
++                var info = V4Client.Deserialize<V4EngineInfo>(V4Client.TakeString(text))
++                    ?? throw new V4Exception(2, "fxv4_info returned empty JSON");
++                return new V4Engine(handle, info);
++            } catch {
++                V4Native.fxv4_close(handle);
++                throw;
++            }
++        }
++
++        public V4Rendered Render(IReadOnlyList<V4Note> notes, string? language, CancellationToken cancellation) {
++            ObjectDisposedException.ThrowIf(disposed, this);
++            string notesJson = V4Client.Serialize(notes);
++            renderGate.Wait(cancellation);
++            var native = new V4Native.RenderStruct();
++            try {
++                cancellation.ThrowIfCancellationRequested();
++                V4Client.Check(V4Native.fxv4_render(handle, notesJson, language, ref native));
++                if (native.Len > int.MaxValue) {
++                    throw new V4Exception(2, $"rendered phrase too large ({native.Len} samples)");
++                }
++                var samples = new float[(int)native.Len];
++                if (samples.Length > 0) Marshal.Copy(native.Samples, samples, 0, samples.Length);
++                List<string> warnings = native.WarningsJson == IntPtr.Zero
++                    ? []
++                    : V4Client.Deserialize<List<string>>(Marshal.PtrToStringUTF8(native.WarningsJson) ?? "[]") ?? [];
++                long audioStart = checked((long)native.OutputStartFrame - (long)native.SourceOffsetFrames);
++                return new V4Rendered(samples, (int)native.SampleRate, native.Generated != 0, audioStart, warnings);
++            } finally {
++                V4Native.fxv4_free_render(ref native);
++                renderGate.Release();
++            }
++        }
++
++        public void Dispose() {
++            if (disposed) return;
++            disposed = true;
++            V4Native.fxv4_close(handle);
++        }
++    }
++
++    /// <summary>每个声库路径只保留一个原生引擎；打开昂贵、复用便宜。</summary>
++    internal static class V4EngineCache {
++        private static readonly ConcurrentDictionary<string, Lazy<V4Engine>> engines = new(StringComparer.Ordinal);
++
++        public static V4Engine Get(string voicePath) =>
++            engines.GetOrAdd(voicePath,
++                path => new Lazy<V4Engine>(() => V4Engine.Open(path), LazyThreadSafetyMode.PublicationOnly)).Value;
++
++        public static void Evict(string voicePath) {
++            if (engines.TryRemove(voicePath, out var lazy) && lazy.IsValueCreated) lazy.Value.Dispose();
++        }
++    }
++}
+diff -ruN a/OpenUtau.Core/V4/V4Native.cs b/OpenUtau.Core/V4/V4Native.cs
+--- a/OpenUtau.Core/V4/V4Native.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/OpenUtau.Core/V4/V4Native.cs	2026-12-31 20:43:26.775120550 +0000
+@@ -0,0 +1,63 @@
++// V4Native.cs - OpenLoidXV4 原生库 fxv4 的 P/Invoke 声明（C ABI，接口见 fxv4.h）。
++
++using System;
++using System.Runtime.InteropServices;
++
++namespace OpenUtau.Core.V4 {
++
++    /// <summary>fxv4 原生库的原始导入；失败统一由 <see cref="V4Client"/> 转换为 <see cref="V4Exception"/>。</summary>
++    internal static class V4Native {
++        internal const string LibraryName = "fxv4";
++
++        [StructLayout(LayoutKind.Sequential)]
++        internal struct RenderStruct {
++            public IntPtr Samples;
++            public ulong Len;
++            public uint SampleRate;
++            public int Generated;
++            public ulong OutputStartFrame;
++            public ulong SourceOffsetFrames;
++            public IntPtr WarningsJson;
++        }
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern IntPtr fxv4_version();
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern IntPtr fxv4_last_error();
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern void fxv4_free_string(IntPtr text);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_archive_is_v4([MarshalAs(UnmanagedType.LPUTF8Str)] string archive);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_scan([MarshalAs(UnmanagedType.LPUTF8Str)] string root, out IntPtr json);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_install(
++            [MarshalAs(UnmanagedType.LPUTF8Str)] string archive,
++            [MarshalAs(UnmanagedType.LPUTF8Str)] string banksDir,
++            out IntPtr json);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_open([MarshalAs(UnmanagedType.LPUTF8Str)] string voicePath, out ulong handle);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_close(ulong handle);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_info(ulong handle, out IntPtr json);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern int fxv4_render(
++            ulong handle,
++            [MarshalAs(UnmanagedType.LPUTF8Str)] string notesJson,
++            [MarshalAs(UnmanagedType.LPUTF8Str)] string? language,
++            ref RenderStruct output);
++
++        [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
++        internal static extern void fxv4_free_render(ref RenderStruct render);
++    }
++}
+diff -ruN a/OpenUtau.Core/V4/V4Phonemizers.cs b/OpenUtau.Core/V4/V4Phonemizers.cs
+--- a/OpenUtau.Core/V4/V4Phonemizers.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/OpenUtau.Core/V4/V4Phonemizers.cs	2026-12-31 20:43:26.775146291 +0000
+@@ -0,0 +1,52 @@
++// V4Phonemizers.cs - OpenLoidXV4 的音素器（V4Phone）：自动 / 日语 / 英语 / 中文。
++// 歌词到音素的转换由原生引擎完成；音素器只负责把歌词和语言 ID 交给渲染器。
++// 语言 ID 沿用 V6 的约定：0 日语、1 英语、4 中文；null 表示由引擎根据歌词与声库自动判断。
++
++using System;
++using System.Collections.Generic;
++using OpenUtau.Api;
++using OpenUtau.Core.Ustx;
++
++namespace OpenUtau.Core.V4 {
++
++    public abstract class V4Phonemizer : Phonemizer {
++        private static readonly HashSet<string> restLyrics = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
++            "R", "rest", "sil", "pau", "sp",
++        };
++
++        /// <summary>该音素器的默认语言 ID；音符上单独指定的语言优先。</summary>
++        protected abstract int? DefaultLanguageId { get; }
++
++        public override void SetSinger(USinger singer) { }
++
++        public override Result Process(Note[] notes, Note? prev, Note? next, Note? prevNeighbour, Note? nextNeighbour, Note[] prevs) {
++            string lyric = (notes[0].lyric ?? string.Empty).Trim();
++            if (lyric.Length == 0 || restLyrics.Contains(lyric)) {
++                return new Result { phonemes = [] };
++            }
++            return new Result {
++                phonemes = [new Phoneme { phoneme = lyric, languageId = notes[0].languageId ?? DefaultLanguageId }],
++            };
++        }
++    }
++
++    [Phonemizer("V4Phone Auto", "V4", null, null)]
++    public sealed class V4AutoPhonemizer : V4Phonemizer {
++        protected override int? DefaultLanguageId => null;
++    }
++
++    [Phonemizer("V4Phone Japanese", "V4 JA", null, "JA")]
++    public sealed class V4JapanesePhonemizer : V4Phonemizer {
++        protected override int? DefaultLanguageId => 0;
++    }
++
++    [Phonemizer("V4Phone English", "V4 EN", null, "EN")]
++    public sealed class V4EnglishPhonemizer : V4Phonemizer {
++        protected override int? DefaultLanguageId => 1;
++    }
++
++    [Phonemizer("V4Phone Chinese", "V4 ZH", null, "ZH")]
++    public sealed class V4ChinesePhonemizer : V4Phonemizer {
++        protected override int? DefaultLanguageId => 4;
++    }
++}
+diff -ruN a/OpenUtau.Core/V4/V4Renderer.cs b/OpenUtau.Core/V4/V4Renderer.cs
+--- a/OpenUtau.Core/V4/V4Renderer.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/OpenUtau.Core/V4/V4Renderer.cs	2026-12-31 20:43:26.775154351 +0000
+@@ -0,0 +1,179 @@
++// V4Renderer.cs - OpenLoidXV4 渲染器：把乐句交给原生库 fxv4（VOCALOID4 / DSE4 合成核心）渲染。
++// 已映射：歌词、音高、起止时间、力度（VEL）、用户手绘的音高偏差（PITD）、语言；音量 / 动态由宿主统一应用。
++// 暂未映射：音符的颤音与滑音（已烘焙进宿主音高曲线，直接传入会与引擎自带的滑音重复）。
++
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Threading;
++using System.Threading.Tasks;
++using OpenUtau.Core.Render;
++using OpenUtau.Core.Ustx;
++using Serilog;
++
++namespace OpenUtau.Core.V4 {
++
++    public sealed class V4Renderer : IRenderer {
++
++        /// <summary>宿主以 44.1 kHz 混音，fxv4 也以 44.1 kHz 输出。</summary>
++        private const int kHostSampleRate = 44100;
++        /// <summary>音高偏差曲线的采样间隔（毫秒）。</summary>
++        private const double kCurveStepMs = 20.0;
++        /// <summary>宿主音高曲线每 5 tick 一个采样。</summary>
++        private const double kPitchTickStep = 5.0;
++
++        private static readonly HashSet<string> supportedExp = new HashSet<string> {
++            Format.Ustx.DYN,
++            Format.Ustx.PITD,
++            Format.Ustx.VEL,
++            Format.Ustx.VOL,
++        };
++
++        public USingerType SingerType => EngineSingerTypes.V4;
++        public bool SupportsRenderPitch => false;
++        public bool SupportsPhonemeEnvelope => false;
++
++        public bool SupportsExpression(UExpressionDescriptor descriptor)
++            => supportedExp.Contains(descriptor.abbr);
++
++        public RenderResult Layout(RenderPhrase phrase) => new RenderResult {
++            leadingMs = phrase.leadingMs,
++            positionMs = phrase.positionMs,
++            estimatedLengthMs = phrase.durationMs + phrase.leadingMs,
++        };
++
++        public Task<RenderResult> Render(RenderPhrase phrase, Progress progress, int trackNo,
++                CancellationTokenSource cancellation, bool isPreRender = false, RenderPhraseEvents? renderEvents = null) {
++            return Task.Run(() => {
++                cancellation.Token.ThrowIfCancellationRequested();
++                if (phrase.singer is not V4Singer singer) {
++                    throw new InvalidOperationException("V4Renderer 只能渲染 OpenLoidXV4 歌手。");
++                }
++                if (!File.Exists(singer.VoicePath)) {
++                    throw new FileNotFoundException("找不到 VOCALOID4 声库（.ddb）：" + singer.VoicePath, singer.VoicePath);
++                }
++                string info = "OpenLoidXV4 " + singer.Name;
++                progress.Complete(0, info);
++
++                var result = Layout(phrase);
++                List<V4Note> notes = BuildNotes(phrase);
++                if (notes.Count == 0) {
++                    result.samples = new float[Math.Max(1, (int)Math.Ceiling(
++                        (phrase.durationMs + phrase.leadingMs) / 1000.0 * kHostSampleRate))];
++                    progress.Complete(phrase.phones.Length, info);
++                    return result;
++                }
++
++                try {
++                    var engine = V4EngineCache.Get(singer.VoicePath);
++                    V4Rendered rendered = engine.Render(notes, ResolveLanguage(phrase), cancellation.Token);
++                    if (rendered.SampleRate != kHostSampleRate) {
++                        throw new InvalidOperationException(
++                            $"V4 引擎输出 {rendered.SampleRate} Hz，宿主需要 {kHostSampleRate} Hz。");
++                    }
++                    foreach (string warning in rendered.Warnings) Log.Warning("[V4Renderer] {Warning}", warning);
++                    result.samples = AlignToHost(rendered, phrase);
++                } catch (OperationCanceledException) {
++                    throw;
++                } catch (Exception ex) {
++                    Log.Error(ex, "[V4Renderer] render failed");
++                    throw;
++                }
++                Renderers.ApplyDynamics(phrase, result);
++                progress.Complete(phrase.phones.Length, info);
++                return result;
++            }, cancellation.Token);
++        }
++
++        /// <summary>宿主音素 → V4 音符：去掉空歌词，裁掉重叠，音高限制在 0..127，力度 1.0 对应 64。</summary>
++        private static List<V4Note> BuildNotes(RenderPhrase phrase) {
++            var notes = new List<V4Note>(phrase.phones.Length);
++            double previousEnd = double.NegativeInfinity;
++            foreach (var phone in phrase.phones) {
++                string lyric = (phone.phoneme ?? string.Empty).Trim();
++                if (lyric.Length == 0) continue;
++                double start = Math.Max(phone.positionMs / 1000.0, previousEnd);
++                double end = Math.Max(phone.endMs / 1000.0, start + 0.02);
++                int velocity = Math.Clamp((int)Math.Round(phone.velocity * 64.0), 1, 127);
++                notes.Add(new V4Note(
++                    lyric,
++                    Math.Clamp(phone.tone, 0, 127),
++                    start,
++                    end,
++                    velocity,
++                    BuildPitchCurve(phrase, start * 1000.0, end * 1000.0)));
++                previousEnd = end;
++            }
++            return notes;
++        }
++
++        /// <summary>
++        /// 只取用户手绘的音高偏差（pitches 与 pitchesBeforeDeviation 之差，单位为音分）。
++        /// 引擎端点值乘以 10 得到音分，所以这里写入 音分 / 10；形状码 1 为线性插值。
++        /// 偏差全部小于 1 音分时返回 null，不传曲线。
++        /// </summary>
++        private static float[][]? BuildPitchCurve(RenderPhrase phrase, double startMs, double endMs) {
++            float[] pitches = phrase.pitches;
++            float[] baseline = phrase.pitchesBeforeDeviation;
++            if (pitches.Length == 0 || baseline.Length != pitches.Length) return null;
++
++            var points = new List<float[]>();
++            bool any = false;
++            for (double t = startMs; ; t += kCurveStepMs) {
++                double at = Math.Min(t, endMs);
++                double ticks = phrase.timeAxis.MsPosToNonExactTickPos(at) - phrase.position + phrase.leading;
++                int index = Math.Clamp((int)Math.Round(ticks / kPitchTickStep), 0, pitches.Length - 1);
++                float deviation = pitches[index] - baseline[index];
++                if (Math.Abs(deviation) >= 1f) any = true;
++                points.Add([(float)(at - startMs), deviation / 10f, 1f]);
++                if (at >= endMs) break;
++            }
++            return any ? points.ToArray() : null;
++        }
++
++        /// <summary>取乐句内出现最多的语言 ID；没有指定时返回 null，交给引擎自动判断。</summary>
++        private static string? ResolveLanguage(RenderPhrase phrase) {
++            int? id = phrase.phones
++                .Where(p => p.languageId.HasValue)
++                .GroupBy(p => p.languageId!.Value)
++                .OrderByDescending(g => g.Count())
++                .Select(g => (int?)g.Key)
++                .FirstOrDefault();
++            return id switch {
++                0 => "japanese",
++                1 => "english",
++                4 => "chinese",
++                _ => null,
++            };
++        }
++
++        /// <summary>
++        /// 宿主期望 samples[0] 位于 (positionMs - leadingMs)；引擎音频起点为 AudioStartFrame，
++        /// 这里补零或裁掉开头使两者对齐。
++        /// </summary>
++        private static float[] AlignToHost(V4Rendered rendered, RenderPhrase phrase) {
++            double hostStartMs = phrase.positionMs - phrase.leadingMs;
++            double audioStartMs = rendered.AudioStartFrame * 1000.0 / rendered.SampleRate;
++            int shiftFrames = (int)Math.Round((audioStartMs - hostStartMs) * kHostSampleRate / 1000.0);
++            if (shiftFrames == 0) return rendered.Samples;
++            if (shiftFrames > 0) {
++                var padded = new float[rendered.Samples.Length + shiftFrames];
++                Array.Copy(rendered.Samples, 0, padded, shiftFrames, rendered.Samples.Length);
++                return padded;
++            }
++            int drop = Math.Min(-shiftFrames, rendered.Samples.Length);
++            var trimmed = new float[rendered.Samples.Length - drop];
++            Array.Copy(rendered.Samples, drop, trimmed, 0, trimmed.Length);
++            return trimmed;
++        }
++
++        public RenderPitchResult LoadRenderedPitch(RenderPhrase phrase)
++            => new RenderPitchResult { ticks = Array.Empty<float>(), tones = Array.Empty<float>() };
++
++        public UExpressionDescriptor[] GetSuggestedExpressions(USinger singer, URenderSettings renderSettings)
++            => Array.Empty<UExpressionDescriptor>();
++
++        public override string ToString() => Renderers.VOCALOID4_LOCAL;
++    }
++}
+diff -ruN a/OpenUtau.Core/V4/V4Singer.cs b/OpenUtau.Core/V4/V4Singer.cs
+--- a/OpenUtau.Core/V4/V4Singer.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/OpenUtau.Core/V4/V4Singer.cs	2026-12-31 20:43:26.775138845 +0000
+@@ -0,0 +1,81 @@
++// V4Singer.cs - OpenLoidXV4 歌手：VOCALOID4 声库（.ddb + .ddi），由原生库 fxv4 在本机渲染。
++// 声库位于 <Singers>/OpenLoidXV4/<名称>/；与 VocaloidLocal（VOCALOID2-4 旧引擎）互不干扰。
++
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Text;
++using OpenUtau.Core.Ustx;
++using OpenUtau.Core.Util;
++using Serilog;
++
++namespace OpenUtau.Core.V4 {
++
++    public sealed class V4Singer : USinger {
++        public const string FolderName = "OpenLoidXV4";
++        private static readonly Dictionary<string, string> noNames = new Dictionary<string, string>();
++        private readonly List<string> errors = [];
++        private readonly V4Bank bank;
++
++        internal V4Singer(V4Bank bank) {
++            this.bank = bank;
++            found = Directory.Exists(bank.Root) && File.Exists(bank.VoicePath);
++            loaded = found;
++        }
++
++        /// <summary>交给原生引擎的路径：声库的 .ddb 文件（不是文件夹）。</summary>
++        internal string VoicePath => bank.VoicePath;
++
++        public override string Id => "v4:" + (string.IsNullOrWhiteSpace(bank.BankId) ? bank.Folder : bank.BankId);
++        public override string Name => bank.Name;
++        public override Dictionary<string, string> LocalizedNames => noNames;
++        public override USingerType SingerType => EngineSingerTypes.V4;
++        public override string BasePath => bank.Root;
++        public override string Author => string.Empty;
++        public override string Voice => string.Empty;
++        public override string Location => bank.Root;
++        public override string Web => string.Empty;
++        public override string Version => "VOCALOID4";
++        public override string OtherInfo => "OpenLoidXV4 · " + Path.GetFileName(bank.DdbPath);
++        public override IList<string> Errors => errors;
++        public override string Avatar => bank.Profile ?? string.Empty;
++        public override string Portrait => bank.Portrait ?? bank.Profile ?? string.Empty;
++        public override float PortraitOpacity => 0.67f;
++        public override int PortraitHeight => 0;
++        public override string Sample => string.Empty;
++        public override string DefaultPhonemizer => typeof(V4AutoPhonemizer).FullName!;
++        public override Encoding TextFileEncoding => Encoding.UTF8;
++        public override IList<USubbank> Subbanks => Array.Empty<USubbank>();
++        public override IList<UOto> Otos => emptyOtos;
++
++        public override bool TryGetOto(string phoneme, out UOto oto) {
++            oto = UOto.OfDummy(phoneme);
++            return true;
++        }
++
++        public override void FreeMemory() => V4EngineCache.Evict(bank.VoicePath);
++
++        public static IEnumerable<USinger> FindAll() {
++            if (!V4Client.IsAvailable) yield break;
++            var roots = new List<string>();
++            try { roots.Add(Path.Combine(PathManager.Inst.SingersInstallPath, FolderName)); } catch (Exception e) { Log.Warning(e, "V4 root"); }
++            try { roots.Add(Path.Combine(PathManager.Inst.SingersPath, FolderName)); } catch { }
++            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (string root in roots.Distinct()) {
++                if (!Directory.Exists(root)) continue;
++                List<V4Bank> banks;
++                try {
++                    banks = V4Client.Scan(root);
++                } catch (V4Exception e) {
++                    Log.Warning(e, "V4 scan failed: {Root}", root);
++                    continue;
++                }
++                foreach (var bank in banks) {
++                    var singer = new V4Singer(bank);
++                    if (seen.Add(singer.Id)) yield return singer;
++                }
++            }
++        }
++    }
++}
+diff -ruN a/OpenUtau.Core/V7/V7AiParams.cs b/OpenUtau.Core/V7/V7AiParams.cs
+--- a/OpenUtau.Core/V7/V7AiParams.cs	2026-12-31 20:43:25.554909794 +0000
++++ b/OpenUtau.Core/V7/V7AiParams.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,28 +0,0 @@
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7AiParams
+-{
+-	public float pitchFine { get; set; } = 0.5f;
+-
+-	public float pitchDriftStart { get; set; } = 0.5f;
+-
+-	public float pitchDriftEnd { get; set; } = 0.5f;
+-
+-	public float pitchScalingCenter { get; set; } = 0.5f;
+-
+-	public float pitchScalingOrigin { get; set; } = 0.5f;
+-
+-	public float pitchTransitionStart { get; set; } = 0.5f;
+-
+-	public float pitchTransitionEnd { get; set; } = 0.5f;
+-
+-	public float amplitudeWhole { get; set; } = 0.5f;
+-
+-	public float amplitudeStart { get; set; } = 0.5f;
+-
+-	public float amplitudeEnd { get; set; } = 0.5f;
+-
+-	public float vibratoLeadingDepth { get; set; } = 0.5f;
+-
+-	public float vibratoFollowingDepth { get; set; } = 0.5f;
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Breath.cs b/OpenUtau.Core/V7/V7Breath.cs
+--- a/OpenUtau.Core/V7/V7Breath.cs	2026-12-31 20:43:25.554920659 +0000
++++ b/OpenUtau.Core/V7/V7Breath.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,8 +0,0 @@
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Breath
+-{
+-	public long startTick { get; set; }
+-
+-	public long durationTick { get; set; }
+-}
+diff -ruN a/OpenUtau.Core/V7/V7ChinesePhonemizer.cs b/OpenUtau.Core/V7/V7ChinesePhonemizer.cs
+--- a/OpenUtau.Core/V7/V7ChinesePhonemizer.cs	2026-12-31 20:43:25.554928066 +0000
++++ b/OpenUtau.Core/V7/V7ChinesePhonemizer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,9 +0,0 @@
+-using OpenUtau.Api;
+-
+-namespace OpenUtau.Core.V7;
+-
+-[Phonemizer("VOCALOID7 Chinese", "V7 ZH", null, "ZH")]
+-public sealed class V7ChinesePhonemizer : V7Phonemizer
+-{
+-	protected override int LanguageId => 4;
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Controller.cs b/OpenUtau.Core/V7/V7Controller.cs
+--- a/OpenUtau.Core/V7/V7Controller.cs	2026-12-31 20:43:25.554935364 +0000
++++ b/OpenUtau.Core/V7/V7Controller.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,10 +0,0 @@
+-using System.Collections.Generic;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Controller
+-{
+-	public string name { get; set; } = "";
+-
+-	public List<V7ControllerEvent> events { get; set; } = new List<V7ControllerEvent>();
+-}
+diff -ruN a/OpenUtau.Core/V7/V7ControllerEvent.cs b/OpenUtau.Core/V7/V7ControllerEvent.cs
+--- a/OpenUtau.Core/V7/V7ControllerEvent.cs	2026-12-31 20:43:25.554946185 +0000
++++ b/OpenUtau.Core/V7/V7ControllerEvent.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,8 +0,0 @@
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7ControllerEvent
+-{
+-	public long tick { get; set; }
+-
+-	public int value { get; set; }
+-}
+diff -ruN a/OpenUtau.Core/V7/V7EnglishArpabetPhonemizer.cs b/OpenUtau.Core/V7/V7EnglishArpabetPhonemizer.cs
+--- a/OpenUtau.Core/V7/V7EnglishArpabetPhonemizer.cs	2026-12-31 20:43:25.554956728 +0000
++++ b/OpenUtau.Core/V7/V7EnglishArpabetPhonemizer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,11 +0,0 @@
+-using OpenUtau.Api;
+-
+-namespace OpenUtau.Core.V7;
+-
+-[Phonemizer("VOCALOID7 English (ARPAbet)", "V7 EN ARPA", null, "EN")]
+-public sealed class V7EnglishArpabetPhonemizer : V7Phonemizer
+-{
+-	protected override int LanguageId => 1;
+-
+-	protected override bool Arpabet => true;
+-}
+diff -ruN a/OpenUtau.Core/V7/V7EnglishPhonemizer.cs b/OpenUtau.Core/V7/V7EnglishPhonemizer.cs
+--- a/OpenUtau.Core/V7/V7EnglishPhonemizer.cs	2026-12-31 20:43:25.555010572 +0000
++++ b/OpenUtau.Core/V7/V7EnglishPhonemizer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,9 +0,0 @@
+-using OpenUtau.Api;
+-
+-namespace OpenUtau.Core.V7;
+-
+-[Phonemizer("VOCALOID7 English", "V7 EN", null, "EN")]
+-public sealed class V7EnglishPhonemizer : V7Phonemizer
+-{
+-	protected override int LanguageId => 1;
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Host.cs b/OpenUtau.Core/V7/V7Host.cs
+--- a/OpenUtau.Core/V7/V7Host.cs	2026-12-31 20:43:25.555023350 +0000
++++ b/OpenUtau.Core/V7/V7Host.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,205 +0,0 @@
+-using System;
+-using System.Diagnostics;
+-using System.IO;
+-using System.Runtime.CompilerServices;
+-using System.Text;
+-using System.Threading;
+-using System.Threading.Tasks;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public static class V7Host
+-{
+-	private static string? cachedExecutablePath;
+-
+-	public static string ExecutablePath
+-	{
+-		get
+-		{
+-			if (cachedExecutablePath != null && File.Exists(cachedExecutablePath))
+-			{
+-				return cachedExecutablePath;
+-			}
+-			string environmentVariable = Environment.GetEnvironmentVariable("OPENV7_RENDER");
+-			if (!string.IsNullOrEmpty(environmentVariable) && File.Exists(environmentVariable))
+-			{
+-				return cachedExecutablePath = environmentVariable;
+-			}
+-			string baseDirectory = AppContext.BaseDirectory;
+-			string[] array = new string[5]
+-			{
+-				Path.Combine(baseDirectory, "openv7_render.exe"),
+-				Path.Combine(baseDirectory, "OpenV7", "openv7_render.exe"),
+-				null,
+-				null,
+-				null
+-			};
+-			InlineArray5<string> buffer = default;
+-			buffer[0] = baseDirectory;
+-			buffer[1] = "runtimes";
+-			buffer[2] = "win-x64";
+-			buffer[3] = "native";
+-			buffer[4] = "openv7_render.exe";
+-			array[2] = Path.Combine(buffer);
+-			array[3] = "C:\\Users\\kana\\.gemini\\antigravity\\scratch\\OpenV7\\build\\openv7_render.exe";
+-			array[4] = "C:\\Users\\kana\\Desktop\\OpenUtau-Studio\\OpenV7\\openv7_render.exe";
+-			string[] array2 = array;
+-			string[] array3 = array2;
+-			foreach (string path in array3)
+-			{
+-				if (File.Exists(path))
+-				{
+-					return cachedExecutablePath = path;
+-				}
+-			}
+-			return cachedExecutablePath = array2[0];
+-		}
+-	}
+-
+-	public static async Task RenderAsync(string voicebankDirectory, string scoreJsonPath, string outputWavPath, string? voiceType = null, int? speaker = null, int? nativeLanguage = null, string? f0JsonPath = null, CancellationToken cancellationToken = default(CancellationToken))
+-	{
+-		string executablePath = ExecutablePath;
+-		if (!File.Exists(executablePath))
+-		{
+-			throw new FileNotFoundException("openv7_render.exe not found at '" + executablePath + "'. Please ensure OpenV7 is installed.");
+-		}
+-		StringBuilder stringBuilder = new StringBuilder();
+-		StringBuilder stringBuilder2 = stringBuilder;
+-		StringBuilder stringBuilder3 = stringBuilder2;
+-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(8, 3, stringBuilder2);
+-		handler.AppendLiteral("\"");
+-		handler.AppendFormatted(voicebankDirectory);
+-		handler.AppendLiteral("\" \"");
+-		handler.AppendFormatted(scoreJsonPath);
+-		handler.AppendLiteral("\" \"");
+-		handler.AppendFormatted(outputWavPath);
+-		handler.AppendLiteral("\"");
+-		stringBuilder3.Append(ref handler);
+-		if (!string.IsNullOrWhiteSpace(voiceType))
+-		{
+-			stringBuilder2 = stringBuilder;
+-			StringBuilder stringBuilder4 = stringBuilder2;
+-			handler = new StringBuilder.AppendInterpolatedStringHandler(16, 1, stringBuilder2);
+-			handler.AppendLiteral(" --voice-type \"");
+-			handler.AppendFormatted(voiceType);
+-			handler.AppendLiteral("\"");
+-			stringBuilder4.Append(ref handler);
+-		}
+-		if (speaker.HasValue)
+-		{
+-			stringBuilder2 = stringBuilder;
+-			StringBuilder stringBuilder5 = stringBuilder2;
+-			handler = new StringBuilder.AppendInterpolatedStringHandler(11, 1, stringBuilder2);
+-			handler.AppendLiteral(" --speaker ");
+-			handler.AppendFormatted(speaker.Value);
+-			stringBuilder5.Append(ref handler);
+-		}
+-		if (nativeLanguage.HasValue)
+-		{
+-			stringBuilder2 = stringBuilder;
+-			StringBuilder stringBuilder6 = stringBuilder2;
+-			handler = new StringBuilder.AppendInterpolatedStringHandler(19, 1, stringBuilder2);
+-			handler.AppendLiteral(" --native-language ");
+-			handler.AppendFormatted(nativeLanguage.Value);
+-			stringBuilder6.Append(ref handler);
+-		}
+-		if (!string.IsNullOrWhiteSpace(f0JsonPath))
+-		{
+-			stringBuilder2 = stringBuilder;
+-			StringBuilder stringBuilder7 = stringBuilder2;
+-			handler = new StringBuilder.AppendInterpolatedStringHandler(8, 1, stringBuilder2);
+-			handler.AppendLiteral(" --f0 \"");
+-			handler.AppendFormatted(f0JsonPath);
+-			handler.AppendLiteral("\"");
+-			stringBuilder7.Append(ref handler);
+-		}
+-		ProcessStartInfo startInfo = new ProcessStartInfo
+-		{
+-			FileName = executablePath,
+-			Arguments = stringBuilder.ToString(),
+-			UseShellExecute = false,
+-			CreateNoWindow = true,
+-			RedirectStandardOutput = true,
+-			RedirectStandardError = true
+-		};
+-		Process process = new Process
+-		{
+-			StartInfo = startInfo
+-		};
+-		try
+-		{
+-			StringBuilder errorBuilder = new StringBuilder();
+-			StringBuilder outputBuilder = new StringBuilder();
+-			process.ErrorDataReceived += (object _, DataReceivedEventArgs e) =>
+-			{
+-				if (e.Data != null)
+-				{
+-					errorBuilder.AppendLine(e.Data);
+-				}
+-			};
+-			process.OutputDataReceived += (object _, DataReceivedEventArgs e) =>
+-			{
+-				if (e.Data != null)
+-				{
+-					outputBuilder.AppendLine(e.Data);
+-				}
+-			};
+-			try
+-			{
+-				process.Start();
+-				process.BeginErrorReadLine();
+-				process.BeginOutputReadLine();
+-				using (cancellationToken.Register(() =>
+-				{
+-					try
+-					{
+-						if (!process.HasExited)
+-						{
+-							process.Kill();
+-						}
+-					}
+-					catch
+-					{
+-					}
+-				}))
+-				{
+-					await process.WaitForExitAsync(cancellationToken);
+-				}
+-				if (process.ExitCode != 0)
+-				{
+-					string value = errorBuilder.ToString().Trim();
+-					if (string.IsNullOrEmpty(value))
+-					{
+-						value = outputBuilder.ToString().Trim();
+-					}
+-					throw new InvalidOperationException($"openv7_render failed with exit code {process.ExitCode}: {value}");
+-				}
+-				if (!File.Exists(outputWavPath))
+-				{
+-					throw new FileNotFoundException("openv7_render succeeded but output WAV was not created at '" + outputWavPath + "'.");
+-				}
+-			}
+-			catch (OperationCanceledException)
+-			{
+-				try
+-				{
+-					if (!process.HasExited)
+-					{
+-						process.Kill();
+-					}
+-				}
+-				catch
+-				{
+-				}
+-				throw;
+-			}
+-		}
+-		finally
+-		{
+-			if (process != null)
+-			{
+-				((IDisposable)process).Dispose();
+-			}
+-		}
+-	}
+-}
+diff -ruN a/OpenUtau.Core/V7/V7JapanesePhonemizer.cs b/OpenUtau.Core/V7/V7JapanesePhonemizer.cs
+--- a/OpenUtau.Core/V7/V7JapanesePhonemizer.cs	2026-12-31 20:43:25.555081418 +0000
++++ b/OpenUtau.Core/V7/V7JapanesePhonemizer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,9 +0,0 @@
+-using OpenUtau.Api;
+-
+-namespace OpenUtau.Core.V7;
+-
+-[Phonemizer("VOCALOID7 Japanese", "V7 JA", null, "JA")]
+-public sealed class V7JapanesePhonemizer : V7Phonemizer
+-{
+-	protected override int LanguageId => 0;
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Manifest.cs b/OpenUtau.Core/V7/V7Manifest.cs
+--- a/OpenUtau.Core/V7/V7Manifest.cs	2026-12-31 20:43:25.555091164 +0000
++++ b/OpenUtau.Core/V7/V7Manifest.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,156 +0,0 @@
+-using System;
+-using System.Collections.Generic;
+-using System.Globalization;
+-using System.IO;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Manifest
+-{
+-	public string BankName { get; set; } = "";
+-
+-	public string Version { get; set; } = "";
+-
+-	public string DefaultStyleId { get; set; } = "";
+-
+-	public List<V7VoiceType> VoiceTypes { get; set; } = new List<V7VoiceType>();
+-
+-	public static V7Manifest? Load(string directory)
+-	{
+-		if (!Directory.Exists(directory))
+-		{
+-			return null;
+-		}
+-		foreach (string item in Directory.EnumerateFiles(directory, "*.vmanifest"))
+-		{
+-			try
+-			{
+-				V7Manifest v7Manifest = Parse(File.ReadAllText(item));
+-				if (v7Manifest != null && !string.IsNullOrEmpty(v7Manifest.BankName))
+-				{
+-					return v7Manifest;
+-				}
+-			}
+-			catch
+-			{
+-			}
+-		}
+-		return null;
+-	}
+-
+-	public static V7Manifest? Parse(string text)
+-	{
+-		V7Manifest v7Manifest = new V7Manifest();
+-		V7VoiceType v7VoiceType = null;
+-		bool flag = false;
+-		using StringReader stringReader = new StringReader(text);
+-		string text2;
+-		while ((text2 = stringReader.ReadLine()) != null)
+-		{
+-			text2 = text2.Trim();
+-			switch (text2)
+-			{
+-			case "[[VoiceType]]":
+-				v7VoiceType = new V7VoiceType();
+-				v7Manifest.VoiceTypes.Add(v7VoiceType);
+-				continue;
+-			case "[[/VoiceType]]":
+-				v7VoiceType = null;
+-				continue;
+-			default:
+-			{
+-				int num = text2.IndexOf('=');
+-				if (num < 0 || text2.StartsWith('['))
+-				{
+-					continue;
+-				}
+-				string text3 = text2.Substring(0, num).Trim();
+-				string text4 = text2.Substring(num + 1).Trim();
+-				if (text4.StartsWith('"') && text4.EndsWith('"') && text4.Length >= 2)
+-				{
+-					text4 = text4.Substring(1, text4.Length - 2);
+-				}
+-				if (text3.Equals("Format", StringComparison.OrdinalIgnoreCase))
+-				{
+-					flag = text4.Equals("vocaloid/7/voice-bank-manifest.v1", StringComparison.OrdinalIgnoreCase);
+-				}
+-				else if (text3.Equals("BankName", StringComparison.OrdinalIgnoreCase))
+-				{
+-					v7Manifest.BankName = text4;
+-				}
+-				else if (text3.Equals("Version", StringComparison.OrdinalIgnoreCase))
+-				{
+-					v7Manifest.Version = text4;
+-				}
+-				else if (text3.Equals("DefaultStyleID", StringComparison.OrdinalIgnoreCase))
+-				{
+-					v7Manifest.DefaultStyleId = text4;
+-				}
+-				else if (v7VoiceType != null)
+-				{
+-					int result;
+-					int result2;
+-					float result3;
+-					int result4;
+-					int result5;
+-					int result6;
+-					float result7;
+-					if (text3.Equals("VoiceTypeName", StringComparison.OrdinalIgnoreCase))
+-					{
+-						v7VoiceType.Name = text4;
+-					}
+-					else if (text3.Equals("NModelName", StringComparison.OrdinalIgnoreCase))
+-					{
+-						v7VoiceType.TimbreModel = text4;
+-					}
+-					else if (text3.Equals("PModelName", StringComparison.OrdinalIgnoreCase))
+-					{
+-						v7VoiceType.PitchModel = text4;
+-					}
+-					else if (text3.Equals("TModelName", StringComparison.OrdinalIgnoreCase))
+-					{
+-						v7VoiceType.TimingModel = text4;
+-					}
+-					else if (text3.Equals("NIdx", StringComparison.OrdinalIgnoreCase) && int.TryParse(text4, out result))
+-					{
+-						v7VoiceType.TimbreRow = result;
+-					}
+-					else if (text3.Equals("PIdx", StringComparison.OrdinalIgnoreCase) && int.TryParse(text4, out result2))
+-					{
+-						v7VoiceType.PitchRow = result2;
+-					}
+-					else if (text3.Equals("ParamDyn", StringComparison.OrdinalIgnoreCase) && float.TryParse(text4, NumberStyles.Float, CultureInfo.InvariantCulture, out result3))
+-					{
+-						v7VoiceType.ParamDyn = result3;
+-					}
+-					else if (text3.Equals("ParamExp", StringComparison.OrdinalIgnoreCase) && int.TryParse(text4, out result4))
+-					{
+-						v7VoiceType.ParamExp = result4;
+-					}
+-					else if (text3.Equals("ParamAir", StringComparison.OrdinalIgnoreCase) && int.TryParse(text4, out result5))
+-					{
+-						v7VoiceType.ParamAir = result5;
+-					}
+-					else if (text3.Equals("ParamChar", StringComparison.OrdinalIgnoreCase) && int.TryParse(text4, out result6))
+-					{
+-						v7VoiceType.ParamChar = result6;
+-					}
+-					else if (text3.Equals("VibratoGain", StringComparison.OrdinalIgnoreCase) && float.TryParse(text4, NumberStyles.Float, CultureInfo.InvariantCulture, out result7))
+-					{
+-						v7VoiceType.VibratoGain = result7;
+-					}
+-				}
+-				continue;
+-			}
+-			case "[[/VoiceBank]]":
+-				break;
+-			}
+-			break;
+-		}
+-		if (!flag && string.IsNullOrEmpty(v7Manifest.BankName))
+-		{
+-			return null;
+-		}
+-		return v7Manifest;
+-	}
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Phonemizer.cs b/OpenUtau.Core/V7/V7Phonemizer.cs
+--- a/OpenUtau.Core/V7/V7Phonemizer.cs	2026-12-31 20:43:25.555102484 +0000
++++ b/OpenUtau.Core/V7/V7Phonemizer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,551 +0,0 @@
+-using System;
+-using System.Collections.Generic;
+-using System.IO;
+-using System.Linq;
+-using System.Runtime.CompilerServices;
+-using System.Text.RegularExpressions;
+-using OpenUtau.Api;
+-using OpenUtau.Core.Ustx;
+-using OpenUtau.Core.V6;
+-using OpenUtau.Core.Vocaloid;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public abstract class V7Phonemizer : Phonemizer
+-{
+-	protected V7Singer? singer;
+-
+-	protected USinger? rawSinger;
+-
+-	protected readonly Dictionary<int, Phoneme[]> results = new Dictionary<int, Phoneme[]>();
+-
+-	protected readonly Dictionary<int, string> failures = new Dictionary<int, string>();
+-
+-	private static readonly HashSet<string> BreathLyrics = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "br", "息" };
+-
+-	private static readonly HashSet<string> RestLyrics = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+-	{
+-		"r", "rest", "br", "息", "sil", "pau", "sp", "ap", "cl", "っ",
+-		"ッ"
+-	};
+-
+-	private static readonly Regex Kana = new Regex("^[\\u3040-\\u30ff]+");
+-
+-	private static readonly Regex PitchSuffix = new Regex("_?[A-G][#b]?\\d$");
+-
+-	private static readonly HashSet<string> JapaneseVowels = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "a", "i", "M", "u", "e", "o" };
+-
+-	private static readonly HashSet<string> ChineseVowels = new HashSet<string>
+-	{
+-		"7", "@N", "@U", "@_n", "@`", "AN", "AU", "UN", "aI", "a_n",
+-		"ei", "iN", "i_n", "i`", "y_n", "y", "a", "i", "u", "o",
+-		"ia", "i@U", "iAN", "iAU", "iE_n", "iE_r", "iUN", "u@N", "u@_n", "uAN",
+-		"ua", "uaI", "ua_n", "uei", "uo", "yE_r", "y{_n"
+-	};
+-
+-	private VocaloidEnglishNotePlanner? english;
+-
+-	private static string? nativeDirectory;
+-
+-	protected abstract int LanguageId { get; }
+-
+-	protected virtual bool Arpabet => false;
+-
+-	private VocaloidEnglishNotePlanner English => english ?? (english = new VocaloidEnglishNotePlanner(!(rawSinger is VocaloidSinger), Arpabet && !(rawSinger is VocaloidSinger), (rawSinger is VocaloidSinger) ? null : new Func<string, string>(PronounceV7)));
+-
+-	private static string? PronounceV7(string word)
+-	{
+-		if (word.Any(char.IsWhiteSpace))
+-		{
+-			return null;
+-		}
+-		try
+-		{
+-			string text = V6G2p.Assign(word, null, 1, new bool[1], GetNativeDirectory())[0];
+-			if (text == "-" || text == word)
+-			{
+-				return null;
+-			}
+-			return VocaloidEnglishG2p.CleanStudioHint(string.Join(" ", from p in text.Split(' ')
+-				select p switch
+-				{
+-					"bh" => "b", 
+-					"gh" => "g", 
+-					"kh" => "k", 
+-					"ph" => "p", 
+-					"th" => "t", 
+-					"dh" => "d", 
+-					"l0" => "l", 
+-					_ => p, 
+-				}), v7: true);
+-		}
+-		catch (InvalidDataException)
+-		{
+-			return null;
+-		}
+-	}
+-
+-	public override void SetSinger(USinger singer)
+-	{
+-		if (rawSinger != singer)
+-		{
+-			english = null;
+-		}
+-		rawSinger = singer;
+-		this.singer = singer as V7Singer;
+-	}
+-
+-	public static string GetNativeDirectory()
+-	{
+-		if (nativeDirectory != null && Directory.Exists(nativeDirectory))
+-		{
+-			return nativeDirectory;
+-		}
+-		string environmentVariable = Environment.GetEnvironmentVariable("OPENV7_NATIVE");
+-		if (!string.IsNullOrEmpty(environmentVariable) && Directory.Exists(environmentVariable))
+-		{
+-			return nativeDirectory = environmentVariable;
+-		}
+-		string[] array = new string[6];
+-		InlineArray5<string> buffer = default;
+-		buffer[0] = AppContext.BaseDirectory;
+-		buffer[1] = "V6";
+-		buffer[2] = "host";
+-		buffer[3] = "runtime";
+-		buffer[4] = "win-x64";
+-		array[0] = Path.Combine(buffer);
+-		array[1] = Path.Combine(AppContext.BaseDirectory, "V6", "host");
+-		array[2] = "C:\\Program Files\\VOCALOID7\\Editor";
+-		array[3] = "C:\\Program Files\\VOCALOID6\\Editor";
+-		array[4] = Path.Combine(AppContext.BaseDirectory, "OpenV7");
+-		array[5] = AppContext.BaseDirectory;
+-		string[] array2 = array;
+-		string[] array3 = array2;
+-		foreach (string path in array3)
+-		{
+-			if (File.Exists(Path.Combine(path, "G2PAManager_ENG.dll")))
+-			{
+-				return nativeDirectory = path;
+-			}
+-		}
+-		return nativeDirectory = array2[0];
+-	}
+-
+-	public static string? CleanLyric(int languageId, string lyric)
+-	{
+-		if (string.IsNullOrWhiteSpace(lyric))
+-		{
+-			return null;
+-		}
+-		string text = lyric.Trim();
+-		if (RestLyrics.Contains(text))
+-		{
+-			return null;
+-		}
+-		if (languageId == 1 || VocaloidEnglishG2p.IsPhoneticString(text))
+-		{
+-			string text2 = text.TrimEnd(new char[2] { '↑', '↓' }).Trim();
+-			if (!VocaloidEnglishG2p.IsPhoneticString(text2))
+-			{
+-				text2 = PitchSuffix.Replace(text2, "").Trim();
+-			}
+-			if (!string.IsNullOrEmpty(text2) && !RestLyrics.Contains(text2))
+-			{
+-				return text2;
+-			}
+-			return null;
+-		}
+-		string[] array = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+-		if (array.Length == 0)
+-		{
+-			return null;
+-		}
+-		string input = array[^1];
+-		Match match = ((languageId == 0) ? Kana.Match(input) : Match.Empty);
+-		input = (match.Success ? match.Value : PitchSuffix.Replace(input, "").TrimEnd(new char[2] { '↑', '↓' }));
+-		if (input.Length != 0 && !RestLyrics.Contains(input))
+-		{
+-			return input;
+-		}
+-		return null;
+-	}
+-
+-	public static bool IsRest(int languageId, Note[] group)
+-	{
+-		if (string.IsNullOrWhiteSpace(group[0].phoneticHint))
+-		{
+-			return CleanLyric(languageId, group[0].lyric) == null;
+-		}
+-		return false;
+-	}
+-
+-	private static bool IsVowelExtension(Note note)
+-	{
+-		if (!(note.lyric == "-") && !note.lyric.StartsWith("+~") && !note.lyric.StartsWith("+*"))
+-		{
+-			return note.lyric.StartsWith("+");
+-		}
+-		return true;
+-	}
+-
+-	private static bool IsVowel(int language, string phoneme)
+-	{
+-		return (language switch
+-		{
+-			0 => JapaneseVowels, 
+-			1 => VocaloidEnglishG2p.V6V7Vowels, 
+-			_ => ChineseVowels, 
+-		}).Contains(phoneme);
+-	}
+-
+-	public override void SetUp(Note[][] groups, UProject project, UTrack track)
+-	{
+-		if (LanguageId == 1)
+-		{
+-			English.SetUp(groups);
+-			return;
+-		}
+-		results.Clear();
+-		failures.Clear();
+-		List<Note[]> list = new List<Note[]>();
+-		foreach (Note[] array in groups)
+-		{
+-			if (array.Length != 0)
+-			{
+-				Note note = array[0];
+-				string item = note.lyric?.Trim() ?? "";
+-				if (BreathLyrics.Contains(item))
+-				{
+-					results[note.position] = new Phoneme[1]
+-					{
+-						new Phoneme
+-						{
+-							phoneme = "br",
+-							position = 0
+-						}
+-					};
+-				}
+-				else if (IsRest(LanguageId, array))
+-				{
+-					results[note.position] = Array.Empty<Phoneme>();
+-				}
+-				else
+-				{
+-					list.Add(array);
+-				}
+-			}
+-		}
+-		if (list.Count == 0)
+-		{
+-			return;
+-		}
+-		string text = GetNativeDirectory();
+-		for (int j = 0; j < list.Count; j++)
+-		{
+-			Note[] array2 = list[j];
+-			Note note2 = array2[0];
+-			int num = ((j > 0) ? (note2.position - (list[j - 1][^1].position + list[j - 1][^1].duration)) : int.MaxValue);
+-			List<Note[]> list2 = new List<Note[]> { array2 };
+-			int k;
+-			for (k = j + 1; k < list.Count; k++)
+-			{
+-				if (list[k][0].position != list2[list2.Count - 1][^1].position + list2[list2.Count - 1][^1].duration || !IsVowelExtension(list[k][0]))
+-				{
+-					break;
+-				}
+-				list2.Add(list[k]);
+-			}
+-			Note[] source = list2.SelectMany((Note[] g) => g).ToArray();
+-			string hint = ((!string.IsNullOrWhiteSpace(note2.phoneticHint)) ? note2.phoneticHint.Trim() : null);
+-			string text2 = CleanLyric(LanguageId, note2.lyric ?? "") ?? note2.lyric ?? "";
+-			string lyric = ((LanguageId == 4) ? BaseChinesePhonemizer.Romanize(new string[1] { text2 })[0] : text2);
+-			bool[] extend = source.Select(IsVowelExtension).ToArray();
+-			string[] array3;
+-			try
+-			{
+-				array3 = V6G2p.Assign(lyric, hint, LanguageId, extend, text);
+-			}
+-			catch (Exception ex)
+-			{
+-				failures[note2.position] = ex.Message;
+-				results[note2.position] = new Phoneme[1]
+-				{
+-					new Phoneme
+-					{
+-						phoneme = text2,
+-						position = 0
+-					}
+-				};
+-				continue;
+-			}
+-			int num2 = 0;
+-			for (int num3 = 0; num3 < list2.Count; num3++)
+-			{
+-				Note[] array4 = list2[num3];
+-				Note note3 = array4[0];
+-				int num4 = ((num3 == 0) ? num : 0);
+-				List<Phoneme> list3 = new List<Phoneme>();
+-				for (int num5 = 0; num5 < array4.Length; num5++)
+-				{
+-					int num6 = array4[num5].position - note3.position;
+-					string[] array5 = ((num2 < array3.Length) ? array3[num2] : "-").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+-					if (array5.Length == 0)
+-					{
+-						array5 = new string[1] { "-" };
+-					}
+-					if (array5.Length == 1 && array5[0] == "-")
+-					{
+-						list3.Add(new Phoneme
+-						{
+-							phoneme = "-",
+-							position = num6,
+-							index = num5 * 1000
+-						});
+-					}
+-					else
+-					{
+-						int gapToPrev = ((num5 == 0) ? num4 : 0);
+-						Phoneme[] array6 = BuildTimedPhonemes(array5, array4[num5].duration, gapToPrev, LanguageId);
+-						for (int num7 = 0; num7 < array6.Length; num7++)
+-						{
+-							list3.Add(new Phoneme
+-							{
+-								phoneme = array6[num7].phoneme,
+-								position = num6 + array6[num7].position,
+-								index = num5 * 1000 + num7
+-							});
+-						}
+-					}
+-					num2++;
+-				}
+-				results[note3.position] = list3.ToArray();
+-			}
+-			j = k - 1;
+-		}
+-	}
+-
+-	private static Phoneme[] BuildTimedPhonemes(string[] tokens, int noteDuration, int gapToPrev, int languageId)
+-	{
+-		if (tokens.Length == 0)
+-		{
+-			return Array.Empty<Phoneme>();
+-		}
+-		if (tokens.Length == 1)
+-		{
+-			return new Phoneme[1]
+-			{
+-				new Phoneme
+-				{
+-					phoneme = tokens[0],
+-					position = 0,
+-					index = 0
+-				}
+-			};
+-		}
+-		int num = -1;
+-		for (int i = 0; i < tokens.Length; i++)
+-		{
+-			if (IsVowel(languageId, tokens[i]))
+-			{
+-				num = i;
+-				break;
+-			}
+-		}
+-		List<Phoneme> list = new List<Phoneme>();
+-		if (num <= 0)
+-		{
+-			list.Add(new Phoneme
+-			{
+-				phoneme = tokens[0],
+-				position = 0,
+-				index = 0
+-			});
+-			int num2 = Math.Max(1, (int)((double)noteDuration * 0.7 / (double)(tokens.Length - 1)));
+-			for (int j = 1; j < tokens.Length; j++)
+-			{
+-				list.Add(new Phoneme
+-				{
+-					phoneme = tokens[j],
+-					position = Math.Min(Math.Max(0, noteDuration - 1), (int)((double)noteDuration * 0.3) + (j - 1) * num2),
+-					index = j
+-				});
+-			}
+-		}
+-		else
+-		{
+-			int num3 = num;
+-			int val = 40;
+-			if (gapToPrev < int.MaxValue)
+-			{
+-				val = ((gapToPrev <= 0) ? 30 : Math.Min(val, (int)((double)gapToPrev * 0.75)));
+-			}
+-			int num4 = Math.Max(15, Math.Min(val, num3 * 30));
+-			for (int k = 0; k < num3; k++)
+-			{
+-				int position = -num4 + k * num4 / num3;
+-				list.Add(new Phoneme
+-				{
+-					phoneme = tokens[k],
+-					position = position,
+-					index = k
+-				});
+-			}
+-			list.Add(new Phoneme
+-			{
+-				phoneme = tokens[num],
+-				position = 0,
+-				index = num
+-			});
+-			int num5 = tokens.Length - (num + 1);
+-			if (num5 > 0)
+-			{
+-				int num6 = (int)((double)noteDuration * 0.65);
+-				int num7 = Math.Max(1, (noteDuration - num6) / num5);
+-				for (int l = 0; l < num5; l++)
+-				{
+-					int num8 = num + 1 + l;
+-					list.Add(new Phoneme
+-					{
+-						phoneme = tokens[num8],
+-						position = Math.Min(Math.Max(0, noteDuration - 1), num6 + l * num7),
+-						index = num8
+-					});
+-				}
+-			}
+-		}
+-		return list.ToArray();
+-	}
+-
+-	public override Result Process(Note[] notes, Note? prev, Note? next, Note? prevNeighbour, Note? nextNeighbour, Note[] prevs)
+-	{
+-		if (LanguageId == 1)
+-		{
+-			return English.Process(notes, prev);
+-		}
+-		Result result = ProcessCore(notes, prev, next, prevNeighbour, nextNeighbour, prevs);
+-		for (int i = 0; i < result.phonemes.Length; i++)
+-		{
+-			result.phonemes[i].languageId = LanguageId;
+-		}
+-		return result;
+-	}
+-
+-	private Result ProcessCore(Note[] notes, Note? prev, Note? next, Note? prevNeighbour, Note? nextNeighbour, Note[] prevs)
+-	{
+-		if (notes.Length == 0)
+-		{
+-			return new Result
+-			{
+-				phonemes = Array.Empty<Phoneme>()
+-			};
+-		}
+-		int position = notes[0].position;
+-		if (failures.TryGetValue(position, out string value))
+-		{
+-			return new Result
+-			{
+-				phonemes = new Phoneme[1]
+-				{
+-					new Phoneme
+-					{
+-						phoneme = (notes[0].lyric ?? ""),
+-						error = new InvalidDataException(value)
+-					}
+-				}
+-			};
+-		}
+-		if (results.TryGetValue(position, out Phoneme[] value2))
+-		{
+-			return new Result
+-			{
+-				phonemes = value2
+-			};
+-		}
+-		string text = notes[0].lyric ?? "";
+-		if (BreathLyrics.Contains(text.Trim()))
+-		{
+-			return new Result
+-			{
+-				phonemes = new Phoneme[1]
+-				{
+-					new Phoneme
+-					{
+-						phoneme = "br",
+-						position = 0
+-					}
+-				}
+-			};
+-		}
+-		if (IsRest(LanguageId, notes))
+-		{
+-			return new Result
+-			{
+-				phonemes = Array.Empty<Phoneme>()
+-			};
+-		}
+-		string text2 = CleanLyric(LanguageId, text) ?? text;
+-		string hint = ((!string.IsNullOrWhiteSpace(notes[0].phoneticHint)) ? notes[0].phoneticHint.Trim() : null);
+-		bool[] extend = notes.Select(IsVowelExtension).ToArray();
+-		try
+-		{
+-			string[] array = V6G2p.Assign(text2, hint, LanguageId, extend, GetNativeDirectory());
+-			int num = (prevNeighbour.HasValue ? (notes[0].position - (prevNeighbour.Value.position + prevNeighbour.Value.duration)) : int.MaxValue);
+-			List<Phoneme> list = new List<Phoneme>();
+-			for (int i = 0; i < notes.Length; i++)
+-			{
+-				int num2 = notes[i].position - notes[0].position;
+-				string[] array2 = ((i < array.Length) ? array[i] : "-").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+-				if (array2.Length == 0)
+-				{
+-					array2 = new string[1] { "-" };
+-				}
+-				if (array2.Length == 1 && array2[0] == "-")
+-				{
+-					list.Add(new Phoneme
+-					{
+-						phoneme = "-",
+-						position = num2,
+-						index = i * 1000
+-					});
+-					continue;
+-				}
+-				int gapToPrev = ((i == 0) ? num : 0);
+-				Phoneme[] array3 = BuildTimedPhonemes(array2, notes[i].duration, gapToPrev, LanguageId);
+-				for (int j = 0; j < array3.Length; j++)
+-				{
+-					list.Add(new Phoneme
+-					{
+-						phoneme = array3[j].phoneme,
+-						position = num2 + array3[j].position,
+-						index = i * 1000 + j
+-					});
+-				}
+-			}
+-			return new Result
+-			{
+-				phonemes = list.ToArray()
+-			};
+-		}
+-		catch
+-		{
+-			return new Result
+-			{
+-				phonemes = new Phoneme[1]
+-				{
+-					new Phoneme
+-					{
+-						phoneme = text2,
+-						position = 0
+-					}
+-				}
+-			};
+-		}
+-	}
+-
+-	public override void CleanUp()
+-	{
+-		english?.Clear();
+-		results.Clear();
+-		failures.Clear();
+-	}
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Pitch.cs b/OpenUtau.Core/V7/V7Pitch.cs
+--- a/OpenUtau.Core/V7/V7Pitch.cs	2026-12-31 20:43:25.555115622 +0000
++++ b/OpenUtau.Core/V7/V7Pitch.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,10 +0,0 @@
+-using System;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Pitch
+-{
+-	public double frameMs { get; set; } = 5.0;
+-
+-	public float[] pitches { get; set; } = Array.Empty<float>();
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Renderer.cs b/OpenUtau.Core/V7/V7Renderer.cs
+--- a/OpenUtau.Core/V7/V7Renderer.cs	2026-12-31 20:43:25.555123655 +0000
++++ b/OpenUtau.Core/V7/V7Renderer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,1102 +0,0 @@
+-using System;
+-using System.Collections.Generic;
+-using System.IO;
+-using System.Linq;
+-using System.Security.Cryptography;
+-using System.Text;
+-using System.Text.Json;
+-using System.Threading;
+-using System.Threading.Tasks;
+-using NAudio.Wave;
+-using OpenUtau.Core.Render;
+-using OpenUtau.Core.Ustx;
+-using OpenUtau.Core.Util;
+-using OpenUtau.Core.Vocaloid;
+-using Serilog;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Renderer : IRenderer
+-{
+-	public const double HeadMs = 500.0;
+-
+-	public const double TailMs = 1500.0;
+-
+-	public const double TicksPerMs = 0.96;
+-
+-	private static readonly SemaphoreSlim renderLock = new SemaphoreSlim(1);
+-
+-	public USingerType SingerType => EngineSingerTypes.V7;
+-
+-	public bool SupportsRenderPitch => true;
+-
+-	public bool SupportsRealCurve => false;
+-
+-	public string ExpressionGraphSlot => "VOCALOID7";
+-
+-	public RenderPitchResult? LoadRenderedPitch(RenderPhrase phrase)
+-	{
+-		if (phrase.phones.All((RenderPhone p) => p.phoneme == "br"))
+-		{
+-			return null;
+-		}
+-		if (!(phrase.singer is V7Singer v7Singer))
+-		{
+-			return null;
+-		}
+-		v7Singer.EnsureLoaded();
+-		string scoreJson = JsonSerializer.Serialize(BuildScore(phrase, v7Singer, out string voiceType, autoPitch: true));
+-		string item = CachePaths(v7Singer.Location, voiceType, scoreJson).Pitch;
+-		if (!File.Exists(item))
+-		{
+-			Render(phrase, new Progress(1), 0, new CancellationTokenSource(), isPreRender: true, null, autoPitch: true).GetAwaiter().GetResult();
+-		}
+-		if (!File.Exists(item))
+-		{
+-			return null;
+-		}
+-		V7Pitch v7Pitch = null;
+-		try
+-		{
+-			v7Pitch = JsonSerializer.Deserialize<V7Pitch>(File.ReadAllText(item));
+-		}
+-		catch (Exception ex)
+-		{
+-			Log.Warning<string>(ex, "Failed to deserialize V7 pitch cache at {Path}", item);
+-			return null;
+-		}
+-		if (v7Pitch == null || v7Pitch.pitches == null || v7Pitch.pitches.Length == 0)
+-		{
+-			return null;
+-		}
+-		float[] array = new float[v7Pitch.pitches.Length];
+-		float[] array2 = new float[v7Pitch.pitches.Length];
+-		for (int num = 0; num < v7Pitch.pitches.Length; num++)
+-		{
+-			array[num] = PitchTick(phrase, v7Pitch.frameMs, num);
+-			array2[num] = v7Pitch.pitches[num];
+-		}
+-		return new RenderPitchResult
+-		{
+-			ticks = array,
+-			tones = array2
+-		};
+-	}
+-
+-	public static float PitchTick(RenderPhrase phrase, double frameMs, int index)
+-	{
+-		double num = (double)index * frameMs - 500.0 - OriginShiftMs(phrase);
+-		return phrase.timeAxis.TicksBetweenMsPos(phrase.positionMs, phrase.positionMs + num);
+-	}
+-
+-	public static bool HasPitchEdits(RenderPhrase phrase)
+-	{
+-		return phrase.hasPitchEdits;
+-	}
+-
+-	public bool SupportsExpression(UExpressionDescriptor descriptor)
+-	{
+-		switch (descriptor.abbr)
+-		{
+-		case "exp":
+-		case "exh":
+-		case "air":
+-		case "atk":
+-		case "chr":
+-		case "clr":
+-		case "dyn":
+-		case "gen":
+-		case "bre":
+-		case "ten":
+-		case "xsy":
+-		case "vib":
+-		case "expc":
+-		case "exhc":
+-		case "airc":
+-		case "vibr":
+-		case "chrc":
+-		case "atkc":
+-		case "take":
+-		case "dync":
+-		case "genc":
+-		case "tenc":
+-		case "brec":
+-		case "clry":
+-		case "tune":
+-		case "pfine":
+-		case "tunec":
+-		case "pdrift":
+-		case "ptrans":
+-			return true;
+-		default:
+-			return false;
+-		}
+-	}
+-
+-	public UExpressionDescriptor[] GetSuggestedExpressions(USinger singer, URenderSettings settings)
+-	{
+-		return new UExpressionDescriptor[26]
+-		{
+-			new UExpressionDescriptor("expression", "exp", 0f, 100f, 50f, "t"),
+-			new UExpressionDescriptor("expression (curve)", "expc", 0f, 100f, 50f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("air", "air", -100f, 100f, 0f, "B"),
+-			new UExpressionDescriptor("air (curve)", "airc", -100f, 100f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("character", "chr", -64f, 63f, 0f, "g"),
+-			new UExpressionDescriptor("character (curve)", "chrc", -64f, 63f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("attack", "atk", -100f, 100f, 0f),
+-			new UExpressionDescriptor("attack (curve)", "atkc", -100f, 100f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("exhalation", "exh", 0f, 10f, 5f),
+-			new UExpressionDescriptor("exhalation (curve)", "exhc", 0f, 10f, 5f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("take", "take", 1f, 5f, 1f),
+-			new UExpressionDescriptor("autotune", "tune", 0f, 100f, 0f),
+-			new UExpressionDescriptor("autotune (curve)", "tunec", -100f, 100f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("dynamics", "dyn", 0f, 127f, 64f, "D"),
+-			new UExpressionDescriptor("dynamics (curve)", "dync", 0f, 127f, 64f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("gender", "gen", -100f, 100f, 0f, "g"),
+-			new UExpressionDescriptor("gender (curve)", "genc", -100f, 100f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("breathiness", "bre", -100f, 100f, 0f, "B"),
+-			new UExpressionDescriptor("breathiness (curve)", "brec", -100f, 100f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("tension", "ten", -100f, 100f, 0f, "t"),
+-			new UExpressionDescriptor("tension (curve)", "tenc", -100f, 100f, 0f)
+-			{
+-				type = UExpressionType.Curve
+-			},
+-			new UExpressionDescriptor("vibrato depth", "vib", 0f, 127f, 64f),
+-			new UExpressionDescriptor("vibrato rate", "vibr", 0f, 127f, 64f),
+-			new UExpressionDescriptor("pitch fine", "pfine", -100f, 100f, 0f),
+-			new UExpressionDescriptor("pitch drift", "pdrift", -100f, 100f, 0f),
+-			new UExpressionDescriptor("pitch transition", "ptrans", -100f, 100f, 0f)
+-		};
+-	}
+-
+-	public override string ToString()
+-	{
+-		return "VOCALOID7";
+-	}
+-
+-	public RenderResult Layout(RenderPhrase phrase)
+-	{
+-		double num = OriginShiftMs(phrase);
+-		return new RenderResult
+-		{
+-			leadingMs = 500.0 + num,
+-			positionMs = phrase.positionMs,
+-			estimatedLengthMs = 500.0 + num + phrase.durationMs + 1500.0
+-		};
+-	}
+-
+-	private static double OriginShiftMs(RenderPhrase phrase)
+-	{
+-		if (phrase.notes.Length == 0)
+-		{
+-			return 500.0;
+-		}
+-		return phrase.positionMs - phrase.notes.Min((RenderNote note) => note.positionMs) + 500.0;
+-	}
+-
+-	public static long MillisecondsToTick(double ms)
+-	{
+-		if (!double.IsFinite(ms) || ms < 0.0)
+-		{
+-			return 0L;
+-		}
+-		return checked((long)Math.Round(ms * 0.96, MidpointRounding.AwayFromZero));
+-	}
+-
+-	public static string NormalizeV7Phonemes(string phonemes)
+-	{
+-		return string.Join(" ", phonemes.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).SelectMany((string token) => VocaloidEnglishG2p.NormalizeStudioPhone(token, v7: true)));
+-	}
+-
+-	public static V7Score BuildScore(RenderPhrase phrase, V7Singer singer, out string? voiceType, bool autoPitch = false)
+-	{
+-		voiceType = phrase.phones.FirstOrDefault()?.suffix;
+-		if (string.IsNullOrEmpty(voiceType))
+-		{
+-			voiceType = null;
+-		}
+-		double num = OriginShiftMs(phrase);
+-		int valueOrDefault = phrase.phones.Select((RenderPhone p) => p.languageId).FirstOrDefault((int? id) => id.HasValue).GetValueOrDefault();
+-		int num2 = valueOrDefault;
+-		List<V7ScoreNote> list = new List<V7ScoreNote>();
+-		int[] array = phrase.notes.Select((RenderNote renderNote) => renderNote.position).ToArray();
+-		int[] ends = phrase.notes.Select((RenderNote renderNote) => renderNote.end).ToArray();
+-		Dictionary<RenderNote, List<RenderPhone>> dictionary = phrase.notes.ToDictionary((RenderNote result) => result, (RenderNote _) => new List<RenderPhone>());
+-		List<V7Breath> list2 = new List<V7Breath>();
+-		int take = 0;
+-		RenderPhone[] phones = phrase.phones;
+-		foreach (RenderPhone renderPhone in phones)
+-		{
+-			if (renderPhone.phoneme == "br")
+-			{
+-				long startTick = MillisecondsToTick(renderPhone.positionMs - phrase.positionMs + num);
+-				long num4 = MillisecondsToTick(renderPhone.durationMs);
+-				if (num4 > 0)
+-				{
+-					list2.Add(new V7Breath
+-					{
+-						startTick = startTick,
+-						durationTick = num4
+-					});
+-				}
+-				continue;
+-			}
+-			int? scorePosition = renderPhone.scorePosition;
+-			int num5;
+-			if (scorePosition.HasValue)
+-			{
+-				int valueOrDefault2 = scorePosition.GetValueOrDefault();
+-				num5 = Array.IndexOf(array, valueOrDefault2);
+-			}
+-			else
+-			{
+-				num5 = -1;
+-			}
+-			int num6 = num5;
+-			if (num6 < 0)
+-			{
+-				num6 = ResolvePhoneNote(array, ends, renderPhone.leaderPosition, renderPhone.index);
+-			}
+-			if (num6 >= 0 && num6 < phrase.notes.Length)
+-			{
+-				dictionary[phrase.notes[num6]].Add(renderPhone);
+-			}
+-		}
+-		float[] curve = GetCurve(phrase, "tune");
+-		RenderNote[] notes = phrase.notes;
+-		foreach (RenderNote note in notes)
+-		{
+-			long num7 = MillisecondsToTick(note.positionMs - phrase.positionMs + num);
+-			long num8 = MillisecondsToTick(note.endMs - phrase.positionMs + num);
+-			long durationTick = Math.Max(1L, num8 - num7);
+-			if (note.expressions.TryGetValue("take", out var value))
+-			{
+-				take = Math.Clamp((int)value - 1, 0, 4);
+-			}
+-			List<RenderPhone> list3 = dictionary[note];
+-			num2 = list3.Select((RenderPhone p) => p.languageId).FirstOrDefault((int? id) => id.HasValue) ?? num2;
+-			if (list3.Count == 0)
+-			{
+-				if (note.lyric.StartsWith("+"))
+-				{
+-					list.Add(new V7ScoreNote
+-					{
+-						startTick = num7,
+-						durationTick = durationTick,
+-						pitch = note.tone,
+-						lyric = "-",
+-						phonemes = "-",
+-						languageId = num2
+-					});
+-				}
+-				continue;
+-			}
+-			string text = string.Join(" ", from p in list3
+-				select p.phoneme into p
+-				where !string.IsNullOrEmpty(p) && p != "br"
+-				select p);
+-			if (num2 == 1)
+-			{
+-				text = NormalizeV7Phonemes(text);
+-			}
+-			string text2 = note.lyric;
+-			if (note.lyric.StartsWith("+") || text == "-")
+-			{
+-				text2 = "-";
+-				if (string.IsNullOrWhiteSpace(text))
+-				{
+-					text = "-";
+-				}
+-			}
+-			else if (string.IsNullOrWhiteSpace(text2))
+-			{
+-				text2 = text;
+-			}
+-			List<int?> phonemeTicks = null;
+-			if (list3.Any((RenderPhone p) => p.positionEdited))
+-			{
+-				phonemeTicks = (from p in list3
+-					where !string.IsNullOrEmpty(p.phoneme) && p.phoneme != "br"
+-					select (!p.positionEdited) ? ((int?)null) : new int?((int)Math.Round((p.positionMs - note.positionMs) * 0.96))).ToList();
+-			}
+-			V7AiParams v7AiParams = new V7AiParams();
+-			bool flag = false;
+-			if (note.expressions.TryGetValue("atk", out var value2))
+-			{
+-				float pitchTransitionStart = (v7AiParams.amplitudeStart = Math.Clamp(0.5f + value2 / 200f, 0f, 1f));
+-				v7AiParams.pitchTransitionStart = pitchTransitionStart;
+-				flag = true;
+-			}
+-			if (note.expressions.TryGetValue("exh", out var value3))
+-			{
+-				v7AiParams.amplitudeEnd = Math.Clamp(value3 / 10f, 0f, 1f);
+-				flag = true;
+-			}
+-			if (note.expressions.TryGetValue("pfine", out var value4))
+-			{
+-				v7AiParams.pitchFine = Math.Clamp(0.5f + value4 / 200f, 0f, 1f);
+-				flag = true;
+-			}
+-			if (note.expressions.TryGetValue("pdrift", out var value5))
+-			{
+-				float pitchDriftEnd = (v7AiParams.pitchDriftStart = Math.Clamp(0.5f + value5 / 200f, 0f, 1f));
+-				v7AiParams.pitchDriftEnd = pitchDriftEnd;
+-				flag = true;
+-			}
+-			if (note.expressions.TryGetValue("ptrans", out var value6))
+-			{
+-				float pitchTransitionEnd = (v7AiParams.pitchTransitionStart = Math.Clamp(0.5f + value6 / 200f, 0f, 1f));
+-				v7AiParams.pitchTransitionEnd = pitchTransitionEnd;
+-				flag = true;
+-			}
+-			float num12 = 0f;
+-			if (note.expressions.TryGetValue("tune", out var value7))
+-			{
+-				num12 = Math.Clamp(value7 / 100f, 0f, 1f);
+-			}
+-			if (curve != null && curve.Length != 0)
+-			{
+-				int num13 = Math.Clamp((int)((note.positionMs - phrase.positionMs + num) / 5.0), 0, curve.Length - 1);
+-				float num14 = curve[num13];
+-				num12 = Math.Clamp(num12 + num14 / 100f, 0f, 1f);
+-			}
+-			if (num12 > 0.001f)
+-			{
+-				float num15 = 1f - num12;
+-				v7AiParams.pitchScalingCenter = Math.Clamp(0.5f * num15, 0f, 1f);
+-				v7AiParams.pitchScalingOrigin = Math.Clamp(0.5f * num15, 0f, 1f);
+-				v7AiParams.pitchDriftStart = Math.Clamp(v7AiParams.pitchDriftStart * num15, 0f, 1f);
+-				v7AiParams.pitchDriftEnd = Math.Clamp(v7AiParams.pitchDriftEnd * num15, 0f, 1f);
+-				v7AiParams.pitchTransitionStart = Math.Clamp(v7AiParams.pitchTransitionStart * num15, 0f, 1f);
+-				v7AiParams.pitchTransitionEnd = Math.Clamp(v7AiParams.pitchTransitionEnd * num15, 0f, 1f);
+-				v7AiParams.vibratoLeadingDepth = Math.Clamp(v7AiParams.vibratoLeadingDepth * num15, 0f, 1f);
+-				v7AiParams.vibratoFollowingDepth = Math.Clamp(v7AiParams.vibratoFollowingDepth * num15, 0f, 1f);
+-				flag = true;
+-			}
+-			V7Vibrato vibrato = null;
+-			if (num12 >= 0.99f)
+-			{
+-				vibrato = new V7Vibrato
+-				{
+-					depth = 0,
+-					rate = 64,
+-					ai = false
+-				};
+-			}
+-			else
+-			{
+-				bool flag2 = false;
+-				int num16 = 64;
+-				int rate = 64;
+-				if (note.expressions.TryGetValue("vib", out var value8))
+-				{
+-					num16 = (int)Math.Clamp(value8, 0f, 127f);
+-					flag2 = true;
+-				}
+-				if (note.expressions.TryGetValue("vibr", out var value9))
+-				{
+-					rate = (int)Math.Clamp(value9, 0f, 127f);
+-					flag2 = true;
+-				}
+-				if (num12 > 0.001f)
+-				{
+-					num16 = (int)Math.Round((float)num16 * (1f - num12));
+-					flag2 = true;
+-				}
+-				if (flag2)
+-				{
+-					vibrato = new V7Vibrato
+-					{
+-						depth = num16,
+-						rate = rate,
+-						ai = true
+-					};
+-				}
+-			}
+-			V7ScoreNote item = new V7ScoreNote
+-			{
+-				startTick = num7,
+-				durationTick = durationTick,
+-				pitch = note.tone,
+-				lyric = text2,
+-				phonemes = (string.IsNullOrWhiteSpace(text) ? null : text),
+-				phonemeTicks = phonemeTicks,
+-				languageId = num2,
+-				aiParams = (flag ? v7AiParams : null),
+-				vibrato = vibrato
+-			};
+-			list.Add(item);
+-		}
+-		list.Sort((V7ScoreNote a, V7ScoreNote b) => a.startTick.CompareTo(b.startTick));
+-		for (int num17 = 1; num17 < list.Count; num17++)
+-		{
+-			V7ScoreNote v7ScoreNote = list[num17 - 1];
+-			V7ScoreNote v7ScoreNote2 = list[num17];
+-			if (v7ScoreNote2.startTick < v7ScoreNote.startTick + v7ScoreNote.durationTick)
+-			{
+-				v7ScoreNote.durationTick = Math.Max(1L, v7ScoreNote2.startTick - v7ScoreNote.startTick);
+-				if (v7ScoreNote2.startTick < v7ScoreNote.startTick + v7ScoreNote.durationTick)
+-				{
+-					v7ScoreNote2.startTick = v7ScoreNote.startTick + v7ScoreNote.durationTick;
+-				}
+-			}
+-		}
+-		List<V7Controller> controllers = BuildControllers(phrase, num);
+-		List<float> pitch = null;
+-		List<long> list4 = null;
+-		if (!autoPitch && phrase.pitches != null && phrase.pitches.Length != 0)
+-		{
+-			pitch = phrase.pitches.ToList();
+-			list4 = new List<long>(phrase.pitches.Length);
+-			double num18 = phrase.positionMs - num;
+-			for (int num19 = 0; num19 < phrase.pitches.Length; num19++)
+-			{
+-				double num20 = phrase.timeAxis.TickPosToMsPos(phrase.position - phrase.leading + (long)num19 * 5L);
+-				list4.Add(MillisecondsToTick(num20 - num18));
+-			}
+-		}
+-		return new V7Score
+-		{
+-			tempoBpm = 120.0,
+-			languageId = valueOrDefault,
+-			take = take,
+-			notes = list,
+-			controllers = controllers,
+-			breaths = ((list2.Count > 0) ? list2 : null),
+-			pitch = pitch,
+-			pitchTicks = list4
+-		};
+-	}
+-
+-	private static float[]? GetCurve(RenderPhrase phrase, string abbr)
+-	{
+-		string text = abbr;
+-		if (text != null)
+-		{
+-			int length = text.Length;
+-			if (length != 3)
+-			{
+-				if (length == 4)
+-				{
+-					switch (text[0])
+-					{
+-					case 'a':
+-						break;
+-					case 'b':
+-						goto IL_0180;
+-					case 'c':
+-						goto IL_0195;
+-					case 'g':
+-						goto IL_01aa;
+-					case 'e':
+-						goto IL_01bf;
+-					case 't':
+-						goto IL_01e4;
+-					case 'd':
+-						goto IL_01f9;
+-					default:
+-						goto IL_0442;
+-					}
+-					if (text == "airc")
+-					{
+-						goto IL_020e;
+-					}
+-					if (text == "atkc")
+-					{
+-						goto IL_03d0;
+-					}
+-				}
+-			}
+-			else
+-			{
+-				switch (text[0])
+-				{
+-				case 'a':
+-					break;
+-				case 'b':
+-					goto IL_00cd;
+-				case 'c':
+-					goto IL_00e2;
+-				case 'g':
+-					goto IL_00f7;
+-				case 'e':
+-					goto IL_010c;
+-				case 't':
+-					goto IL_0131;
+-				case 'd':
+-					goto IL_0146;
+-				default:
+-					goto IL_0442;
+-				}
+-				if (text == "air")
+-				{
+-					goto IL_020e;
+-				}
+-				if (text == "atk")
+-				{
+-					goto IL_03d0;
+-				}
+-			}
+-		}
+-		goto IL_0442;
+-		IL_01f9:
+-		if (text == "dync")
+-		{
+-			goto IL_0394;
+-		}
+-		goto IL_0442;
+-		IL_0290:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "chrc" || c.Item1 == "chr")?.Item2;
+-		IL_01bf:
+-		if (text == "expc")
+-		{
+-			goto IL_0312;
+-		}
+-		if (text == "exhc")
+-		{
+-			goto IL_0409;
+-		}
+-		goto IL_0442;
+-		IL_0409:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "exhc" || c.Item1 == "exh")?.Item2;
+-		IL_00cd:
+-		if (text == "bre")
+-		{
+-			goto IL_024a;
+-		}
+-		goto IL_0442;
+-		IL_00e2:
+-		if (text == "chr")
+-		{
+-			goto IL_0290;
+-		}
+-		goto IL_0442;
+-		IL_0146:
+-		if (text == "dyn")
+-		{
+-			goto IL_0394;
+-		}
+-		goto IL_0442;
+-		IL_010c:
+-		if (text == "exp")
+-		{
+-			goto IL_0312;
+-		}
+-		if (text == "exh")
+-		{
+-			goto IL_0409;
+-		}
+-		goto IL_0442;
+-		IL_024a:
+-		return phrase.breathiness ?? phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "brec" || c.Item1 == "bre")?.Item2;
+-		IL_00f7:
+-		if (text == "gen")
+-		{
+-			goto IL_02cc;
+-		}
+-		goto IL_0442;
+-		IL_0131:
+-		if (text == "ten")
+-		{
+-			goto IL_034e;
+-		}
+-		goto IL_0442;
+-		IL_0442:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == abbr)?.Item2;
+-		IL_0195:
+-		if (text == "chrc")
+-		{
+-			goto IL_0290;
+-		}
+-		goto IL_0442;
+-		IL_0312:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "expc" || c.Item1 == "exp")?.Item2;
+-		IL_020e:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "airc" || c.Item1 == "air")?.Item2;
+-		IL_02cc:
+-		return phrase.gender ?? phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "genc" || c.Item1 == "gen")?.Item2;
+-		IL_01aa:
+-		if (text == "genc")
+-		{
+-			goto IL_02cc;
+-		}
+-		goto IL_0442;
+-		IL_01e4:
+-		if (text == "tenc")
+-		{
+-			goto IL_034e;
+-		}
+-		goto IL_0442;
+-		IL_034e:
+-		return phrase.tension ?? phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "tenc" || c.Item1 == "ten")?.Item2;
+-		IL_0394:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "dync" || c.Item1 == "dyn")?.Item2;
+-		IL_0180:
+-		if (text == "brec")
+-		{
+-			goto IL_024a;
+-		}
+-		goto IL_0442;
+-		IL_03d0:
+-		return phrase.curves.FirstOrDefault((Tuple<string, float[]> c) => c.Item1 == "atkc" || c.Item1 == "atk")?.Item2;
+-	}
+-
+-	private static float GetNoteParam(RenderPhrase phrase, double ms, string expKey, string flagKey, float fallback)
+-	{
+-		if (phrase.notes.Length == 0)
+-		{
+-			return fallback;
+-		}
+-		RenderNote note = phrase.notes.LastOrDefault((RenderNote n) => n.positionMs <= ms) ?? phrase.notes[0];
+-		if (phrase.phones != null && phrase.phones.Length != 0)
+-		{
+-			RenderPhone renderPhone = phrase.phones.FirstOrDefault((RenderPhone p) => ms >= p.positionMs && ms < p.endMs);
+-			if (renderPhone == null)
+-			{
+-				renderPhone = phrase.phones.FirstOrDefault((RenderPhone p) => p.positionMs >= note.positionMs && p.endMs <= note.endMs);
+-			}
+-			if (renderPhone?.flags != null)
+-			{
+-				Tuple<string, int?, string>[] flags = renderPhone.flags;
+-				foreach (Tuple<string, int?, string> tuple in flags)
+-				{
+-					if (string.Equals(tuple.Item3, expKey, StringComparison.OrdinalIgnoreCase) && tuple.Item2.HasValue)
+-					{
+-						return tuple.Item2.Value;
+-					}
+-				}
+-			}
+-		}
+-		if (note.expressions != null)
+-		{
+-			if (note.expressions.TryGetValue(expKey, out var value))
+-			{
+-				return value;
+-			}
+-			if (!string.IsNullOrEmpty(flagKey) && note.expressions.TryGetValue(flagKey, out var value2))
+-			{
+-				return value2;
+-			}
+-		}
+-		return fallback;
+-	}
+-
+-	private static float SampleCurve(float[]? curveData, int j, float fallback)
+-	{
+-		if (curveData == null || curveData.Length == 0)
+-		{
+-			return fallback;
+-		}
+-		int num = Math.Clamp(j, 0, curveData.Length - 1);
+-		return curveData[num];
+-	}
+-
+-	private static List<V7Controller>? BuildControllers(RenderPhrase phrase, double shift)
+-	{
+-		List<V7Controller> list = new List<V7Controller>();
+-		double num = phrase.positionMs - shift;
+-		int num2 = phrase.pitches.Length;
+-		if (num2 == 0)
+-		{
+-			return null;
+-		}
+-		float[] curve = GetCurve(phrase, "dyn");
+-		bool flag = phrase.notes.Any((RenderNote n) => n.expressions != null && n.expressions.ContainsKey("dyn")) || (phrase.phones != null && phrase.phones.Any((RenderPhone p) => p.flags != null && p.flags.Any((Tuple<string, int?, string> f) => string.Equals(f.Item1, "D", StringComparison.OrdinalIgnoreCase))));
+-		if ((curve != null) | flag)
+-		{
+-			V7Controller v7Controller = new V7Controller
+-			{
+-				name = "Dynamics"
+-			};
+-			for (int num3 = 0; num3 < num2; num3++)
+-			{
+-				double num4 = phrase.timeAxis.TickPosToMsPos(phrase.position - phrase.leading + (long)num3 * 5L);
+-				long num5 = Math.Max(0L, checked((long)Math.Round((num4 - num) * 0.96, MidpointRounding.AwayFromZero)));
+-				float num6 = ((curve != null) ? SampleCurve(curve, num3, 64f) : 64f);
+-				float noteParam = GetNoteParam(phrase, num4, "dyn", "D", 64f);
+-				int value = (int)Math.Round(Math.Clamp((curve != null) ? (num6 + (noteParam - 64f)) : noteParam, 0f, 127f));
+-				if (v7Controller.events.Count > 0)
+-				{
+-					List<V7ControllerEvent> events = v7Controller.events;
+-					if (events[events.Count - 1].tick == num5)
+-					{
+-						List<V7ControllerEvent> events2 = v7Controller.events;
+-						events2[events2.Count - 1] = new V7ControllerEvent
+-						{
+-							tick = num5,
+-							value = value
+-						};
+-						continue;
+-					}
+-				}
+-				if (v7Controller.events.Count != 0)
+-				{
+-					List<V7ControllerEvent> events3 = v7Controller.events;
+-					if (events3[events3.Count - 1].tick >= num5)
+-					{
+-						continue;
+-					}
+-				}
+-				v7Controller.events.Add(new V7ControllerEvent
+-				{
+-					tick = num5,
+-					value = value
+-				});
+-			}
+-			if (v7Controller.events.Count > 0 && v7Controller.events.Any((V7ControllerEvent e) => e.value != 64))
+-			{
+-				list.Add(v7Controller);
+-			}
+-		}
+-		float[] curve2 = GetCurve(phrase, "exp");
+-		float[] curve3 = GetCurve(phrase, "ten");
+-		bool flag2 = phrase.notes.Any((RenderNote n) => n.expressions != null && (n.expressions.ContainsKey("exp") || n.expressions.ContainsKey("ten"))) || (phrase.phones != null && phrase.phones.Any((RenderPhone p) => p.flags != null && p.flags.Any((Tuple<string, int?, string> f) => string.Equals(f.Item1, "t", StringComparison.OrdinalIgnoreCase))));
+-		if ((curve2 != null || curve3 != null) | flag2)
+-		{
+-			V7Controller v7Controller2 = new V7Controller
+-			{
+-				name = "Expression"
+-			};
+-			for (int num7 = 0; num7 < num2; num7++)
+-			{
+-				double num8 = phrase.timeAxis.TickPosToMsPos(phrase.position - phrase.leading + (long)num7 * 5L);
+-				long num9 = Math.Max(0L, checked((long)Math.Round((num8 - num) * 0.96, MidpointRounding.AwayFromZero)));
+-				float num10 = ((curve2 != null) ? SampleCurve(curve2, num7, 50f) : 50f);
+-				float num11 = SampleCurve(curve3, num7, 0f) * 0.5f;
+-				float num12 = 0f;
+-				num12 = ((!phrase.notes.Any((RenderNote n) => n.expressions != null && n.expressions.ContainsKey("exp"))) ? (GetNoteParam(phrase, num8, "ten", "t", 0f) * 0.5f) : (GetNoteParam(phrase, num8, "exp", "", 50f) - 50f));
+-				int value2 = (int)Math.Round(Math.Clamp(num10 + num11 + num12, 0f, 100f));
+-				if (v7Controller2.events.Count > 0)
+-				{
+-					List<V7ControllerEvent> events4 = v7Controller2.events;
+-					if (events4[events4.Count - 1].tick == num9)
+-					{
+-						List<V7ControllerEvent> events5 = v7Controller2.events;
+-						events5[events5.Count - 1] = new V7ControllerEvent
+-						{
+-							tick = num9,
+-							value = value2
+-						};
+-						continue;
+-					}
+-				}
+-				if (v7Controller2.events.Count != 0)
+-				{
+-					List<V7ControllerEvent> events6 = v7Controller2.events;
+-					if (events6[events6.Count - 1].tick >= num9)
+-					{
+-						continue;
+-					}
+-				}
+-				v7Controller2.events.Add(new V7ControllerEvent
+-				{
+-					tick = num9,
+-					value = value2
+-				});
+-			}
+-			if (v7Controller2.events.Count > 0 && v7Controller2.events.Any((V7ControllerEvent e) => e.value != 50))
+-			{
+-				list.Add(v7Controller2);
+-			}
+-		}
+-		float[] curve4 = GetCurve(phrase, "air");
+-		float[] curve5 = GetCurve(phrase, "bre");
+-		float[] curve6 = GetCurve(phrase, "exh");
+-		bool flag3 = phrase.notes.Any((RenderNote n) => n.expressions != null && (n.expressions.ContainsKey("air") || n.expressions.ContainsKey("bre") || n.expressions.ContainsKey("exh"))) || (phrase.phones != null && phrase.phones.Any((RenderPhone p) => p.flags != null && p.flags.Any((Tuple<string, int?, string> f) => string.Equals(f.Item1, "B", StringComparison.OrdinalIgnoreCase))));
+-		if ((curve4 != null || curve5 != null || curve6 != null) | flag3)
+-		{
+-			V7Controller v7Controller3 = new V7Controller
+-			{
+-				name = "S5Air"
+-			};
+-			for (int num13 = 0; num13 < num2; num13++)
+-			{
+-				double num14 = phrase.timeAxis.TickPosToMsPos(phrase.position - phrase.leading + (long)num13 * 5L);
+-				long num15 = Math.Max(0L, checked((long)Math.Round((num14 - num) * 0.96, MidpointRounding.AwayFromZero)));
+-				float num16 = SampleCurve(curve4, num13, 0f) + SampleCurve(curve5, num13, 0f);
+-				if (curve6 != null)
+-				{
+-					num16 += (SampleCurve(curve6, num13, 5f) - 5f) * 5f;
+-				}
+-				float num17 = GetNoteParam(phrase, num14, "air", "B", 0f);
+-				if (num17 == 0f)
+-				{
+-					num17 = GetNoteParam(phrase, num14, "bre", "B", 0f);
+-				}
+-				float noteParam2 = GetNoteParam(phrase, num14, "exh", "", 5f);
+-				if (noteParam2 != 5f)
+-				{
+-					num17 += (noteParam2 - 5f) * 5f;
+-				}
+-				int value3 = (int)Math.Round(Math.Clamp(num16 + num17, -100f, 100f));
+-				if (v7Controller3.events.Count > 0)
+-				{
+-					List<V7ControllerEvent> events7 = v7Controller3.events;
+-					if (events7[events7.Count - 1].tick == num15)
+-					{
+-						List<V7ControllerEvent> events8 = v7Controller3.events;
+-						events8[events8.Count - 1] = new V7ControllerEvent
+-						{
+-							tick = num15,
+-							value = value3
+-						};
+-						continue;
+-					}
+-				}
+-				if (v7Controller3.events.Count != 0)
+-				{
+-					List<V7ControllerEvent> events9 = v7Controller3.events;
+-					if (events9[events9.Count - 1].tick >= num15)
+-					{
+-						continue;
+-					}
+-				}
+-				v7Controller3.events.Add(new V7ControllerEvent
+-				{
+-					tick = num15,
+-					value = value3
+-				});
+-			}
+-			if (v7Controller3.events.Count > 0 && v7Controller3.events.Any((V7ControllerEvent e) => e.value != 0))
+-			{
+-				list.Add(v7Controller3);
+-			}
+-		}
+-		float[] curve7 = GetCurve(phrase, "chr");
+-		float[] curve8 = GetCurve(phrase, "gen");
+-		bool flag4 = phrase.notes.Any((RenderNote n) => n.expressions != null && (n.expressions.ContainsKey("chr") || n.expressions.ContainsKey("gen"))) || (phrase.phones != null && phrase.phones.Any((RenderPhone p) => p.flags != null && p.flags.Any((Tuple<string, int?, string> f) => string.Equals(f.Item1, "g", StringComparison.OrdinalIgnoreCase))));
+-		if ((curve7 != null || curve8 != null) | flag4)
+-		{
+-			V7Controller v7Controller4 = new V7Controller
+-			{
+-				name = "S5Character"
+-			};
+-			for (int num18 = 0; num18 < num2; num18++)
+-			{
+-				double num19 = phrase.timeAxis.TickPosToMsPos(phrase.position - phrase.leading + (long)num18 * 5L);
+-				long num20 = Math.Max(0L, checked((long)Math.Round((num19 - num) * 0.96, MidpointRounding.AwayFromZero)));
+-				float num21 = SampleCurve(curve7, num18, 0f) + SampleCurve(curve8, num18, 0f) * 0.63f;
+-				float num22 = GetNoteParam(phrase, num19, "chr", "", 0f);
+-				if (num22 == 0f)
+-				{
+-					num22 = GetNoteParam(phrase, num19, "gen", "g", 0f) * 0.63f;
+-				}
+-				int value4 = (int)Math.Round(Math.Clamp(num21 + num22, -64f, 63f));
+-				if (v7Controller4.events.Count > 0)
+-				{
+-					List<V7ControllerEvent> events10 = v7Controller4.events;
+-					if (events10[events10.Count - 1].tick == num20)
+-					{
+-						List<V7ControllerEvent> events11 = v7Controller4.events;
+-						events11[events11.Count - 1] = new V7ControllerEvent
+-						{
+-							tick = num20,
+-							value = value4
+-						};
+-						continue;
+-					}
+-				}
+-				if (v7Controller4.events.Count != 0)
+-				{
+-					List<V7ControllerEvent> events12 = v7Controller4.events;
+-					if (events12[events12.Count - 1].tick >= num20)
+-					{
+-						continue;
+-					}
+-				}
+-				v7Controller4.events.Add(new V7ControllerEvent
+-				{
+-					tick = num20,
+-					value = value4
+-				});
+-			}
+-			if (v7Controller4.events.Count > 0 && v7Controller4.events.Any((V7ControllerEvent e) => e.value != 0))
+-			{
+-				list.Add(v7Controller4);
+-			}
+-		}
+-		if (list.Count <= 0)
+-		{
+-			return null;
+-		}
+-		return list;
+-	}
+-
+-	public static int ResolvePhoneNote(int[] positions, int[] ends, int leaderPosition, int index)
+-	{
+-		int num = Array.IndexOf(positions, leaderPosition);
+-		if (num < 0)
+-		{
+-			for (int i = 0; i < positions.Length; i++)
+-			{
+-				if (positions[i] <= leaderPosition && leaderPosition < ends[i])
+-				{
+-					num = i;
+-					break;
+-				}
+-			}
+-			if (num < 0)
+-			{
+-				num = 0;
+-			}
+-		}
+-		for (int j = 0; j < index / 1000; j++)
+-		{
+-			int num2 = Array.IndexOf(positions, ends[num]);
+-			if (num2 < 0)
+-			{
+-				break;
+-			}
+-			num = num2;
+-		}
+-		return num;
+-	}
+-
+-	public Task<RenderResult> Render(RenderPhrase phrase, Progress progress, int trackNo, CancellationTokenSource cancellation, bool isPreRender = false, RenderPhraseEvents? renderEvents = null)
+-	{
+-		return Render(phrase, progress, trackNo, cancellation, isPreRender, renderEvents, autoPitch: false);
+-	}
+-
+-	public async Task<RenderResult> Render(RenderPhrase phrase, Progress progress, int trackNo, CancellationTokenSource cancellation, bool isPreRender, RenderPhraseEvents? renderEvents, bool autoPitch)
+-	{
+-		CancellationToken token = cancellation.Token;
+-		try
+-		{
+-			await renderLock.WaitAsync(token);
+-		}
+-		catch (OperationCanceledException)
+-		{
+-			return new RenderResult();
+-		}
+-		try
+-		{
+-			token.ThrowIfCancellationRequested();
+-			USinger singer = phrase.singer;
+-			if (!(singer is V7Singer singer2))
+-			{
+-				throw new InvalidOperationException("VOCALOID7 renderer requires a VOCALOID7 singer.");
+-			}
+-			singer2.EnsureLoaded();
+-			if (phrase.notes.Length == 0)
+-			{
+-				RenderResult renderResult = Layout(phrase);
+-				renderResult.samples = Array.Empty<float>();
+-				progress.Complete(phrase.phones.Length, $"Track {trackNo + 1}: {this} {singer2.Name}");
+-				return renderResult;
+-			}
+-			V7Score v7Score = BuildScore(phrase, singer2, out string voiceType, autoPitch);
+-			if (v7Score.notes.Count == 0)
+-			{
+-				RenderResult renderResult2 = Layout(phrase);
+-				renderResult2.samples = Array.Empty<float>();
+-				progress.Complete(phrase.phones.Length, $"Track {trackNo + 1}: {this} {singer2.Name}");
+-				return renderResult2;
+-			}
+-			string text = JsonSerializer.Serialize(v7Score);
+-			Directory.CreateDirectory(SingletonBase<PathManager>.Inst.CachePath);
+-			var (cacheWav, cachePitch) = CachePaths(singer2.Location, voiceType, text);
+-			phrase.AddCacheFile(cacheWav);
+-			float[] samples;
+-			if (File.Exists(cacheWav))
+-			{
+-				samples = ReadSamples(cacheWav);
+-			}
+-			else
+-			{
+-				string tempDir = Path.Combine(SingletonBase<PathManager>.Inst.CachePath, "v7-temp-" + Guid.NewGuid().ToString("N"));
+-				Directory.CreateDirectory(tempDir);
+-				string tempScore = Path.Combine(tempDir, "score.json");
+-				string tempWav = Path.Combine(tempDir, "out.wav");
+-				string tempPitch = Path.Combine(tempDir, "f0.json");
+-				try
+-				{
+-					await File.WriteAllTextAsync(tempScore, text, token);
+-					await V7Host.RenderAsync(singer2.Location, tempScore, tempWav, voiceType, null, null, tempPitch, token);
+-					token.ThrowIfCancellationRequested();
+-					samples = ReadSamples(tempWav);
+-					try
+-					{
+-						File.Copy(tempWav, cacheWav, overwrite: true);
+-					}
+-					catch
+-					{
+-					}
+-					if (File.Exists(tempPitch))
+-					{
+-						try
+-						{
+-							File.Copy(tempPitch, cachePitch, overwrite: true);
+-						}
+-						catch
+-						{
+-						}
+-					}
+-				}
+-				finally
+-				{
+-					try
+-					{
+-						Directory.Delete(tempDir, recursive: true);
+-					}
+-					catch
+-					{
+-					}
+-				}
+-			}
+-			progress.Complete(phrase.phones.Length, $"Track {trackNo + 1}: {this} {singer2.Name}");
+-			RenderResult renderResult3 = Layout(phrase);
+-			renderResult3.samples = samples;
+-			Renderers.ApplyDynamics(phrase, renderResult3);
+-			return renderResult3;
+-		}
+-		finally
+-		{
+-			renderLock.Release();
+-		}
+-	}
+-
+-	private static (string Wav, string Pitch) CachePaths(string singerLocation, string? voiceType, string scoreJson)
+-	{
+-		string text = HashString(singerLocation + "|" + voiceType + "|" + scoreJson);
+-		return (Wav: Path.Combine(SingletonBase<PathManager>.Inst.CachePath, "v7-" + text + ".wav"), Pitch: Path.Combine(SingletonBase<PathManager>.Inst.CachePath, "v7-" + text + ".pitch.json"));
+-	}
+-
+-	private static string HashString(string input)
+-	{
+-		return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(input))).Substring(0, 16).ToLowerInvariant();
+-	}
+-
+-	private static float[] ReadSamples(string path)
+-	{
+-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+-		//IL_0007: Expected Obj, but got Unknown
+-		return OpenUtau.Core.Format.Wave.ReadFloatSamples(path);
+-	}
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Score.cs b/OpenUtau.Core/V7/V7Score.cs
+--- a/OpenUtau.Core/V7/V7Score.cs	2026-12-31 20:43:25.555142348 +0000
++++ b/OpenUtau.Core/V7/V7Score.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,29 +0,0 @@
+-using System.Collections.Generic;
+-using System.Text.Json.Serialization;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Score
+-{
+-	public double tempoBpm { get; set; } = 120.0;
+-
+-	public int languageId { get; set; }
+-
+-	public int take { get; set; }
+-
+-	public List<V7ScoreNote> notes { get; set; } = new List<V7ScoreNote>();
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public List<V7Controller>? controllers { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public List<V7Breath>? breaths { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public List<float>? pitch { get; set; }
+-
+-	public double pitchIntervalMs { get; set; } = 5.0;
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public List<long>? pitchTicks { get; set; }
+-}
+diff -ruN a/OpenUtau.Core/V7/V7ScoreNote.cs b/OpenUtau.Core/V7/V7ScoreNote.cs
+--- a/OpenUtau.Core/V7/V7ScoreNote.cs	2026-12-31 20:43:25.555149870 +0000
++++ b/OpenUtau.Core/V7/V7ScoreNote.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,33 +0,0 @@
+-using System.Collections.Generic;
+-using System.Text.Json.Serialization;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7ScoreNote
+-{
+-	public long startTick { get; set; }
+-
+-	public long durationTick { get; set; }
+-
+-	public int pitch { get; set; }
+-
+-	public string lyric { get; set; } = "";
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public string? phonemes { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public string? phoneticHint { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public int? languageId { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public List<int?>? phonemeTicks { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public V7AiParams? aiParams { get; set; }
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public V7Vibrato? vibrato { get; set; }
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Singer.cs b/OpenUtau.Core/V7/V7Singer.cs
+--- a/OpenUtau.Core/V7/V7Singer.cs	2026-12-31 20:43:25.555157653 +0000
++++ b/OpenUtau.Core/V7/V7Singer.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,241 +0,0 @@
+-using System;
+-using System.Collections.Generic;
+-using System.IO;
+-using System.Linq;
+-using OpenUtau.Classic;
+-using OpenUtau.Core.Ustx;
+-using OpenUtau.Core.Util;
+-using Serilog;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Singer : USinger
+-{
+-	private readonly List<string> errors = new List<string>();
+-
+-	private readonly List<USubbank> subbanks = new List<USubbank>();
+-
+-	private V7Manifest? manifest;
+-
+-	public V7Manifest? Manifest => manifest;
+-
+-	public override string Id { get; }
+-
+-	public override string Name { get; }
+-
+-	public override string Version => manifest?.Version ?? "7.0.0";
+-
+-	public override USingerType SingerType => EngineSingerTypes.V7;
+-
+-	public override string Location { get; }
+-
+-	public override string BasePath => Location;
+-
+-	public override IList<string> Errors => errors;
+-
+-	public override IList<USubbank> Subbanks => subbanks;
+-
+-	public override string DefaultPhonemizer
+-	{
+-		get
+-		{
+-			string text = (manifest?.BankName ?? Name ?? "").ToLowerInvariant();
+-			string text2 = (Location ?? "").ToLowerInvariant();
+-			if (text.Contains("english") || text.Contains(" eng") || text.EndsWith("eng") || text.Contains("po-uta") || text.Contains("allen") || text.Contains("chris") || text2.Contains("english") || text2.Contains("_eng") || text2.Contains("po-uta"))
+-			{
+-				return typeof(V7EnglishPhonemizer).FullName;
+-			}
+-			return typeof(V7JapanesePhonemizer).FullName;
+-		}
+-	}
+-
+-	public override bool AllowsTrailingPhonemes => true;
+-
+-	public override string Avatar
+-	{
+-		get
+-		{
+-			string text = Path.Combine(Location, "icon.png");
+-			if (!File.Exists(text))
+-			{
+-				return null;
+-			}
+-			return text;
+-		}
+-	}
+-
+-	public override string Portrait
+-	{
+-		get
+-		{
+-			string text = Path.Combine(Location, "overlay.png");
+-			if (File.Exists(text))
+-			{
+-				return text;
+-			}
+-			text = Path.Combine(Location, "setup.bmp");
+-			if (!File.Exists(text))
+-			{
+-				return null;
+-			}
+-			return text;
+-		}
+-	}
+-
+-	public V7Singer(string directory)
+-	{
+-		Location = Path.GetFullPath(directory);
+-		manifest = V7Manifest.Load(Location);
+-		Name = ((!string.IsNullOrEmpty(manifest?.BankName)) ? manifest.BankName : Path.GetFileName(Location));
+-		Id = "v7:" + Name.ToLowerInvariant();
+-		found = true;
+-		Reload();
+-	}
+-
+-	public V7Singer(Voicebank voicebank)
+-	{
+-		Location = Path.GetFullPath(Path.GetDirectoryName(voicebank.File));
+-		manifest = V7Manifest.Load(Location);
+-		Name = ((!string.IsNullOrEmpty(manifest?.BankName)) ? manifest.BankName : voicebank.Name);
+-		Id = "v7:" + Name.ToLowerInvariant();
+-		found = true;
+-		Reload();
+-	}
+-
+-	public override void EnsureLoaded()
+-	{
+-		if (!loaded)
+-		{
+-			Reload();
+-		}
+-	}
+-
+-	public override void Reload()
+-	{
+-		loaded = false;
+-		errors.Clear();
+-		subbanks.Clear();
+-		manifest = V7Manifest.Load(Location);
+-		if (manifest == null)
+-		{
+-			errors.Add("No valid VOCALOID7 .vmanifest found in " + Location);
+-			return;
+-		}
+-		if (manifest.VoiceTypes.Count > 0)
+-		{
+-			for (int i = 0; i < manifest.VoiceTypes.Count; i++)
+-			{
+-				V7VoiceType v7VoiceType = manifest.VoiceTypes[i];
+-				subbanks.Add(new USubbank(new Subbank
+-				{
+-					Color = ((i == 0) ? "" : v7VoiceType.Name),
+-					Suffix = v7VoiceType.Name,
+-					ToneRanges = new string[1] { "C0-G9" }
+-				}));
+-			}
+-		}
+-		else
+-		{
+-			subbanks.Add(new USubbank(new Subbank
+-			{
+-				Color = "",
+-				Suffix = "",
+-				ToneRanges = new string[1] { "C0-G9" }
+-			}));
+-		}
+-		loaded = true;
+-	}
+-
+-	public override bool TryGetOto(string phoneme, out UOto oto)
+-	{
+-		if (string.IsNullOrWhiteSpace(phoneme))
+-		{
+-			oto = null;
+-			return false;
+-		}
+-		oto = UOto.OfDummy(phoneme);
+-		return true;
+-	}
+-
+-	public static IEnumerable<USinger> FindAll()
+-	{
+-		HashSet<string> visitedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+-		string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles), "VOCALOID7", "VoiceBank");
+-		if (Directory.Exists(path))
+-		{
+-			foreach (string item in Directory.EnumerateDirectories(path))
+-			{
+-				if (visitedDirs.Add(item) && Directory.EnumerateFiles(item, "*.vmanifest").Any())
+-				{
+-					V7Singer v7Singer = null;
+-					try
+-					{
+-						v7Singer = new V7Singer(item);
+-					}
+-					catch (Exception ex)
+-					{
+-						Log.Warning<string>(ex, "Failed to load VOCALOID7 singer at {Path}", item);
+-					}
+-					if (v7Singer != null && v7Singer.Loaded)
+-					{
+-						yield return v7Singer;
+-					}
+-				}
+-			}
+-		}
+-		string environmentVariable = Environment.GetEnvironmentVariable("OPENV7_VOICES");
+-		if (!string.IsNullOrEmpty(environmentVariable) && Directory.Exists(environmentVariable))
+-		{
+-			foreach (string item2 in Directory.EnumerateDirectories(environmentVariable))
+-			{
+-				if (visitedDirs.Add(item2) && Directory.EnumerateFiles(item2, "*.vmanifest").Any())
+-				{
+-					V7Singer v7Singer2 = null;
+-					try
+-					{
+-						v7Singer2 = new V7Singer(item2);
+-					}
+-					catch (Exception ex2)
+-					{
+-						Log.Warning<string>(ex2, "Failed to load VOCALOID7 singer at {Path}", item2);
+-					}
+-					if (v7Singer2 != null && v7Singer2.Loaded)
+-					{
+-						yield return v7Singer2;
+-					}
+-				}
+-			}
+-		}
+-		if (SingletonBase<PathManager>.Inst?.SingersPaths == null)
+-		{
+-			yield break;
+-		}
+-		foreach (string singersPath in SingletonBase<PathManager>.Inst.SingersPaths)
+-		{
+-			if (!Directory.Exists(singersPath))
+-			{
+-				continue;
+-			}
+-			foreach (string item3 in Directory.EnumerateFiles(singersPath, "*.vmanifest", SearchOption.AllDirectories))
+-			{
+-				string directoryName = Path.GetDirectoryName(item3);
+-				if (visitedDirs.Add(directoryName))
+-				{
+-					V7Singer v7Singer3 = null;
+-					try
+-					{
+-						v7Singer3 = new V7Singer(directoryName);
+-					}
+-					catch (Exception ex3)
+-					{
+-						Log.Warning<string>(ex3, "Failed to load VOCALOID7 singer at {Path}", directoryName);
+-					}
+-					if (v7Singer3 != null && v7Singer3.Loaded)
+-					{
+-						yield return v7Singer3;
+-					}
+-				}
+-			}
+-		}
+-	}
+-}
+diff -ruN a/OpenUtau.Core/V7/V7Vibrato.cs b/OpenUtau.Core/V7/V7Vibrato.cs
+--- a/OpenUtau.Core/V7/V7Vibrato.cs	2026-12-31 20:43:25.555205475 +0000
++++ b/OpenUtau.Core/V7/V7Vibrato.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,15 +0,0 @@
+-using System.Text.Json.Serialization;
+-
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7Vibrato
+-{
+-	public int depth { get; set; } = 64;
+-
+-	public int rate { get; set; } = 64;
+-
+-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+-	public int? beginRate { get; set; }
+-
+-	public bool ai { get; set; } = true;
+-}
+diff -ruN a/OpenUtau.Core/V7/V7VoiceType.cs b/OpenUtau.Core/V7/V7VoiceType.cs
+--- a/OpenUtau.Core/V7/V7VoiceType.cs	2026-12-31 20:43:25.555215247 +0000
++++ b/OpenUtau.Core/V7/V7VoiceType.cs	1970-01-01 00:00:00.000000000 +0000
+@@ -1,26 +0,0 @@
+-namespace OpenUtau.Core.V7;
+-
+-public sealed class V7VoiceType
+-{
+-	public string Name { get; set; } = "";
+-
+-	public string TimbreModel { get; set; } = "";
+-
+-	public string PitchModel { get; set; } = "";
+-
+-	public string TimingModel { get; set; } = "";
+-
+-	public int TimbreRow { get; set; }
+-
+-	public int PitchRow { get; set; }
+-
+-	public float ParamDyn { get; set; }
+-
+-	public int ParamExp { get; set; } = 50;
+-
+-	public int ParamAir { get; set; }
+-
+-	public int ParamChar { get; set; }
+-
+-	public float VibratoGain { get; set; } = 1f;
+-}
+diff -ruN a/OpenUtauMobile/Services/BuiltinSingerInstallers.cs b/OpenUtauMobile/Services/BuiltinSingerInstallers.cs
+--- a/OpenUtauMobile/Services/BuiltinSingerInstallers.cs	2026-12-31 20:43:25.579634945 +0000
++++ b/OpenUtauMobile/Services/BuiltinSingerInstallers.cs	2026-12-31 20:43:27.582885774 +0000
+@@ -27,7 +27,7 @@
+             new("builtin:vogen", "Vogen", null, [".vogeon"]),
+             new("builtin:neutrino", "NEUTRINO", "neutrino", [".zip", ".rar", ".uar"]),
+             new("builtin:v6", "V6", null, [".zip", ".rar"]),
+-            new("builtin:v7", "V7", null, [".zip", ".rar"]),
++            new("builtin:v4", "OpenLoidXV4", null, [".zip", ".rar"]),
+             new("builtin:omnivocal", "Omnivocal", null, [".zip", ".rar"]),
+             new("builtin:std", "Std", null, [".svpk"]),
+             new("builtin:opensv", "OpenSV", null, [".sfpk", ".sfpks", ".svpk"]),
+diff -ruN a/OpenUtauMobile/Services/EngineSingerInstallers.cs b/OpenUtauMobile/Services/EngineSingerInstallers.cs
+--- a/OpenUtauMobile/Services/EngineSingerInstallers.cs	2026-12-31 20:43:25.579927880 +0000
++++ b/OpenUtauMobile/Services/EngineSingerInstallers.cs	2026-12-31 20:43:27.583111540 +0000
+@@ -12,11 +12,11 @@
+ 
+ namespace OpenUtauMobile.Services
+ {
+-    /// <summary>OpenSV、Omnivocal、V6、V7、Std、Vocaloid 的单文件安装入口；不使用编码向导。</summary>
++    /// <summary>OpenSV、Omnivocal、V6、OpenLoidXV4、Std、Vocaloid 的单文件安装入口；不使用编码向导。</summary>
+     internal static class EngineSingerInstallers
+     {
+         internal static bool Handles(string id) => id is "builtin:opensv" or "builtin:omnivocal"
+-            or "builtin:v6" or "builtin:v7" or "builtin:std" or "builtin:vocaloid";
++            or "builtin:v6" or "builtin:v4" or "builtin:std" or "builtin:vocaloid";
+ 
+         internal static async Task InstallAsync(string id, string source, IProgress<(double Percent, string Message)> progress,
+             CancellationToken token)
+@@ -51,10 +51,12 @@
+                         root => File.Exists(Path.Combine(root, "v6.yaml")),
+                         "VOCALOID6 voice needs v6.yaml (and character.txt / bank.json) in its folder.", CopyToSingers);
+                     break;
+-                case "builtin:v7":
++                case "builtin:v4":
+                     await InstallFolderAsync(source, progress, token,
+-                        root => Directory.EnumerateFiles(root, "*.vmanifest").Any(),
+-                        "VOCALOID7 voice needs a *.vmanifest file in its folder.", CopyToSingers);
++                        root => File.Exists(Path.Combine(root, "voicebank.json"))
++                            || (Directory.EnumerateFiles(root, "*.ddi").Any() && Directory.EnumerateFiles(root, "*.ddb").Any()),
++                        "VOCALOID4 bank needs voicebank.json, or a .ddi and a .ddb in the same folder (zip/rar).", (root, name) =>
++                            CopyDirectory(root, Path.Combine(PathManager.Inst.SingersInstallPath, OpenUtau.Core.V4.V4Singer.FolderName, name)));
+                     break;
+                 case "builtin:std":
+                     throw new NotSupportedException("Synthesizer V Std installation needs the Windows Creator CLI (utau2svdc2.exe), which cannot run on Android.");
+diff -ruN a/OpenUtauMobile/Services/SingerPlugins/SingerDiscoveryService.cs b/OpenUtauMobile/Services/SingerPlugins/SingerDiscoveryService.cs
+--- a/OpenUtauMobile/Services/SingerPlugins/SingerDiscoveryService.cs	2026-12-31 20:43:25.580729466 +0000
++++ b/OpenUtauMobile/Services/SingerPlugins/SingerDiscoveryService.cs	2026-12-31 20:43:27.583898096 +0000
+@@ -173,7 +173,7 @@
+             }
+         }
+ 
+-        /// <summary>OpenSV、OpenOV、Std、V7 不经过经典加载器；单个引擎扫描失败不影响其余歌手。</summary>
++        /// <summary>OpenSV、OpenOV、Std、V4 不经过经典加载器；单个引擎扫描失败不影响其余歌手。</summary>
+         private static IEnumerable<USinger> FindEngineSingers()
+         {
+             List<USinger> result = [];
+@@ -182,7 +182,7 @@
+                 () => OpenUtau.Core.OpenSv.OpenSvSinger.FindAll(),
+                 () => OpenUtau.Core.OpenOv.OpenOvSinger.FindAll(),
+                 () => OpenUtau.Core.StdOfflineSinger.FindAll(),
+-                () => OpenUtau.Core.V7.V7Singer.FindAll(),
++                () => OpenUtau.Core.V4.V4Singer.FindAll(),
+                 () => OpenUtau.Core.DefaultLoid.DefaultLoidSinger.FindAll(),
+                 () => OpenUtau.Core.VocaloidLocal.VocaloidLocalSinger.FindAll(),
+             ];
+diff -ruN a/OpenUtauMobile/Services/SingerPlugins/SingerPluginRegistry.cs b/OpenUtauMobile/Services/SingerPlugins/SingerPluginRegistry.cs
+--- a/OpenUtauMobile/Services/SingerPlugins/SingerPluginRegistry.cs	2026-12-31 20:43:25.580760524 +0000
++++ b/OpenUtauMobile/Services/SingerPlugins/SingerPluginRegistry.cs	2026-12-31 20:43:27.583922706 +0000
+@@ -116,7 +116,7 @@
+                 new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID_LOCAL, Renderers.VOCALOID], Renderers.VOCALOID_LOCAL),
+                 new("builtin:vocaloid6", OpenUtau.Core.EngineSingerTypes.V6, "VOCALOID6",
+                     [Renderers.VOCALOID6, Renderers.VOCALOID6_EXP, Renderers.VOCALOID6_EXP2, Renderers.VOCALOID6_LOCAL, Renderers.VOCALOID6_EXP2_LOCAL], Renderers.VOCALOID6),
+-                new("builtin:vocaloid7", OpenUtau.Core.EngineSingerTypes.V7, "VOCALOID7", [Renderers.VOCALOID7], Renderers.VOCALOID7),
++                new("builtin:vocaloid4", OpenUtau.Core.EngineSingerTypes.V4, "OpenLoidXV4", [Renderers.VOCALOID4_LOCAL], Renderers.VOCALOID4_LOCAL),
+                 new("builtin:defaultloid", OpenUtau.Core.EngineSingerTypes.DefaultLoid, "DefaultLoid", [Renderers.DEFAULTLOID], Renderers.DEFAULTLOID),
+             ];
+             RegisteredSingerType[] types = descriptors.Select(descriptor => new RegisteredSingerType("opum.builtin", descriptor)).ToArray();

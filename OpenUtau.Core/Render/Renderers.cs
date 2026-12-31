@@ -40,7 +40,7 @@ namespace OpenUtau.Core.Render {
         public const string VOCALOID6_EXP2 = "VOCALOID6 EXP 2";
         public const string VOCALOID6_LOCAL = "VOCALOID6 LOCAL";
         public const string VOCALOID6_EXP2_LOCAL = "VOCALOID6 EXP 2 LOCAL";
-        public const string VOCALOID7 = "VOCALOID7";
+        public const string VOCALOID4_LOCAL = "VOCALOID4 LOCAL";
         public const string DEFAULTLOID = "DEFAULTLOID";
 
         static readonly string[] classicRenderers = new[] { WORLDLINE_R, WORLDLINE_R11, WORLDLINE_R2, CLASSIC };
@@ -60,7 +60,7 @@ namespace OpenUtau.Core.Render {
             VOCALOID6_EXP2,
             VOCALOID6_EXP2_LOCAL,
         };
-        static readonly string[] v7Renderers = new[] { VOCALOID7 };
+        static readonly string[] v4Renderers = new[] { VOCALOID4_LOCAL };
         static readonly string[] defaultLoidRenderers = new[] { DEFAULTLOID };
         static readonly string[] noRenderers = new string[0];
         static readonly HashSet<string> builtinRendererNames = new HashSet<string> {
@@ -84,7 +84,7 @@ namespace OpenUtau.Core.Render {
             VOCALOID6_EXP2,
             VOCALOID6_LOCAL,
             VOCALOID6_EXP2_LOCAL,
-            VOCALOID7,
+            VOCALOID4_LOCAL,
             DEFAULTLOID,
         };
 
@@ -141,8 +141,8 @@ namespace OpenUtau.Core.Render {
                     return vocaloidRenderers;
                 case EngineSingerTypes.V6:
                     return v6Renderers;
-                case EngineSingerTypes.V7:
-                    return v7Renderers;
+                case EngineSingerTypes.V4:
+                    return v4Renderers;
                 case EngineSingerTypes.DefaultLoid:
                     return defaultLoidRenderers;
                 default:
@@ -217,8 +217,8 @@ namespace OpenUtau.Core.Render {
                 return new V6.V6Renderer(V6.V6Variant.Local);
             } else if (renderer == VOCALOID6_EXP2_LOCAL) {
                 return new V6.V6Renderer(V6.V6Variant.VXBetaVocoderLocal);
-            } else if (renderer == VOCALOID7) {
-                return new V7.V7Renderer();
+            } else if (renderer == VOCALOID4_LOCAL) {
+                return new V4.V4Renderer();
             } else if (renderer == DEFAULTLOID) {
                 return new DefaultLoid.DefaultLoidRenderer();
             }

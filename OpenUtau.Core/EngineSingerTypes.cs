@@ -15,8 +15,8 @@ namespace OpenUtau.Core {
         /// <summary>VOCALOID6 引擎。</summary>
         public const USingerType V6 = (USingerType)0x12;
 
-        /// <summary>VOCALOID7 引擎。</summary>
-        public const USingerType V7 = (USingerType)0x13;
+        /// <summary>OpenLoidXV4 引擎：VOCALOID4 声库，由原生库 fxv4 渲染。</summary>
+        public const USingerType V4 = (USingerType)0x17;
 
         /// <summary>经典 VOCALOID 引擎（桥接）。</summary>
         public const USingerType Vocaloid = (USingerType)0x14;

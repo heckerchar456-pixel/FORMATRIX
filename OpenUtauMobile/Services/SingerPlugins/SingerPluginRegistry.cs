@@ -116,7 +116,7 @@ namespace OpenUtauMobile.Services.SingerPlugins
                 new("builtin:vocaloid", OpenUtau.Core.EngineSingerTypes.Vocaloid, "VOCALOID", [Renderers.VOCALOID_LOCAL, Renderers.VOCALOID], Renderers.VOCALOID_LOCAL),
                 new("builtin:vocaloid6", OpenUtau.Core.EngineSingerTypes.V6, "VOCALOID6",
                     [Renderers.VOCALOID6, Renderers.VOCALOID6_EXP, Renderers.VOCALOID6_EXP2, Renderers.VOCALOID6_LOCAL, Renderers.VOCALOID6_EXP2_LOCAL], Renderers.VOCALOID6),
-                new("builtin:vocaloid7", OpenUtau.Core.EngineSingerTypes.V7, "VOCALOID7", [Renderers.VOCALOID7], Renderers.VOCALOID7),
+                new("builtin:vocaloid4", OpenUtau.Core.EngineSingerTypes.V4, "OpenLoidXV4", [Renderers.VOCALOID4_LOCAL], Renderers.VOCALOID4_LOCAL),
                 new("builtin:defaultloid", OpenUtau.Core.EngineSingerTypes.DefaultLoid, "DefaultLoid", [Renderers.DEFAULTLOID], Renderers.DEFAULTLOID),
             ];
             RegisteredSingerType[] types = descriptors.Select(descriptor => new RegisteredSingerType("opum.builtin", descriptor)).ToArray();
