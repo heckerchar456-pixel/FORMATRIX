@@ -1,0 +1,2890 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Common.ToggleRail" xml:space="preserve">
+    <value>Expandir o contraer la barra lateral</value>
+  </data>
+  <data name="Common.Refresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Common.Confirm" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Common.Skip" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Common.Apply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="Common.File" xml:space="preserve">
+    <value>Archivo</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Common.Cut" xml:space="preserve">
+    <value>Cortar</value>
+  </data>
+  <data name="Common.Paste" xml:space="preserve">
+    <value>Pegar</value>
+  </data>
+  <data name="Common.SelectAll" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="Common.Install" xml:space="preserve">
+    <value>Instalar</value>
+  </data>
+  <data name="Common.Update" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Common.Installed" xml:space="preserve">
+    <value>Instalado</value>
+  </data>
+  <data name="Common.Uninstall" xml:space="preserve">
+    <value>Desinstalar</value>
+  </data>
+  <data name="Common.Unknown" xml:space="preserve">
+    <value>Desconocido</value>
+  </data>
+  <data name="Common.Details" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Settings.Nav.EditAndBehaviour" xml:space="preserve">
+    <value>Edición y comportamiento</value>
+  </data>
+  <data name="Settings.Nav.EditAndBehaviour.Sub" xml:space="preserve">
+    <value>Cambio de página automático…</value>
+  </data>
+  <data name="Settings.Nav.RenderAndPerformance" xml:space="preserve">
+    <value>Renderizado y rendimiento</value>
+  </data>
+  <data name="Settings.Nav.RenderAndPerformance.Sub" xml:space="preserve">
+    <value>Renderizador, salida de audio, parámetros de ML…</value>
+  </data>
+  <data name="Settings.Nav.FileAndStorage" xml:space="preserve">
+    <value>Archivos y almacenamiento</value>
+  </data>
+  <data name="Settings.Nav.FileAndStorage.Sub" xml:space="preserve">
+    <value>Rutas de cantantes, autoguardado…</value>
+  </data>
+  <data name="Settings.Nav.AppearanceAndLanguage" xml:space="preserve">
+    <value>Apariencia e idioma</value>
+  </data>
+  <data name="Settings.Nav.AppearanceAndLanguage.Sub" xml:space="preserve">
+    <value>Tema, idioma, retrato del cantante…</value>
+  </data>
+  <data name="Settings.Edit.PianoKeyBehavior" xml:space="preserve">
+    <value>Comportamiento de las teclas del piano</value>
+  </data>
+  <data name="Settings.Edit.PianoKeyBehavior.Desc" xml:space="preserve">
+    <value>Sonido al pulsar las teclas del piano</value>
+  </data>
+  <data name="Settings.Edit.PianoKeyLabelMode" xml:space="preserve">
+    <value>Mostrar en las teclas del piano</value>
+  </data>
+  <data name="Settings.Edit.PianoKeyLabelMode.Desc" xml:space="preserve">
+    <value>Elige cómo se rotulan los tonos en las teclas del piano</value>
+  </data>
+  <data name="Settings.Edit.SoundFontPath" xml:space="preserve">
+    <value>Ruta del archivo SoundFont</value>
+  </data>
+  <data name="Settings.Edit.SoundFontPath.Change" xml:space="preserve">
+    <value>Seleccionar</value>
+  </data>
+  <data name="Settings.Edit.SoundFontPath.Loaded" xml:space="preserve">
+    <value>✓ Cargado</value>
+  </data>
+  <data name="Settings.Edit.SoundFontPath.NotLoaded" xml:space="preserve">
+    <value>⚠ No cargado: selecciona un archivo SF2 válido</value>
+  </data>
+  <data name="Settings.Edit.VerticalScrollBehavior" xml:space="preserve">
+    <value>Desplazamiento vertical automático durante la reproducción</value>
+  </data>
+  <data name="Settings.Edit.VerticalScrollBehavior.Desc" xml:space="preserve">
+    <value>Sigue la nota actual. El modo de límites mueve suavemente una nota fuera de pantalla al 10 % dentro del borde más cercano; el modo centrado mantiene la nota en el medio.</value>
+  </data>
+  <data name="Settings.VerticalScroll.Disabled" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="Settings.VerticalScroll.Boundary" xml:space="preserve">
+    <value>Desplazar en los límites</value>
+  </data>
+  <data name="Settings.VerticalScroll.Center" xml:space="preserve">
+    <value>Mantener centrado</value>
+  </data>
+  <data name="Settings.Edit.AutoScrollBehavior" xml:space="preserve">
+    <value>Comportamiento del desplazamiento automático</value>
+  </data>
+  <data name="Settings.Edit.AutoScrollBehavior.Desc" xml:space="preserve">
+    <value>Comportamiento del cambio de página automático durante la reproducción</value>
+  </data>
+  <data name="Settings.Edit.AndroidFullscreenMode" xml:space="preserve"><value>Pantalla completa</value></data>
+  <data name="Settings.Edit.AndroidFullscreenMode.Desc" xml:space="preserve"><value>Elige cuándo se ocultan las barras del sistema de Android.</value></data>
+  <data name="Settings.AndroidFullscreen.Always" xml:space="preserve"><value>Siempre</value></data>
+  <data name="Settings.AndroidFullscreen.EditorOnly" xml:space="preserve"><value>Solo en el editor</value></data>
+  <data name="Settings.AndroidFullscreen.Off" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="Settings.Edit.AndroidKeepScreenAwake" xml:space="preserve"><value>Mantener la pantalla encendida al editar</value></data>
+  <data name="Settings.Edit.AndroidKeepScreenAwake.Desc" xml:space="preserve"><value>Evita que la pantalla se apague mientras el editor está abierto.</value></data>
+  <data name="Settings.Edit.PitchPenCanvasDrag" xml:space="preserve">
+    <value>Arrastre del lienzo en la edición de tono</value>
+  </data>
+  <data name="Settings.Edit.PitchPenCanvasDrag.Desc" xml:space="preserve">
+    <value>Si está activado, arrastrar fuera del área ampliada de la nota desplaza el lienzo; arrastrar dentro edita el tono.</value>
+  </data>
+  <data name="Settings.Edit.PitchPenHitTickExtension" xml:space="preserve">
+    <value>Extensión horizontal del área de toque (ticks)</value>
+  </data>
+  <data name="Settings.Edit.PitchPenHitTickExtension.Desc" xml:space="preserve">
+    <value>Amplía el área de toque de la nota antes y después de ella entre 0 y 960 ticks.</value>
+  </data>
+  <data name="Settings.Edit.PitchPenHitToneExtension" xml:space="preserve">
+    <value>Extensión vertical del área de toque (semitonos)</value>
+  </data>
+  <data name="Settings.Edit.PitchPenHitToneExtension.Desc" xml:space="preserve">
+    <value>Amplía el área de toque de la nota por encima y por debajo de ella entre 0 y 12 semitonos.</value>
+  </data>
+  <data name="Settings.Edit.PlaybackRefreshRate" xml:space="preserve">
+    <value>Frecuencia de actualización en reproducción</value>
+  </data>
+  <data name="Settings.Edit.PlaybackRefreshRate.Desc" xml:space="preserve">
+    <value>Frecuencia de actualización de la interfaz durante la reproducción. Los valores altos son más fluidos pero usan más CPU.</value>
+  </data>
+  <data name="Settings.Edit.ShowPortrait" xml:space="preserve">
+    <value>Mostrar retrato</value>
+  </data>
+  <data name="Settings.Edit.ShowPortrait.Desc" xml:space="preserve">
+    <value>Muestra el retrato del cantante en el piano roll.</value>
+  </data>
+  <data name="Settings.Edit.UndoLimit" xml:space="preserve">
+    <value>Límite de pasos de deshacer</value>
+  </data>
+  <data name="Settings.Edit.UndoLimit.Desc" xml:space="preserve">
+    <value>Número máximo de pasos del historial de deshacer que se guardan en memoria.</value>
+  </data>
+  <data name="Settings.Edit.AutoSave" xml:space="preserve">
+    <value>Autoguardado</value>
+  </data>
+  <data name="Settings.Edit.AutoSave.Enabled" xml:space="preserve">
+    <value>Activar autoguardado</value>
+  </data>
+  <data name="Settings.Edit.AutoSave.Desc" xml:space="preserve">
+    <value>Intervalo de tiempo para guardar automáticamente el proyecto durante la edición.</value>
+  </data>
+  <data name="Settings.PianoKey.Silent" xml:space="preserve">
+    <value>Silencio</value>
+  </data>
+  <data name="Settings.PianoKey.SineWave" xml:space="preserve">
+    <value>Onda sinusoidal</value>
+  </data>
+  <data name="Settings.PianoKey.SoundFont" xml:space="preserve">
+    <value>Muestra de piano (SF2)</value>
+  </data>
+  <data name="Settings.PianoKeyLabel.PitchLabels" xml:space="preserve">
+    <value>Nombres de tonos</value>
+  </data>
+  <data name="Settings.PianoKeyLabel.TonicPitchLabels" xml:space="preserve">
+    <value>Solo nombres de tonos de la tónica</value>
+  </data>
+  <data name="Settings.PianoKeyLabel.NumberedNotation" xml:space="preserve">
+    <value>Notación numerada</value>
+  </data>
+  <data name="Settings.AutoScroll.Disabled" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="Settings.AutoScroll.Enabled" xml:space="preserve">
+    <value>Activado</value>
+  </data>
+  <data name="Settings.AutoScroll.Smooth" xml:space="preserve">
+    <value>Desplazamiento suave</value>
+  </data>
+  <data name="Settings.Edit.StopButtonBehavior" xml:space="preserve">
+    <value>Comportamiento del botón de detener</value>
+  </data>
+  <data name="Settings.Edit.StopButtonBehavior.Desc" xml:space="preserve">
+    <value>Configura qué ocurre al pulsar el botón de detener durante y después de la reproducción.</value>
+  </data>
+  <data name="Settings.StopButton.StartTickSelectedPartZero" xml:space="preserve">
+    <value>Tick inicial → Parte seleccionada → 0 (predeterminado)</value>
+  </data>
+  <data name="Settings.StopButton.StartTickZero" xml:space="preserve">
+    <value>Tick inicial → 0</value>
+  </data>
+  <data name="Settings.StopButton.AlwaysZero" xml:space="preserve">
+    <value>Ir siempre a 0</value>
+  </data>
+  <data name="Settings.Render.DiffSingerParams" xml:space="preserve">
+    <value>Parámetros de inferencia de DiffSinger</value>
+  </data>
+  <data name="Settings.Render.AcousticSteps" xml:space="preserve">
+    <value>Pasos del modelo acústico</value>
+  </data>
+  <data name="Settings.Render.AcousticSteps.Desc" xml:space="preserve">
+    <value>Controla la calidad de inferencia del modelo acústico. Los valores altos dan mejor calidad pero menor velocidad (recomendado: 5-20)</value>
+  </data>
+  <data name="Settings.Render.VarianceSteps" xml:space="preserve">
+    <value>Pasos del modelo de varianza</value>
+  </data>
+  <data name="Settings.Render.VarianceSteps.Desc" xml:space="preserve">
+    <value>Controla la calidad de inferencia del modelo de varianza/expresividad (recomendado: 5-20)</value>
+  </data>
+  <data name="Settings.Render.PitchSteps" xml:space="preserve">
+    <value>Pasos del modelo de tono</value>
+  </data>
+  <data name="Settings.Render.PitchSteps.Desc" xml:space="preserve">
+    <value>Controla la calidad de inferencia del modelo de tono (recomendado: 5-20)</value>
+  </data>
+  <data name="Settings.Render.PreRender" xml:space="preserve">
+    <value>Prerrenderizado</value>
+  </data>
+  <data name="Settings.Render.PreRender.Desc" xml:space="preserve">
+    <value>Renderiza el audio por adelantado en segundo plano para una reproducción más fluida</value>
+  </data>
+  <data name="Settings.Render.TrackProgress" xml:space="preserve">
+    <value>Mostrar el progreso de renderizado de frases en los clips</value>
+  </data>
+  <data name="Settings.Render.SineWhenNoSinger" xml:space="preserve">
+    <value>Usar tonos sinusoidales cuando el cantante no esté disponible</value>
+  </data>
+  <data name="Settings.Render.ThreadCount" xml:space="preserve">
+    <value>Número de hilos de renderizado</value>
+  </data>
+  <data name="Settings.Render.ThreadCount.Desc" xml:space="preserve">
+    <value>Número de hilos de renderizado simultáneos. Ajústalo según los núcleos de la CPU (recomendado: 2-4)</value>
+  </data>
+  <data name="Settings.Render.AudioOutput" xml:space="preserve">
+    <value>Salida de audio</value>
+  </data>
+  <data name="Settings.Render.OnnxRunner" xml:space="preserve">
+    <value>Backend del ejecutor de ML</value>
+  </data>
+  <data name="Settings.Render.OnnxRunner.Desc" xml:space="preserve">
+    <value>Selecciona el backend de ejecución de ONNX Runtime para los modelos de aprendizaje automático.</value>
+  </data>
+  <data name="Settings.Render.OnnxDevice" xml:space="preserve">
+    <value>Dispositivo de hardware</value>
+  </data>
+  <data name="Settings.Render.OnnxDevice.Desc" xml:space="preserve">
+    <value>Selecciona la GPU que usa el backend de hardware ONNX actual. Reinicia la aplicación para aplicar el cambio.</value>
+  </data>
+  <data name="Settings.Render.OnnxRunner.NnapiWarning" xml:space="preserve">
+    <value>Algunos dispositivos no admiten la aceleración por hardware. Elegir NNAPI puede provocar cierres inesperados.</value>
+  </data>
+  <data name="Settings.Render.AudioBackend" xml:space="preserve">
+    <value>Backend de audio</value>
+  </data>
+  <data name="Settings.Render.AudioBackend.Desc" xml:space="preserve">
+    <value>Selecciona el backend de salida de audio. Automático elegirá el mejor backend para la plataforma</value>
+  </data>
+  <data name="Settings.Render.AudioTrackLowLatency" xml:space="preserve">
+    <value>Modo de baja latencia de AudioTrack</value>
+  </data>
+  <data name="Settings.Render.AudioTrackLowLatency.Desc" xml:space="preserve">
+    <value>Reduce la latencia de reproducción pero puede consumir más batería. Reinicia la aplicación para aplicar el cambio.</value>
+  </data>
+  <data name="Settings.Render.OutputDevice" xml:space="preserve">
+    <value>Dispositivo de salida</value>
+  </data>
+  <data name="Settings.Render.OutputDevice.Desc" xml:space="preserve">
+    <value>Selecciona el dispositivo de salida de audio</value>
+  </data>
+  <data name="Settings.Render.AudioBackend.RestartRequired" xml:space="preserve">
+    <value>Cambiar el backend de audio requiere reiniciar la aplicación</value>
+  </data>
+  <data name="Settings.Audio.DefaultDevice" xml:space="preserve">
+    <value>Dispositivo predeterminado</value>
+  </data>
+  <data name="Settings.Audio.AutoSelect" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Settings.Audio.Dummy" xml:space="preserve">
+    <value>Silencioso (Dummy)</value>
+  </data>
+  <data name="Settings.Audio.Device" xml:space="preserve">
+    <value>Dispositivo {0}</value>
+  </data>
+  <data name="Settings.File.AdditionalSingerPath" xml:space="preserve">
+    <value>Ruta adicional de cantantes</value>
+  </data>
+  <data name="Settings.File.AdditionalSingerPath.Desc" xml:space="preserve">
+    <value>Especifica un directorio adicional donde buscar cantantes.</value>
+  </data>
+  <data name="Settings.File.AdditionalSingerPath.Change" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
+  <data name="Settings.File.Cache" xml:space="preserve">
+    <value>Caché de la aplicación</value>
+  </data>
+  <data name="Settings.File.Cache.Desc" xml:space="preserve">
+    <value>Borra los resultados renderizados, los archivos temporales y otros datos del directorio de caché. Los archivos pueden volver a crearse durante el uso.</value>
+  </data>
+  <data name="Settings.File.Cache.Clear" xml:space="preserve">
+    <value>Borrar caché</value>
+  </data>
+  <data name="Settings.File.Cache.Size" xml:space="preserve">
+    <value>Tamaño actual de la caché</value>
+  </data>
+  <data name="Settings.Appearance.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Settings.Appearance.Theme.Desc" xml:space="preserve">
+    <value>Elige el tema claro, oscuro o el del sistema.</value>
+  </data>
+  <data name="Settings.Appearance.Theme.System" xml:space="preserve">
+    <value>Seguir el sistema</value>
+  </data>
+  <data name="Settings.Appearance.Theme.Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Settings.Appearance.Theme.Dark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor" xml:space="preserve">
+    <value>Color del tema</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Desc" xml:space="preserve">
+    <value>Sigue el color de énfasis del sistema o elige un color base personalizado.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Mode.FollowSystem" xml:space="preserve">
+    <value>Seguir el sistema</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Mode.Custom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.OpenPicker" xml:space="preserve">
+    <value>Selector</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.ResetDefault" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Presets" xml:space="preserve">
+    <value>Predefinidos</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Picker.Title" xml:space="preserve">
+    <value>Selector de color del tema</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Picker.Hue" xml:space="preserve">
+    <value>Tono</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Picker.Saturation" xml:space="preserve">
+    <value>Saturación</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Picker.Value" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.InvalidHex" xml:space="preserve">
+    <value>Color HEX no válido. Usa el formato #RRGGBB.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.FallbackToSystem" xml:space="preserve">
+    <value>Color personalizado no válido; se usa el color de énfasis del sistema.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.SystemUnavailable" xml:space="preserve">
+    <value>El color de énfasis del sistema no está disponible; se usa un color alternativo.</value>
+  </data>
+  <data name="Settings.Appearance.ThemeColor.Source" xml:space="preserve">
+    <value>Origen del color</value>
+  </data>
+  <data name="Settings.Appearance.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings.Appearance.Language.Desc" xml:space="preserve">
+    <value>Idioma de la interfaz.</value>
+  </data>
+  <data name="Settings.Appearance.Language.FollowSystem" xml:space="preserve">
+    <value>Seguir el sistema</value>
+  </data>
+  <data name="FilePicker.Empty" xml:space="preserve">
+    <value>Esta carpeta está vacía</value>
+  </data>
+  <data name="FilePicker.NoMatch" xml:space="preserve">
+    <value>Ningún archivo coincide con el filtro</value>
+  </data>
+  <data name="FilePicker.AccessDenied" xml:space="preserve">
+    <value>Se denegó el acceso a esta carpeta</value>
+  </data>
+  <data name="Ios.Document.ImportFailed" xml:space="preserve">
+    <value>No se pudo abrir el proyecto seleccionado.</value>
+  </data>
+  <data name="FilePicker.GoUp" xml:space="preserve">
+    <value>Ir a la carpeta superior</value>
+  </data>
+  <data name="FilePicker.SelectFolder" xml:space="preserve">
+    <value>Seleccionar esta carpeta</value>
+  </data>
+  <data name="FilePicker.FileName" xml:space="preserve">
+    <value>Nombre del archivo</value>
+  </data>
+  <data name="FilePicker.FileNameHint" xml:space="preserve">
+    <value>Introduce el nombre del archivo…</value>
+  </data>
+  <data name="FilePicker.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="FilePicker.OpenProject" xml:space="preserve">
+    <value>Abrir archivo de proyecto</value>
+  </data>
+  <data name="FilePicker.SaveProjectAs" xml:space="preserve">
+    <value>Guardar proyecto como</value>
+  </data>
+  <data name="FilePicker.DefaultProjectName" xml:space="preserve">
+    <value>Proyecto nuevo</value>
+  </data>
+  <data name="FilePicker.OverwriteWarning" xml:space="preserve">
+    <value>«{0}» ya existe en esta carpeta. ¿Quieres sobrescribirlo?</value>
+  </data>
+  <data name="FilePicker.Overwrite" xml:space="preserve">
+    <value>Sobrescribir archivo</value>
+  </data>
+  <data name="FilePicker.CreateFolderFailed" xml:space="preserve">
+    <value>No se pudo crear la carpeta</value>
+  </data>
+  <data name="FilePicker.FolderCreated" xml:space="preserve">
+    <value>Carpeta «{0}» creada</value>
+  </data>
+  <data name="FilePicker.ImportAudio" xml:space="preserve">
+    <value>Importar audio</value>
+  </data>
+  <data name="FilePicker.ImportMIDI" xml:space="preserve">
+    <value>Importar MIDI</value>
+  </data>
+  <data name="FilePicker.SelectSingerFile" xml:space="preserve">
+    <value>Seleccionar archivo de cantante</value>
+  </data>
+  <data name="FilePicker.SelectSF2" xml:space="preserve">
+    <value>Seleccionar archivo SoundFont</value>
+  </data>
+  <data name="FilePicker.SelectSingerDir" xml:space="preserve">
+    <value>Seleccionar directorio adicional de cantantes</value>
+  </data>
+  <data name="Home.Action.New" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="Home.Action.Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Home.Action.Singers" xml:space="preserve">
+    <value>Cantantes</value>
+  </data>
+  <data name="Home.Action.Options" xml:space="preserve">
+    <value>Opciones</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Home.Recent.Title" xml:space="preserve">
+    <value>Recientes</value>
+  </data>
+  <data name="Home.Recent.Empty" xml:space="preserve">
+    <value>No hay proyectos recientes</value>
+  </data>
+  <data name="Home.Recent.Remove" xml:space="preserve">
+    <value>Quitar de la lista</value>
+  </data>
+  <data name="Home.Brand.Name" xml:space="preserve">
+    <value>Formatrix X Studio (FX)</value>
+  </data>
+  <data name="Home.Recovery.Message" xml:space="preserve">
+    <value>Recuperado tras un cierre anormal: </value>
+  </data>
+  <data name="Home.Recovery.Open" xml:space="preserve">
+    <value> Toca para abrir</value>
+  </data>
+  <data name="Home.Recovery.OpenAction" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Home.Recovery.Dismiss" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="Home.Toast.BackToExit" xml:space="preserve">
+    <value>Pulsa atrás de nuevo para salir</value>
+  </data>
+  <data name="SingerDetail.Title" xml:space="preserve">
+    <value>Detalles del cantante</value>
+  </data>
+  <data name="SingerDetail.OpenWeb" xml:space="preserve">
+    <value>Abrir sitio web</value>
+  </data>
+  <data name="SingerDetail.Details" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="SingerDetail.Author" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="SingerDetail.Voice" xml:space="preserve">
+    <value>Voz</value>
+  </data>
+  <data name="SingerDetail.Website" xml:space="preserve">
+    <value>Sitio web</value>
+  </data>
+  <data name="SingerDetail.DefaultPhonemizer" xml:space="preserve">
+    <value>Fonemizador predeterminado</value>
+  </data>
+  <data name="SingerDetail.OtherInfo" xml:space="preserve">
+    <value>Otra información</value>
+  </data>
+  <data name="SingerDetail.Location" xml:space="preserve">
+    <value>Ubicación de almacenamiento</value>
+  </data>
+  <data name="SingerDetail.Actions" xml:space="preserve">
+    <value>Acciones del banco de voz</value>
+  </data>
+  <data name="SingerDetail.DangerZone" xml:space="preserve">
+    <value>Zona de peligro</value>
+  </data>
+  <data name="SingerDetail.Delete" xml:space="preserve">
+    <value>Eliminar cantante</value>
+  </data>
+  <data name="SingerDetail.Uninstalling" xml:space="preserve">
+    <value>Desinstalando cantante…</value>
+  </data>
+  <data name="SingerDetail.UninstallSucceeded" xml:space="preserve">
+    <value>{0} desinstalado</value>
+  </data>
+  <data name="SingerDetail.UninstallFailed" xml:space="preserve">
+    <value>No se pudo desinstalar {0}.</value>
+  </data>
+  <data name="SingerDetail.UninstallConfirmTitle" xml:space="preserve">
+    <value>¿Desinstalar cantante?</value>
+  </data>
+  <data name="SingerDetail.UninstallConfirmMessage" xml:space="preserve">
+    <value>¿Desinstalar {0} y eliminar permanentemente todos sus archivos? Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="Editor.Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Editor.Redo" xml:space="preserve">
+    <value>Rehacer</value>
+  </data>
+  <data name="Editor.More" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="Editor.Quantize" xml:space="preserve">
+    <value>Cuantización (global)</value>
+  </data>
+  <data name="Editor.Quantize.Auto" xml:space="preserve">
+    <value>Automática</value>
+  </data>
+  <data name="Editor.Quantize.Off" xml:space="preserve">
+    <value>Desactivada</value>
+  </data>
+  <data name="Editor.Quantize.WholeNote" xml:space="preserve">
+    <value>Redonda</value>
+  </data>
+  <data name="Editor.NormalMode" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Editor.MultiSelectMode" xml:space="preserve">
+    <value>Selección múltiple</value>
+  </data>
+  <data name="Editor.Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Editor.PlayPause" xml:space="preserve">
+    <value>Reproducir/Pausar</value>
+  </data>
+  <data name="Editor.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Editor.Saved" xml:space="preserve">
+    <value>Guardado</value>
+  </data>
+  <data name="Editor.ToggleTrackHeader" xml:space="preserve">
+    <value>Expandir/contraer el encabezado de pista</value>
+  </data>
+  <data name="Editor.EmptyPart.Select" xml:space="preserve"><value>Selecciona una parte</value></data>
+  <data name="Editor.EmptyPart.Hint" xml:space="preserve"><value>Selecciona una parte para editarla o elige una pista para crear una nueva.</value></data>
+  <data name="Editor.EmptyPart.Start" xml:space="preserve"><value>Empieza a crear</value></data>
+  <data name="Editor.EmptyPart.Create" xml:space="preserve"><value>Crear parte</value></data>
+  <data name="Editor.EmptyPart.Multiple" xml:space="preserve"><value>{0} partes seleccionadas</value></data>
+  <data name="Editor.EmptyPart.EditOne" xml:space="preserve"><value>Selecciona una sola parte para editarla.</value></data>
+  <data name="Editor.NoEditingPart" xml:space="preserve">
+    <value>No se está editando ninguna parte</value>
+  </data>
+  <data name="Editor.Rendering" xml:space="preserve">
+    <value>Renderizando...</value>
+  </data>
+  <data name="Editor.Undone" xml:space="preserve">
+    <value>Deshecho</value>
+  </data>
+  <data name="Editor.Redone" xml:space="preserve">
+    <value>Rehecho</value>
+  </data>
+  <data name="Editor.NewPart" xml:space="preserve">
+    <value>Parte nueva</value>
+  </data>
+  <data name="Editor.LoadingProject" xml:space="preserve">
+    <value>Cargando proyecto...</value>
+  </data>
+  <data name="Editor.ProjectLoaded" xml:space="preserve">
+    <value>Proyecto cargado</value>
+  </data>
+  <data name="Editor.Action.Rename" xml:space="preserve">
+    <value>Renombrar</value>
+  </data>
+  <data name="Editor.Action.Split" xml:space="preserve">
+    <value>Dividir</value>
+  </data>
+  <data name="Editor.Action.AddTimeSig" xml:space="preserve">
+    <value>Añadir compás</value>
+  </data>
+  <data name="Editor.Action.AddTempo" xml:space="preserve">
+    <value>Añadir marca de tempo</value>
+  </data>
+  <data name="Editor.Action.PrevTimeSig" xml:space="preserve">
+    <value>Ir al compás anterior</value>
+  </data>
+  <data name="Editor.Action.NextTimeSig" xml:space="preserve">
+    <value>Ir al compás siguiente</value>
+  </data>
+  <data name="Editor.Action.PrevTempo" xml:space="preserve">
+    <value>Ir a la marca de tempo anterior</value>
+  </data>
+  <data name="Editor.Action.NextTempo" xml:space="preserve">
+    <value>Ir a la marca de tempo siguiente</value>
+  </data>
+  <data name="Editor.Action.DeleteTimeSig" xml:space="preserve">
+    <value>Eliminar compás</value>
+  </data>
+  <data name="Editor.Action.DeleteTempo" xml:space="preserve">
+    <value>Eliminar marca de tempo</value>
+  </data>
+  <data name="PianoRoll.DragSelect" xml:space="preserve">
+    <value>Arrastrar/Seleccionar</value>
+  </data>
+  <data name="PianoRoll.MultiSelect" xml:space="preserve">
+    <value>Selección múltiple</value>
+  </data>
+  <data name="PianoRoll.NotePen" xml:space="preserve">
+    <value>Lápiz de notas</value>
+  </data>
+  <data name="PianoRoll.PitchPen" xml:space="preserve">
+    <value>Lápiz de tono</value>
+  </data>
+  <data name="PianoRoll.Anchor" xml:space="preserve">
+    <value>Ancla</value>
+  </data>
+  <data name="PianoRoll.Vibrato" xml:space="preserve">
+    <value>Vibrato</value>
+  </data>
+  <data name="PianoRoll.Action.Properties" xml:space="preserve">
+    <value>Propiedades</value>
+  </data>
+  <data name="PianoRoll.Action.SelectionStart" xml:space="preserve">
+    <value>Iniciar selección</value>
+  </data>
+  <data name="PianoRoll.Action.SelectionEnd" xml:space="preserve">
+    <value>Finalizar selección</value>
+  </data>
+  <data name="PianoRoll.Action.Split" xml:space="preserve">
+    <value>Dividir notas</value>
+  </data>
+  <data name="PianoRoll.Action.Merge" xml:space="preserve">
+    <value>Combinar</value>
+  </data>
+  <data name="PianoRoll.Action.SwitchToPitchPen" xml:space="preserve">
+    <value>Cambiar al lápiz de tono</value>
+  </data>
+  <data name="PianoRoll.Action.SwitchToEraser" xml:space="preserve">
+    <value>Cambiar a la goma</value>
+  </data>
+  <data name="PianoRoll.Clipboard.Cleared" xml:space="preserve">
+    <value>Portapapeles de notas vaciado</value>
+  </data>
+  <data name="PianoRoll.Action.CreateNote" xml:space="preserve">
+    <value>Crear nota</value>
+  </data>
+  <data name="PianoRoll.Action.AddControlPoint" xml:space="preserve">
+    <value>Añadir punto de control en el cursor de reproducción</value>
+  </data>
+  <data name="PianoRoll.Action.Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="PianoRoll.Action.Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="PianoRoll.Action.ControlPointShape" xml:space="preserve">
+    <value>Forma del punto de control</value>
+  </data>
+  <data name="PianoRoll.Action.ToggleFirstAnchorSnap" xml:space="preserve">
+    <value>Alternar el ajuste del primer ancla</value>
+  </data>
+  <data name="PianoRoll.Toast.AnchorShape" xml:space="preserve">
+    <value>Forma del ancla: {0}</value>
+  </data>
+  <data name="PianoRoll.AnchorShape.EaseInOut" xml:space="preserve">
+    <value>Entrada/salida suave</value>
+  </data>
+  <data name="PianoRoll.AnchorShape.Linear" xml:space="preserve">
+    <value>Lineal</value>
+  </data>
+  <data name="PianoRoll.AnchorShape.EaseIn" xml:space="preserve">
+    <value>Entrada suave</value>
+  </data>
+  <data name="PianoRoll.AnchorShape.EaseOut" xml:space="preserve">
+    <value>Salida suave</value>
+  </data>
+  <data name="PianoRoll.Toast.FirstAnchorSnapEnabled" xml:space="preserve">
+    <value>Ajuste del primer ancla activado</value>
+  </data>
+  <data name="PianoRoll.Toast.FirstAnchorSnapDisabled" xml:space="preserve">
+    <value>Ajuste del primer ancla desactivado</value>
+  </data>
+  <data name="PianoRoll.Action.ResetVibrato" xml:space="preserve">
+    <value>Restablecer vibrato</value>
+  </data>
+  <data name="PianoRoll.Action.AddVibrato" xml:space="preserve">
+    <value>Añadir vibrato</value>
+  </data>
+  <data name="PianoRoll.Action.VibratoPreset" xml:space="preserve">
+    <value>Preajuste de vibrato</value>
+  </data>
+  <data name="PianoRoll.Toast.Vibrato" xml:space="preserve">
+    <value>Modo vibrato</value>
+  </data>
+  <data name="PianoRoll.Toast.PitchEraser" xml:space="preserve">
+    <value>Modo goma de tono</value>
+  </data>
+  <data name="PianoRoll.Toast.PitchPen" xml:space="preserve">
+    <value>Modo lápiz de tono</value>
+  </data>
+  <data name="PianoRoll.Toast.AnchorEdit" xml:space="preserve">
+    <value>Modo de edición de anclas de tono</value>
+  </data>
+  <data name="PianoRoll.Toast.DragMode" xml:space="preserve">
+    <value>Modo arrastrar</value>
+  </data>
+  <data name="PianoRoll.Toast.MultiSelectMode" xml:space="preserve">
+    <value>Modo de selección múltiple</value>
+  </data>
+  <data name="PianoRoll.Toast.NoteMode" xml:space="preserve">
+    <value>Modo nota</value>
+  </data>
+  <data name="PianoRoll.Toast.VibratoNotReady" xml:space="preserve">
+    <value>El modo vibrato aún no está disponible</value>
+  </data>
+  <data name="PianoRoll.Selection.EndTip" xml:space="preserve">
+    <value>Pulsa "|◀" para finalizar la selección</value>
+  </data>
+  <data name="PianoRoll.Selection.Cut" xml:space="preserve">
+    <value>{0} notas cortadas</value>
+  </data>
+  <data name="PianoRoll.Selection.Pasted" xml:space="preserve">
+    <value>{0} notas pegadas</value>
+  </data>
+  <data name="PianoRoll.Toast.NotePropertiesNotImpl" xml:space="preserve">
+    <value>El editor de propiedades de notas aún no está implementado</value>
+  </data>
+  <data name="PianoRoll.Toast.ControlPointNotFound" xml:space="preserve">
+    <value>No se encontró ninguna lista de puntos de control para insertar</value>
+  </data>
+  <data name="PianoRoll.Undone" xml:space="preserve">
+    <value>Deshecho</value>
+  </data>
+  <data name="PianoRoll.Redone" xml:space="preserve">
+    <value>Rehecho</value>
+  </data>
+  <data name="SingerManagement.Title" xml:space="preserve">
+    <value>Gestión de cantantes</value>
+  </data>
+  <data name="SingerManagement.Install" xml:space="preserve">
+    <value>Instalar cantante</value>
+  </data>
+  <data name="DependencyManager.Title" xml:space="preserve">
+    <value>Gestión de dependencias</value>
+  </data>
+  <data name="LoadingPopup.Title" xml:space="preserve">
+    <value>Espera un momento</value>
+  </data>
+  <data name="LoadingPopup.DefaultMessage" xml:space="preserve">
+    <value>Trabajando en segundo plano…</value>
+  </data>
+  <data name="DependencyManager.Refresh" xml:space="preserve">
+    <value>Actualizar lista</value>
+  </data>
+  <data name="DependencyManager.InstallFromFile" xml:space="preserve">
+    <value>Instalar desde archivo</value>
+  </data>
+  <data name="DependencyManager.Available" xml:space="preserve">
+    <value>Disponibles</value>
+  </data>
+  <data name="DependencyManager.InstalledTab" xml:space="preserve">
+    <value>Instaladas</value>
+  </data>
+  <data name="DependencyManager.Search" xml:space="preserve">
+    <value>Buscar paquetes...</value>
+  </data>
+  <data name="DependencyManager.LoadingAvailable" xml:space="preserve">
+    <value>Cargando paquetes disponibles...</value>
+  </data>
+  <data name="DependencyManager.NoAvailable" xml:space="preserve">
+    <value>No hay paquetes disponibles</value>
+  </data>
+  <data name="DependencyManager.LoadingInstalled" xml:space="preserve">
+    <value>Cargando paquetes instalados...</value>
+  </data>
+  <data name="DependencyManager.NoInstalled" xml:space="preserve">
+    <value>No hay paquetes instalados</value>
+  </data>
+  <data name="DependencyManager.Uninstalling" xml:space="preserve">
+    <value>Desinstalando...</value>
+  </data>
+  <data name="DependencyManager.UnknownDeveloper" xml:space="preserve">
+    <value>Desarrollador desconocido</value>
+  </data>
+  <data name="DependencyManager.Installing" xml:space="preserve">
+    <value>Instalando...</value>
+  </data>
+  <data name="DependencyManager.Toast.LoadFailed" xml:space="preserve">
+    <value>Error al cargar: {0}</value>
+  </data>
+  <data name="DependencyManager.Toast.InstalledListFailed" xml:space="preserve">
+    <value>Error al cargar la lista de instalados: {0}</value>
+  </data>
+  <data name="DependencyManager.FilePicker.SelectPackage" xml:space="preserve">
+    <value>Seleccionar paquete de dependencia</value>
+  </data>
+  <data name="DependencyManager.Loading.InstallFromFile" xml:space="preserve">
+    <value>Instalando el paquete de dependencia…</value>
+  </data>
+  <data name="DependencyManager.Toast.InstallFromFileSuccess" xml:space="preserve">
+    <value>Paquete de dependencia "{0}" instalado</value>
+  </data>
+  <data name="DependencyManager.Error.InvalidPackage" xml:space="preserve">
+    <value>El archivo seleccionado no es un paquete de dependencia válido o está dañado.</value>
+  </data>
+  <data name="DependencyManager.Error.AccessDenied" xml:space="preserve">
+    <value>No se puede leer el paquete ni escribir en el almacenamiento de dependencias. Revisa los permisos de almacenamiento.</value>
+  </data>
+  <data name="DependencyManager.Error.FileUnavailable" xml:space="preserve">
+    <value>El paquete seleccionado ya no está disponible. Elige el archivo de nuevo.</value>
+  </data>
+  <data name="DependencyManager.Error.Storage" xml:space="preserve">
+    <value>No se puede instalar el paquete. Comprueba el espacio de almacenamiento disponible y si el archivo está en uso.</value>
+  </data>
+  <data name="DependencyManager.Toast.Uninstalled" xml:space="preserve">
+    <value>{0} desinstalado</value>
+  </data>
+  <data name="DependencyManager.Toast.UninstallFailed" xml:space="preserve">
+    <value>Error al desinstalar: {0}</value>
+  </data>
+  <data name="DependencyManager.Toast.InstallSuccess" xml:space="preserve">
+    <value>{0} instalado</value>
+  </data>
+  <data name="DependencyManager.Toast.InstallFailed" xml:space="preserve">
+    <value>Error al instalar: {0}</value>
+  </data>
+  <data name="Options.Title" xml:space="preserve">
+    <value>Opciones</value>
+  </data>
+  <data name="Options.Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Options.Settings.Desc" xml:space="preserve">
+    <value>Idioma, audio, apariencia…</value>
+  </data>
+  <data name="Options.DependencyManager" xml:space="preserve">
+    <value>Gestión de dependencias</value>
+  </data>
+  <data name="Options.DependencyManager.Desc" xml:space="preserve">
+    <value>Instala y gestiona bancos de voz, fonemas y dependencias</value>
+  </data>
+  <data name="Options.Help" xml:space="preserve">
+    <value>Ayuda y tutoriales</value>
+  </data>
+  <data name="Options.Help.Desc" xml:space="preserve">
+    <value>Consulta la guía de usuario y las preguntas frecuentes</value>
+  </data>
+  <data name="Options.ExportLog" xml:space="preserve">
+    <value>Exportar registro</value>
+  </data>
+  <data name="Options.ExportLog.Desc" xml:space="preserve">
+    <value>Exporta y comparte registros para solucionar problemas</value>
+  </data>
+  <data name="Options.About" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="Options.About.Desc" xml:space="preserve">
+    <value>Versión, licencia, créditos</value>
+  </data>
+  <data name="Options.Toast.HelpNotImpl" xml:space="preserve">
+    <value>La página de ayuda aún no está implementada</value>
+  </data>
+  <data name="Options.Toast.ExportLogNotImpl" xml:space="preserve">
+    <value>La exportación de registros aún no está implementada</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="About.CoreVersion" xml:space="preserve">
+    <value>Versión del núcleo</value>
+  </data>
+  <data name="About.BuildNumber" xml:space="preserve">
+    <value>Número de compilación</value>
+  </data>
+  <data name="About.BuildTime" xml:space="preserve">
+    <value>Hora de compilación (UTC)</value>
+  </data>
+  <data name="About.BuildMachine" xml:space="preserve">
+    <value>Sistema de compilación</value>
+  </data>
+  <data name="About.CommitId" xml:space="preserve">
+    <value>ID del commit</value>
+  </data>
+  <data name="About.ActionId" xml:space="preserve">
+    <value>ID de ejecución de la acción</value>
+  </data>
+  <data name="About.PluginCompatibility" xml:space="preserve">
+    <value>Compatibilidad de plugins</value>
+  </data>
+  <data name="About.MinimumContractVersion" xml:space="preserve">
+    <value>Versión mínima del contrato</value>
+  </data>
+  <data name="About.BuildInformation" xml:space="preserve">
+    <value>Información de compilación</value>
+  </data>
+  <data name="About.Update.Check" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="About.Update.Checking" xml:space="preserve">
+    <value>Comprobando…</value>
+  </data>
+  <data name="About.Update.Now" xml:space="preserve">
+    <value>Actualizar ahora</value>
+  </data>
+  <data name="About.Update.Error" xml:space="preserve">
+    <value>Error al buscar actualizaciones</value>
+  </data>
+  <data name="About.Update.UpToDate" xml:space="preserve">
+    <value>Actualizado</value>
+  </data>
+  <data name="About.Update.Found" xml:space="preserve">
+    <value>Nueva versión disponible</value>
+  </data>
+  <data name="About.ProjectHome" xml:space="preserve">
+    <value>Página del proyecto</value>
+  </data>
+  <data name="About.License" xml:space="preserve">
+    <value>Licencia de código abierto</value>
+  </data>
+  <data name="About.Credits" xml:space="preserve">
+    <value>Créditos</value>
+  </data>
+  <data name="About.Credits.Desc" xml:space="preserve">
+    <value>Bibliotecas externas y colaboradores</value>
+  </data>
+  <data name="About.Contribute" xml:space="preserve">
+    <value>Ayuda a mejorar Formatrix X Studio (FX)</value>
+  </data>
+  <data name="About.Contribute.Desc" xml:space="preserve">
+    <value>Informar de errores | Solicitar funciones | Contribuir con código</value>
+  </data>
+  <data name="About.Toast.LicenseNotImpl" xml:space="preserve">
+    <value>La página de licencia aún no está implementada</value>
+  </data>
+  <data name="About.Toast.CreditsNotImpl" xml:space="preserve">
+    <value>La página de créditos aún no está implementada</value>
+  </data>
+  <data name="About.Toast.OpenLinkNotImpl" xml:space="preserve">
+    <value>La apertura de enlaces externos aún no está implementada</value>
+  </data>
+  <data name="About.Toast.OpenLinkFailed" xml:space="preserve">
+    <value>No se pudo abrir el enlace</value>
+  </data>
+  <data name="ErrorDialog.Title" xml:space="preserve">
+    <value>Error de ejecución de Formatrix X Studio (FX)</value>
+  </data>
+  <data name="ErrorDialog.UnknownError" xml:space="preserve">
+    <value>Error desconocido</value>
+  </data>
+  <data name="EditorMore.Title" xml:space="preserve">
+    <value>Más acciones</value>
+  </data>
+  <data name="EditorMore.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="EditorMore.SaveAs" xml:space="preserve">
+    <value>Guardar como</value>
+  </data>
+  <data name="EditorMore.ImportTab" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="EditorMore.ExportTab" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="EditorMore.ImportAudio" xml:space="preserve">
+    <value>Importar audio</value>
+  </data>
+  <data name="EditorMore.ImportMIDI" xml:space="preserve">
+    <value>Importar MIDI</value>
+  </data>
+  <data name="EditorMore.ImportTrack" xml:space="preserve">
+    <value>Importar pista</value>
+  </data>
+  <data name="EditorMore.ExportAudio" xml:space="preserve">
+    <value>Exportar como audio</value>
+  </data>
+  <data name="EditorMore.Toast.ExportAudio" xml:space="preserve">
+    <value>TODO: ExportAudio</value>
+  </data>
+  <data name="ExportAudioPopup.Title" xml:space="preserve">
+    <value>Exportar audio</value>
+  </data>
+  <data name="ExportAudioPopup.PathLabel" xml:space="preserve">
+    <value>Ruta del archivo de salida</value>
+  </data>
+  <data name="ExportAudioPopup.PathPlaceholder" xml:space="preserve">
+    <value>Selecciona la ruta del archivo .wav de salida.</value>
+  </data>
+  <data name="ExportAudioPopup.SelectPath" xml:space="preserve">
+    <value>Seleccionar ruta</value>
+  </data>
+  <data name="ExportAudioPopup.ModeLabel" xml:space="preserve">
+    <value>Modo de exportación</value>
+  </data>
+  <data name="ExportAudioPopup.Mode.Mixdown" xml:space="preserve">
+    <value>Mezcla final (un solo archivo)</value>
+  </data>
+  <data name="ExportAudioPopup.Mode.Tracks" xml:space="preserve">
+    <value>Pistas (varios archivos)</value>
+  </data>
+  <data name="ExportAudioPopup.Mode.TracksHint" xml:space="preserve">
+    <value>La exportación por pistas genera varios archivos wav a partir del nombre de archivo seleccionado.</value>
+  </data>
+  <data name="ExportAudioPopup.Start" xml:space="preserve">
+    <value>Iniciar exportación</value>
+  </data>
+  <data name="ExportAudioPopup.Exporting" xml:space="preserve">
+    <value>Exportando, espera un momento...</value>
+  </data>
+  <data name="ExportAudioPopup.SaveDialogTitle" xml:space="preserve">
+    <value>Seleccionar archivo de exportación de audio</value>
+  </data>
+  <data name="ExportAudioPopup.PathRequired" xml:space="preserve">
+    <value>Primero selecciona una ruta de exportación.</value>
+  </data>
+  <data name="ExportAudioPopup.Toast.Success.Mixdown" xml:space="preserve">
+    <value>Exportación de la mezcla final completada.</value>
+  </data>
+  <data name="ExportAudioPopup.Toast.Success.Tracks" xml:space="preserve">
+    <value>Exportación de pistas completada.</value>
+  </data>
+  <data name="ExportAudioPopup.Toast.Failed" xml:space="preserve">
+    <value>Error al exportar el audio.</value>
+  </data>
+  <data name="Editor.BackConfirm.Title" xml:space="preserve">
+    <value>Salir de la edición</value>
+  </data>
+  <data name="Editor.BackConfirm.Message" xml:space="preserve">
+    <value>Hay cambios sin guardar en el proyecto actual.</value>
+  </data>
+  <data name="Editor.BackConfirm.ExitWithoutSave" xml:space="preserve">
+    <value>Salir sin guardar</value>
+  </data>
+  <data name="Editor.BackConfirm.SaveAndExit" xml:space="preserve">
+    <value>Guardar y salir</value>
+  </data>
+  <data name="LyricEdit.Title" xml:space="preserve">
+    <value>Editar letra</value>
+  </data>
+  <data name="LyricEdit.Watermark" xml:space="preserve">
+    <value>Escribe la letra</value>
+  </data>
+  <data name="LyricEdit.NoteInfo" xml:space="preserve">
+    <value>Nota {0}/{1}</value>
+  </data>
+  <data name="LyricEdit.NextNote" xml:space="preserve">
+    <value>Siguiente nota: {0}</value>
+  </data>
+  <data name="LyricEdit.LastNote" xml:space="preserve">
+    <value>Esta es la última nota</value>
+  </data>
+  <data name="LyricEdit.PhoneticSource" xml:space="preserve"><value>Fonética</value></data>
+  <data name="LyricEdit.NoSinger" xml:space="preserve"><value>No hay ningún cantante asignado o cargado</value></data>
+  <data name="LyricEdit.NoSuggestions" xml:space="preserve"><value>Sin sugerencias coincidentes</value></data>
+  <data name="Settings.Edit.DesktopMode" xml:space="preserve">
+    <value>Modo escritorio</value>
+  </data>
+  <data name="Settings.Edit.DesktopMode.Desc" xml:space="preserve">
+    <value>Usa la interfaz de escritorio. Desactívalo para usar la interfaz móvil. Reinicia para aplicar.</value>
+  </data>
+  <data name="Settings.Edit.LyricsHelper" xml:space="preserve"><value>Asistente de letras</value></data>
+  <data name="Settings.Edit.LyricsHelper.Desc" xml:space="preserve"><value>Convierte la letra escrita en kana, romanización o fonemas.</value></data>
+  <data name="Settings.Edit.LyricsHelper.Brackets" xml:space="preserve"><value>Sugerir también el resultado convertido entre corchetes</value></data>
+  <data name="Picker.Singer.Title" xml:space="preserve">
+    <value>Seleccionar cantante</value>
+  </data>
+  <data name="Picker.Singer.Clear" xml:space="preserve"><value>Quitar cantante</value></data>
+  <data name="Picker.Singer.Cleared" xml:space="preserve"><value>Se quitó el cantante de la pista {0}.</value></data>
+  <data name="Picker.Phonemizer.Title" xml:space="preserve">
+    <value>Seleccionar fonemizador</value>
+  </data>
+  <data name="Picker.Phonemizer.Language.DE" xml:space="preserve"><value>Alemán</value></data>
+  <data name="Picker.Phonemizer.Language.EN" xml:space="preserve"><value>Inglés</value></data>
+  <data name="Picker.Phonemizer.Language.ES" xml:space="preserve"><value>Español</value></data>
+  <data name="Picker.Phonemizer.Language.FI" xml:space="preserve"><value>Finés</value></data>
+  <data name="Picker.Phonemizer.Language.FIL" xml:space="preserve"><value>Filipino</value></data>
+  <data name="Picker.Phonemizer.Language.FR" xml:space="preserve"><value>Francés</value></data>
+  <data name="Picker.Phonemizer.Language.IT" xml:space="preserve"><value>Italiano</value></data>
+  <data name="Picker.Phonemizer.Language.JA" xml:space="preserve"><value>Japonés</value></data>
+  <data name="Picker.Phonemizer.Language.KO" xml:space="preserve"><value>Coreano</value></data>
+  <data name="Picker.Phonemizer.Language.PL" xml:space="preserve"><value>Polaco</value></data>
+  <data name="Picker.Phonemizer.Language.PT" xml:space="preserve"><value>Portugués</value></data>
+  <data name="Picker.Phonemizer.Language.RU" xml:space="preserve"><value>Ruso</value></data>
+  <data name="Picker.Phonemizer.Language.TH" xml:space="preserve"><value>Tailandés</value></data>
+  <data name="Picker.Phonemizer.Language.TR" xml:space="preserve"><value>Turco</value></data>
+  <data name="Picker.Phonemizer.Language.UK" xml:space="preserve"><value>Ucraniano</value></data>
+  <data name="Picker.Phonemizer.Language.VI" xml:space="preserve"><value>Vietnamita</value></data>
+  <data name="Picker.Phonemizer.Language.ZH" xml:space="preserve"><value>Chino</value></data>
+  <data name="Picker.Phonemizer.Language.ZH-YUE" xml:space="preserve"><value>Cantonés</value></data>
+  <data name="Picker.Renderer.Title" xml:space="preserve">
+    <value>Seleccionar renderizador</value>
+  </data>
+  <data name="Picker.TrackRename.Title" xml:space="preserve">
+    <value>Renombrar pista</value>
+  </data>
+  <data name="Picker.TrackRename.Placeholder" xml:space="preserve">
+    <value>Escribe el nombre de la pista</value>
+  </data>
+  <data name="Picker.TrackColor.Title" xml:space="preserve">
+    <value>Seleccionar color de pista</value>
+  </data>
+  <data name="ProjectEdit.Tempo" xml:space="preserve">
+    <value>Editar tempo</value>
+  </data>
+  <data name="ProjectEdit.TimeSignature" xml:space="preserve">
+    <value>Editar compás</value>
+  </data>
+  <data name="ProjectEdit.KeySignature" xml:space="preserve">
+    <value>Editar armadura</value>
+  </data>
+  <data name="ProjectEdit.TempoLabel" xml:space="preserve">
+    <value>Tempo (BPM)</value>
+  </data>
+  <data name="ProjectEdit.TempoWatermark" xml:space="preserve">
+    <value>p. ej. 120</value>
+  </data>
+  <data name="ProjectEdit.Beats" xml:space="preserve">
+    <value>Tiempos (numerador)</value>
+  </data>
+  <data name="ProjectEdit.NoteValue" xml:space="preserve">
+    <value>Valor de nota (denominador)</value>
+  </data>
+  <data name="ProjectEdit.KeySignature.Hint" xml:space="preserve">
+    <value>Toca un nombre de nota para seleccionarlo</value>
+  </data>
+  <data name="ProjectEdit.Toast.BeatsValidation" xml:space="preserve">
+    <value>Los tiempos deben ser un número entero de 1 a 32</value>
+  </data>
+  <data name="ProjectEdit.Toast.NoteValueValidation" xml:space="preserve">
+    <value>El valor de nota debe ser 1/2/4/8/16/32</value>
+  </data>
+  <data name="Vibrato.Title" xml:space="preserve">
+    <value>Parámetros de vibrato</value>
+  </data>
+  <data name="Vibrato.Depth" xml:space="preserve">
+    <value>Profundidad</value>
+  </data>
+  <data name="Vibrato.Period" xml:space="preserve">
+    <value>Periodo</value>
+  </data>
+  <data name="Vibrato.FadeIn" xml:space="preserve">
+    <value>Entrada gradual</value>
+  </data>
+  <data name="Vibrato.FadeOut" xml:space="preserve">
+    <value>Salida gradual</value>
+  </data>
+  <data name="Vibrato.Phase" xml:space="preserve">
+    <value>Fase</value>
+  </data>
+  <data name="Vibrato.Pitch" xml:space="preserve">
+    <value>Tono</value>
+  </data>
+  <data name="Vibrato.VolLink" xml:space="preserve">
+    <value>Vínculo vol.</value>
+  </data>
+  <data name="Vibrato.Length" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="TrackHeader.Singer" xml:space="preserve">
+    <value>Cambiar cantante</value>
+  </data>
+  <data name="TrackHeader.Phonemizer" xml:space="preserve">
+    <value>Cambiar fonemizador</value>
+  </data>
+  <data name="TrackHeader.Renderer" xml:space="preserve">
+    <value>Cambiar renderizador</value>
+  </data>
+  <data name="TrackHeader.Rename" xml:space="preserve">
+    <value>Renombrar pista</value>
+  </data>
+  <data name="TrackHeader.ChangeColor" xml:space="preserve">
+    <value>Cambiar color de pista</value>
+  </data>
+  <data name="TrackHeader.Volume" xml:space="preserve">
+    <value>Volumen (dB)</value>
+  </data>
+  <data name="TrackHeader.Pan" xml:space="preserve">
+    <value>Panorama</value>
+  </data>
+  <data name="TrackHeader.Mute" xml:space="preserve">
+    <value>Activar/desactivar silencio</value>
+  </data>
+  <data name="TrackRename.Toast.Empty" xml:space="preserve">
+    <value>El nombre de la pista no puede estar vacío</value>
+  </data>
+  <data name="TrackAdder.AddTrack" xml:space="preserve">
+    <value>Añadir pista</value>
+  </data>
+  <data name="ContextAction.ToggleExpand" xml:space="preserve">
+    <value>Expandir/contraer acciones</value>
+  </data>
+  <data name="SingerSetup.Title" xml:space="preserve">
+    <value>Asistente de configuración de cantantes</value>
+  </data>
+  <data name="SingerSetup.Step1.Title" xml:space="preserve">
+    <value>Seleccionar archivo comprimido</value>
+  </data>
+  <data name="SingerSetup.Step1.Desc" xml:space="preserve">
+    <value>Selecciona un archivo ZIP, RAR, UAR u otro formato comprimido que contenga los datos del cantante</value>
+  </data>
+  <data name="SingerSetup.Step1.ArchiveEncoding" xml:space="preserve">
+    <value>Codificación del archivo comprimido</value>
+  </data>
+  <data name="SingerSetup.Step1.Preview" xml:space="preserve">
+    <value>Vista previa del contenido del archivo:</value>
+  </data>
+  <data name="SingerSetup.Step2.Title" xml:space="preserve">
+    <value>Codificación de archivos de texto</value>
+  </data>
+  <data name="SingerSetup.Step2.Desc" xml:space="preserve">
+    <value>Selecciona la codificación correcta para los archivos de texto. Revisa la vista previa para comprobar que se muestran bien</value>
+  </data>
+  <data name="SingerSetup.Step2.Preview" xml:space="preserve">
+    <value>Vista previa del archivo de texto:</value>
+  </data>
+  <data name="SingerSetup.Step3.SingerType" xml:space="preserve">
+    <value>Tipo de cantante</value>
+  </data>
+  <data name="SingerSetup.Step3.ManualDesc" xml:space="preserve">
+    <value>Se detectó información incompleta del cantante. Selecciona el tipo de cantante manualmente</value>
+  </data>
+  <data name="SingerSetup.Step3.SingerInfo" xml:space="preserve">
+    <value>Información del cantante</value>
+  </data>
+  <data name="SingerSetup.Step3.AutoDesc" xml:space="preserve">
+    <value>La información del cantante se detectó automáticamente. Confirma para continuar</value>
+  </data>
+  <data name="SingerSetup.Step3.TypeHelp" xml:space="preserve">
+    <value>Referencia de tipos de cantante</value>
+  </data>
+  <data name="SingerSetup.Step3.TypeUtau" xml:space="preserve">
+    <value>• utau: cantante UTAU clásico (el más común)</value>
+  </data>
+  <data name="SingerSetup.Step3.TypeEnunu" xml:space="preserve">
+    <value>• enunu: usa el motor de síntesis ENUNU</value>
+  </data>
+  <data name="SingerSetup.Step3.TypeDiffSinger" xml:space="preserve">
+    <value>• diffsinger: usa el motor de síntesis con IA DiffSinger</value>
+  </data>
+  <data name="SingerSetup.Step3.TypeNeutrino" xml:space="preserve">
+    <value>• neutrino: usa el motor de síntesis con IA NEUTRINO v3</value>
+  </data>
+  <data name="SingerSetup.Step4.Title" xml:space="preserve">
+    <value>Resumen de la instalación</value>
+  </data>
+  <data name="SingerSetup.Step4.Desc" xml:space="preserve">
+    <value>Revisa la información de instalación y toca Instalar para continuar</value>
+  </data>
+  <data name="SingerSetup.Step4.FileInfo" xml:space="preserve">
+    <value>Información del archivo</value>
+  </data>
+  <data name="SingerSetup.Step4.File" xml:space="preserve">
+    <value>Archivo: </value>
+  </data>
+  <data name="SingerSetup.Step4.EncodingInfo" xml:space="preserve">
+    <value>Información de codificación</value>
+  </data>
+  <data name="SingerSetup.Step4.ArchiveEncoding" xml:space="preserve">
+    <value>Codificación del archivo comprimido: </value>
+  </data>
+  <data name="SingerSetup.Step4.TextEncoding" xml:space="preserve">
+    <value>Codificación de archivos de texto: </value>
+  </data>
+  <data name="SingerSetup.Step4.Type" xml:space="preserve">
+    <value>Tipo: </value>
+  </data>
+  <data name="SingerSetup.ConfirmInstall" xml:space="preserve">
+    <value>Confirmar instalación</value>
+  </data>
+  <data name="SingerSetup.Success" xml:space="preserve">
+    <value>Instalación completada</value>
+  </data>
+  <data name="SingerSetup.Success.Desc" xml:space="preserve">
+    <value>El cantante se instaló correctamente. Ya puedes usarlo en el editor</value>
+  </data>
+  <data name="SingerSetup.Failed" xml:space="preserve">
+    <value>Error de instalación</value>
+  </data>
+  <data name="SingerSetup.Error.Encrypted" xml:space="preserve">
+    <value>No se admiten archivos comprimidos cifrados</value>
+  </data>
+  <data name="SingerSetup.Installing" xml:space="preserve">
+    <value>Preparando la instalación...</value>
+  </data>
+  <data name="SingerSetup.InstallComplete" xml:space="preserve">
+    <value>Instalación completada</value>
+  </data>
+  <data name="SingerSetup.InstallFailed" xml:space="preserve">
+    <value>Error de instalación: {0}</value>
+  </data>
+  <data name="SingerSetup.StepFormat" xml:space="preserve">
+    <value>Paso {0} / {1}</value>
+  </data>
+  <data name="Splash.DocManager" xml:space="preserve">
+    <value>Inicializando el administrador de documentos</value>
+  </data>
+  <data name="Splash.Phonemizer" xml:space="preserve">
+    <value>Cargando complementos de fonemizador</value>
+  </data>
+  <data name="Splash.ToolManager" xml:space="preserve">
+    <value>Inicializando el administrador de herramientas</value>
+  </data>
+  <data name="Splash.SingerManager" xml:space="preserve">
+    <value>Inicializando el administrador de cantantes</value>
+  </data>
+  <data name="Splash.AudioBackend" xml:space="preserve">
+    <value>Inicializando el motor de audio</value>
+  </data>
+  <data name="Splash.Localization" xml:space="preserve">
+    <value>Inicializando la localización</value>
+  </data>
+  <data name="Splash.Complete" xml:space="preserve">
+    <value>Inicialización completada</value>
+  </data>
+  <data name="SingerManagement.VogenNotImplemented" xml:space="preserve">
+    <value>El asistente de configuración de cantantes Vogen aún no está implementado; instálalo manualmente</value>
+  </data>
+  <data name="ProjectEdit.BpmRange" xml:space="preserve">
+    <value>El BPM debe ser un valor entre 10 y 1000</value>
+  </data>
+  <data name="PianoRoll.PortraitLoadFailed" xml:space="preserve">
+    <value>No se pudo cargar el retrato</value>
+  </data>
+  <data name="Editor.Action.Merge" xml:space="preserve">
+    <value>Combinar</value>
+  </data>
+  <data name="SetupWizard.Title" xml:space="preserve">
+    <value>Asistente de configuración</value>
+  </data>
+  <data name="SetupWizard.Step0.Title" xml:space="preserve">
+    <value>Bienvenido</value>
+  </data>
+  <data name="SetupWizard.Step0.Desc" xml:space="preserve">
+    <value>Formatrix X Studio (FX) es un editor multiplataforma de síntesis de canto compatible con UTAU, DiffSinger, Vogen y más. Dedica un minuto a la configuración básica para empezar a crear.</value>
+  </data>
+  <data name="SetupWizard.Step0.Skip" xml:space="preserve">
+    <value>Omitir configuración</value>
+  </data>
+  <data name="SetupWizard.Step1.Title" xml:space="preserve">
+    <value>Permiso de almacenamiento</value>
+  </data>
+  <data name="SetupWizard.Step1.Desc" xml:space="preserve">
+    <value>Los siguientes permisos ayudan a que la aplicación funcione correctamente. Puedes usar funciones limitadas sin concederlos.</value>
+  </data>
+  <data name="SetupWizard.Step1.Card.Storage" xml:space="preserve">
+    <value>Almacenamiento de archivos</value>
+  </data>
+  <data name="SetupWizard.Step1.Card.Storage.Desc" xml:space="preserve">
+    <value>Se usa para leer las bibliotecas de cantantes y para abrir/guardar archivos de proyecto.</value>
+  </data>
+  <data name="SetupWizard.Step1.Grant" xml:space="preserve">
+    <value>Conceder</value>
+  </data>
+  <data name="SetupWizard.Step1.PermissionGranted" xml:space="preserve">
+    <value>Concedido</value>
+  </data>
+  <data name="SetupWizard.Step1.DesktopReady" xml:space="preserve">
+    <value>Tu plataforma no requiere permisos adicionales. El acceso a archivos está listo.</value>
+  </data>
+  <data name="SetupWizard.Step2.Title" xml:space="preserve">
+    <value>Ruta de almacenamiento de cantantes</value>
+  </data>
+  <data name="SetupWizard.Step2.Desc" xml:space="preserve">
+    <value>Elige cómo guardar tu biblioteca de cantantes. Puedes cambiarlo en cualquier momento en Ajustes.</value>
+  </data>
+  <data name="SetupWizard.Step2.Builtin" xml:space="preserve">
+    <value>Integrado</value>
+  </data>
+  <data name="SetupWizard.Step2.Builtin.Desc" xml:space="preserve">
+    <value>Usa el directorio de cantantes predeterminado incluido con la aplicación. No requiere configuración adicional.</value>
+  </data>
+  <data name="SetupWizard.Step2.External" xml:space="preserve">
+    <value>Carpeta externa</value>
+  </data>
+  <data name="SetupWizard.Step2.External.Desc" xml:space="preserve">
+    <value>Elige una carpeta personalizada para guardar y leer cantantes. Ideal si ya tienes bancos de voz UTAU.</value>
+  </data>
+  <data name="SetupWizard.Step2.Selected" xml:space="preserve">
+    <value>Seleccionada</value>
+  </data>
+  <data name="SetupWizard.Step2.SelectFolder" xml:space="preserve">
+    <value>Seleccionar carpeta</value>
+  </data>
+  <data name="SetupWizard.Step3.Title" xml:space="preserve">
+    <value>Configuración completada</value>
+  </data>
+  <data name="SetupWizard.Step3.Desc" xml:space="preserve">
+    <value>¡Todo listo para usar Formatrix X Studio (FX)!</value>
+  </data>
+  <data name="SetupWizard.Finish" xml:space="preserve">
+    <value>Finalizar</value>
+  </data>
+  <data name="BatchEdit.Title" xml:space="preserve">
+    <value>Edición por lotes</value>
+  </data>
+  <data name="BatchEdit.Tab.Lyrics" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="BatchEdit.Tab.Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="BatchEdit.Tab.Reset" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="BatchEdit.Scope.Selected" xml:space="preserve">
+    <value>{0} notas seleccionadas</value>
+  </data>
+  <data name="BatchEdit.Scope.Part" xml:space="preserve">
+    <value>Las {0} notas de la parte actual</value>
+  </data>
+  <data name="BatchEdit.Run" xml:space="preserve">
+    <value>Ejecutar</value>
+  </data>
+  <data name="BatchEdit.Pin" xml:space="preserve">
+    <value>Fijar</value>
+  </data>
+  <data name="BatchEdit.Unpin" xml:space="preserve">
+    <value>Desfijar</value>
+  </data>
+  <data name="BatchEdit.Pinned" xml:space="preserve">
+    <value>Fijado</value>
+  </data>
+  <data name="BatchEdit.Parameter.Lyric" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="BatchEdit.Parameter.Semitones" xml:space="preserve">
+    <value>Semitonos</value>
+  </data>
+  <data name="BatchEdit.Parameter.Ticks" xml:space="preserve">
+    <value>Ticks</value>
+  </data>
+  <data name="BatchEdit.Parameter.Ratio" xml:space="preserve">
+    <value>Proporción (0–1)</value>
+  </data>
+  <data name="BatchEdit.Parameter.Cents" xml:space="preserve">
+    <value>Cents máximos</value>
+  </data>
+  <data name="BatchEdit.Validation.Required" xml:space="preserve">
+    <value>Introduce un valor.</value>
+  </data>
+  <data name="BatchEdit.Validation.Number" xml:space="preserve">
+    <value>Introduce un número válido dentro del rango permitido.</value>
+  </data>
+  <data name="BatchEdit.Validation.RendererUnsupported" xml:space="preserve">
+    <value>El renderizador actual no admite «{0}».</value>
+  </data>
+  <data name="BatchEdit.Status.Running" xml:space="preserve">
+    <value>Ejecutando {0}…</value>
+  </data>
+  <data name="BatchEdit.Status.Progress" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="BatchEdit.Action.RomajiToHiragana" xml:space="preserve">
+    <value>Romaji a hiragana</value>
+  </data>
+  <data name="BatchEdit.Action.HiraganaToRomaji" xml:space="preserve">
+    <value>Hiragana a romaji</value>
+  </data>
+  <data name="BatchEdit.Action.JapaneseVcvToCv" xml:space="preserve">
+    <value>VCV japonés a CV</value>
+  </data>
+  <data name="BatchEdit.Action.RemoveToneSuffix" xml:space="preserve">
+    <value>Quitar sufijo de tono</value>
+  </data>
+  <data name="BatchEdit.Action.RemoveLetterSuffix" xml:space="preserve">
+    <value>Quitar sufijo de letra</value>
+  </data>
+  <data name="BatchEdit.Action.MoveSuffixToVoiceColor" xml:space="preserve">
+    <value>Mover sufijo a color de voz</value>
+  </data>
+  <data name="BatchEdit.Action.RemovePhoneticHint" xml:space="preserve">
+    <value>Quitar pista fonética</value>
+  </data>
+  <data name="BatchEdit.Action.DashToPlus" xml:space="preserve">
+    <value>Convertir guion en más</value>
+  </data>
+  <data name="BatchEdit.Action.DashToPlusTilde" xml:space="preserve">
+    <value>Convertir guion en más-tilde</value>
+  </data>
+  <data name="BatchEdit.Action.InsertSlur" xml:space="preserve">
+    <value>Insertar ligadura</value>
+  </data>
+  <data name="BatchEdit.Action.AddTailNote" xml:space="preserve">
+    <value>Añadir nota final</value>
+  </data>
+  <data name="BatchEdit.Action.RemoveTailNote" xml:space="preserve">
+    <value>Quitar nota final</value>
+  </data>
+  <data name="BatchEdit.Action.AddBreathNote" xml:space="preserve">
+    <value>Añadir nota de respiración</value>
+  </data>
+  <data name="BatchEdit.Action.Transpose" xml:space="preserve">
+    <value>Transponer</value>
+  </data>
+  <data name="BatchEdit.Action.Quantize" xml:space="preserve">
+    <value>Cuantizar notas</value>
+  </data>
+  <data name="BatchEdit.Action.AutoLegato" xml:space="preserve">
+    <value>Legato automático</value>
+  </data>
+  <data name="BatchEdit.Action.FixOverlap" xml:space="preserve">
+    <value>Corregir notas superpuestas</value>
+  </data>
+  <data name="BatchEdit.Action.CommonNoteCopy" xml:space="preserve">
+    <value>Copiar como CommonNote</value>
+  </data>
+  <data name="BatchEdit.Action.CommonNotePaste" xml:space="preserve">
+    <value>Pegar CommonNote</value>
+  </data>
+  <data name="BatchEdit.Action.HanziToPinyin" xml:space="preserve">
+    <value>Hanzi a pinyin</value>
+  </data>
+  <data name="BatchEdit.Action.LengthenCrossfade" xml:space="preserve">
+    <value>Alargar fundido cruzado</value>
+  </data>
+  <data name="BatchEdit.Action.RandomizeTiming" xml:space="preserve">
+    <value>Aleatorizar temporización</value>
+  </data>
+  <data name="BatchEdit.Action.RandomizePhonemeOffset" xml:space="preserve">
+    <value>Aleatorizar desplazamiento de fonemas</value>
+  </data>
+  <data name="BatchEdit.Action.RandomizeTuning" xml:space="preserve">
+    <value>Aleatorizar afinación</value>
+  </data>
+  <data name="BatchEdit.Action.LoadRenderedPitch" xml:space="preserve">
+    <value>Cargar tono renderizado</value>
+  </data>
+  <data name="BatchEdit.Action.BakePitch" xml:space="preserve">
+    <value>Consolidar tono</value>
+  </data>
+  <data name="BatchEdit.Action.RefreshRealCurves" xml:space="preserve">
+    <value>Actualizar curvas renderizadas</value>
+  </data>
+  <data name="BatchEdit.Action.ResetPitchBends" xml:space="preserve">
+    <value>Restablecer inflexiones de tono</value>
+  </data>
+  <data name="BatchEdit.Action.ResetExpressions" xml:space="preserve">
+    <value>Restablecer expresiones</value>
+  </data>
+  <data name="BatchEdit.Action.ClearVibratos" xml:space="preserve">
+    <value>Borrar vibratos</value>
+  </data>
+  <data name="BatchEdit.Action.ResetVibratos" xml:space="preserve">
+    <value>Restablecer vibratos</value>
+  </data>
+  <data name="BatchEdit.Action.ClearTimings" xml:space="preserve">
+    <value>Borrar temporización de fonemas</value>
+  </data>
+  <data name="BatchEdit.Action.ResetAliases" xml:space="preserve">
+    <value>Restablecer alias de fonemas</value>
+  </data>
+  <data name="BatchEdit.Action.ResetAll" xml:space="preserve">
+    <value>Restablecer todos los datos de las notas</value>
+  </data>
+  <data name="BatchEdit.Validation.SelectionUnavailable" xml:space="preserve">
+    <value>Las notas seleccionadas ya no están en la parte actual.</value>
+  </data>
+  <data name="Settings.Render.PerformanceMonitor" xml:space="preserve">
+    <value>Monitor de rendimiento</value>
+  </data>
+  <data name="Settings.Render.PerformanceMonitor.Desc" xml:space="preserve">
+    <value>Muestra el uso de recursos en tiempo real en la esquina superior derecha.</value>
+  </data>
+  <data name="PerformanceMonitor.AppMemory" xml:space="preserve"><value>RAM de la app</value></data>
+  <data name="PerformanceMonitor.ManagedHeap" xml:space="preserve"><value>Montón administrado</value></data>
+  <data name="PerformanceMonitor.SystemMemory" xml:space="preserve"><value>Memoria</value></data>
+  <data name="PerformanceMonitor.Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="PerformanceMonitor.AppShort" xml:space="preserve"><value>App</value></data>
+  <data name="PerformanceMonitor.SystemShort" xml:space="preserve"><value>Sistema</value></data>
+  <data name="PerformanceMonitor.Fps" xml:space="preserve"><value>FPS</value></data>
+  <data name="PhonemePanel.EditMode.Switch" xml:space="preserve">
+    <value>Cambiar el modo de edición de fonemas y parámetros</value>
+  </data>
+  <data name="PhonemePanel.Mode.Simple" xml:space="preserve">
+    <value>Fonema simple</value>
+  </data>
+  <data name="PhonemePanel.Mode.Advanced" xml:space="preserve">
+    <value>Fonema avanzado</value>
+  </data>
+  <data name="PhonemePanel.Mode.Draw" xml:space="preserve">
+    <value>Dibujar parámetro</value>
+  </data>
+  <data name="PhonemePanel.Mode.Erase" xml:space="preserve">
+    <value>Borrar parámetro</value>
+  </data>
+  <data name="PhonemePanel.Toast.Simple" xml:space="preserve">
+    <value>Modo de fonema simple</value>
+  </data>
+  <data name="PhonemePanel.Toast.Advanced" xml:space="preserve">
+    <value>Modo de fonema avanzado</value>
+  </data>
+  <data name="PhonemePanel.Toast.Draw" xml:space="preserve">
+    <value>Modo de dibujo de parámetros</value>
+  </data>
+  <data name="PhonemePanel.Toast.Erase" xml:space="preserve">
+    <value>Modo de borrado de parámetros</value>
+  </data>
+  <data name="PhonemePanel.Param.Primary" xml:space="preserve">
+    <value>Parámetro principal</value>
+  </data>
+  <data name="PhonemePanel.Param.Secondary" xml:space="preserve">
+    <value>Parámetro de fondo</value>
+  </data>
+  <data name="PhonemePanel.Param.Swap" xml:space="preserve">
+    <value>Intercambiar parámetro principal y de fondo</value>
+  </data>
+  <data name="PhonemePanel.Param.None" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="PhonemePanel.Split.Tooltip" xml:space="preserve">
+    <value>Arrastra para cambiar el tamaño del panel de fonemas/parámetros</value>
+  </data>
+  <data name="PhonemeEdit.Title" xml:space="preserve">
+    <value>Editar alias de fonema</value>
+  </data>
+  <data name="PhonemeEdit.Watermark" xml:space="preserve">
+    <value>Alias predeterminado (déjalo vacío para automático)</value>
+  </data>
+  <data name="PhonemeEdit.Reset" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="PhonemeEdit.Info" xml:space="preserve">
+    <value>Nota: {0} | Fonema n.º {1}</value>
+  </data>
+  <data name="PhonemeEdit.ViewError" xml:space="preserve">
+    <value>Ver error</value>
+  </data>
+  <data name="PhonemeEdit.UnknownError" xml:space="preserve">
+    <value>Este fonema tiene un error, pero no hay una causa detallada disponible. Revisa la letra, el fonemizador y la configuración del banco de voz.</value>
+  </data>
+  <data name="PhonemePanel.Reset.ReleaseHint" xml:space="preserve">
+    <value>Suelta para restablecer el parámetro</value>
+  </data>
+  <data name="ErrorDialog.CopySucceeded" xml:space="preserve">
+    <value>Información del error copiada</value>
+  </data>
+  <data name="ErrorDialog.CopyFailed" xml:space="preserve">
+    <value>No se pudo copiar la información del error</value>
+  </data>
+  <data name="BulkLyricEdit.Title" xml:space="preserve">
+    <value>Editar letra por lotes</value>
+  </data>
+  <data name="BulkLyricEdit.Watermark" xml:space="preserve">
+    <value>Escribe la letra; usa comillas para mantener juntos los espacios o grupos de caracteres</value>
+  </data>
+  <data name="BulkLyricEdit.SelectedOnly" xml:space="preserve">
+    <value>Aplicar solo a las notas seleccionadas</value>
+  </data>
+  <data name="ImportTracks.FilesSelected" xml:space="preserve"><value>{0} archivos seleccionados</value></data>
+  <data name="ImportTracks.ImportCount" xml:space="preserve"><value>Importar {0} pistas</value></data>
+  <data name="ImportTracks.SourceSummary" xml:space="preserve"><value>{0} pistas</value></data>
+  <data name="ImportTracks.TrackSummary" xml:space="preserve"><value>{0} partes vocales · {1} partes de audio</value></data>
+  <data name="ImportTracks.MissingSinger" xml:space="preserve"><value>Cantante ausente o sin asignar: {0}</value></data>
+  <data name="ImportTracks.Unassigned" xml:space="preserve"><value>Sin asignar</value></data>
+  <data name="ImportTracks.MissingAudio" xml:space="preserve"><value>Audio ausente: {0}</value></data>
+  <data name="ImportTracks.ColorMismatch" xml:space="preserve"><value>Los colores de voz de origen difieren de los del cantante instalado. Revisa los parámetros de color de voz después de importar.</value></data>
+  <data name="ImportTracks.AppendHint" xml:space="preserve"><value>Se añaden como pistas nuevas en sus posiciones originales sin reemplazar las pistas existentes.</value></data>
+  <data name="ImportTracks.ExpressionsHint" xml:space="preserve"><value>Las definiciones de expresión existentes tienen prioridad; si no, gana el primer archivo seleccionado. Se importarán las definiciones ausentes.</value></data>
+  <data name="ImportTracks.UseSourceTiming" xml:space="preserve"><value>Usar el tempo y los compases de origen (desactivado: conservar la configuración actual)</value></data>
+  <data name="ImportTracks.TimingSource" xml:space="preserve"><value>El tempo y los compases provienen del primer proyecto de la lista con pistas seleccionadas:</value></data>
+  <data name="ImportTracks.TimingSummary" xml:space="preserve"><value>Inicial {0} BPM · {1}/{2}; {3} marcadores de tempo, {4} marcadores de compás</value></data>
+  <data name="ImportTracks.TempoMarker" xml:space="preserve"><value>Posición {0} ticks: {1} BPM</value></data>
+  <data name="ImportTracks.SignatureMarker" xml:space="preserve"><value>Compás {0}: {1}/{2}</value></data>
+  <data name="ImportTracks.ReplaceTimingWarning" xml:space="preserve"><value>Esto reemplaza el tempo y los compases de todo el proyecto, incluidas las pistas existentes.</value></data>
+  <data name="ImportTracks.MarkerDetails" xml:space="preserve"><value>Todos los marcadores</value></data>
+  <data name="ImportTracks.SelectAll" xml:space="preserve"><value>Seleccionar todo</value></data>
+  <data name="ImportTracks.SelectNone" xml:space="preserve"><value>Deseleccionar todo</value></data>
+  <data name="ImportTracks.RemoveFile" xml:space="preserve"><value>Quitar este archivo</value></data>
+  <data name="ImportTracks.Reading" xml:space="preserve"><value>Leyendo archivos de pistas…</value></data>
+  <data name="ImportTracks.Importing" xml:space="preserve"><value>Importando pistas…</value></data>
+  <data name="ImportTracks.Success" xml:space="preserve"><value>Se importaron {0} pistas</value></data>
+  <data name="ImportTracks.ProjectChanged" xml:space="preserve"><value>El proyecto actual cambió. Inicia la importación de nuevo.</value></data>
+  <data name="ImportTracks.HistoryNotice" xml:space="preserve"><value>La importación de pistas no se puede deshacer. Borra el historial de deshacer y rehacer y mueve el cursor de reproducción al inicio del proyecto.</value></data>
+  <data name="VoiceMapping.Title" xml:space="preserve"><value>Asignación de colores de voz</value></data>
+  <data name="VoiceMapping.VocalModesTitle" xml:space="preserve"><value>Asignación de modos vocales importados</value></data>
+  <data name="VoiceMapping.Hint" xml:space="preserve"><value>Asigna los colores de voz originales al cantante actual. Si lo omites, las pistas importadas se quedan como están.</value></data>
+  <data name="VoiceMapping.VocalModesHint" xml:space="preserve"><value>Asigna las curvas de modo vocal importadas a los colores de voz de DiffSinger. Por defecto se omite la conversión; las curvas de destino existentes se conservan.</value></data>
+  <data name="VoiceMapping.Default" xml:space="preserve"><value>Predeterminado</value></data>
+  <data name="VoiceMapping.Apply" xml:space="preserve"><value>Aplicar asignación</value></data>
+  <data name="VoiceMapping.NoNotes" xml:space="preserve"><value>Esta pista no tiene notas ni colores de voz que asignar.</value></data>
+  <data name="VoiceMapping.Undo" xml:space="preserve"><value>Reasignar colores de voz</value></data>
+  <data name="DependencyManager.Sort" xml:space="preserve"><value>Ordenar</value></data>
+  <data name="Settings.Edit.Magnifier" xml:space="preserve"><value>Lupa</value></data>
+  <data name="Settings.Edit.MagnifierFactor" xml:space="preserve"><value>Ampliación</value></data>
+  <data name="Settings.Edit.MagnifierFactor.Desc" xml:space="preserve"><value>Se aplica a la edición de tono y de curvas de parámetros. Los valores menores de 1× muestran un área más amplia; 1× es la escala original.</value></data>
+  <data name="Mixer.Close" xml:space="preserve"><value>Cerrar mezclador</value></data>
+  <data name="Mixer.Compressor" xml:space="preserve"><value>Compresor</value></data>
+  <data name="Mixer.Effects" xml:space="preserve"><value>Efectos</value></data>
+  <data name="Mixer.Empty" xml:space="preserve"><value>Sin pistas</value></data>
+  <data name="Mixer.High" xml:space="preserve"><value>Agudos</value></data>
+  <data name="Mixer.Low" xml:space="preserve"><value>Graves</value></data>
+  <data name="Mixer.MeterPending" xml:space="preserve"><value>Medidor no disponible</value></data>
+  <data name="Mixer.Mid" xml:space="preserve"><value>Medios</value></data>
+  <data name="Mixer.Mute" xml:space="preserve"><value>Silenciar</value></data>
+  <data name="Mixer.Order" xml:space="preserve"><value>Orden fijo: EQ → Compresor → Reverberación</value></data>
+  <data name="Mixer.Preview" xml:space="preserve"><value>Los controles de audio son vistas previas; los nombres y colores actualizan el proyecto</value></data>
+  <data name="Mixer.Ratio" xml:space="preserve"><value>Ratio</value></data>
+  <data name="Mixer.Reverb" xml:space="preserve"><value>Reverberación</value></data>
+  <data name="Mixer.Size" xml:space="preserve"><value>Duración del decaimiento</value></data>
+  <data name="Mixer.Solo" xml:space="preserve"><value>Solo</value></data>
+  <data name="Mixer.Threshold" xml:space="preserve"><value>Umbral</value></data>
+  <data name="Mixer.Title" xml:space="preserve"><value>Mezclador</value></data>
+  <data name="Mixer.Wet" xml:space="preserve"><value>Cantidad de reverberación (multiplicador del preajuste)</value></data>
+  <data name="Mixer.ResetHint" xml:space="preserve"><value>Haz doble clic en un control deslizante para restaurar su valor predeterminado</value></data>
+  <data name="Mixer.ToggleFx" xml:space="preserve"><value>Activar efectos / omitir (iluminado cuando está activado)</value></data>
+  <data name="Mixer.FxOn" xml:space="preserve"><value>Activado</value></data>
+  <data name="History.Edit" xml:space="preserve"><value>Edición</value></data>
+  <data name="Mixer.MidFrequency" xml:space="preserve"><value>Centro de la banda media (Hz)</value></data>
+  <data name="Mixer.Makeup" xml:space="preserve"><value>Ganancia de compensación (dB)</value></data>
+  <data name="Mixer.Damp" xml:space="preserve"><value>Amortiguación de altas frecuencias</value></data>
+  <data name="Mixer.PreDelay" xml:space="preserve"><value>Pre-retardo (ms)</value></data>
+  <data name="Mixer.EqGraph" xml:space="preserve"><value>EQ de tres bandas · Frecuencia Hz → / Ganancia dB ↑</value></data>
+  <data name="Mixer.EqGraphHint" xml:space="preserve"><value>Arrastra los tiradores para la ganancia; mueve el tirador central en horizontal para la frecuencia.</value></data>
+  <data name="Mixer.CompGraph" xml:space="preserve"><value>Compresor digital · Entrada dB → / Salida dB ↑</value></data>
+  <data name="Mixer.CompGraphHint" xml:space="preserve"><value>Mueve el tirador izquierdo en horizontal para el umbral y el derecho en vertical para la ratio. La curva estática incluye la ganancia de compensación.</value></data>
+  <data name="Mixer.ReverbGraph" xml:space="preserve"><value>Freeverb · Tiempo s → / Pico húmedo dB ↑</value></data>
+  <data name="Mixer.ReverbGraphHint" xml:space="preserve"><value>Vista previa del decaimiento del impulso izquierdo/derecho (4 s), solo señal húmeda. No es audio en vivo; las colas largas pueden salirse de la ventana.</value></data>
+  <data name="Mixer.Preset" xml:space="preserve"><value>Preajuste de efectos</value></data>
+  <data name="Mixer.ApplyPresetUndo" xml:space="preserve"><value>Aplicar preajuste de efectos</value></data>
+  <data name="Mixer.PresetLibrary" xml:space="preserve"><value>Preajustes de cadena de efectos</value></data>
+  <data name="Mixer.DefaultPreset" xml:space="preserve"><value>Aplicar cadena predeterminada</value></data>
+  <data name="Mixer.PresetName" xml:space="preserve"><value>Nombre del preajuste</value></data>
+  <data name="Mixer.SavePreset" xml:space="preserve"><value>Guardar (reemplaza el del mismo nombre)</value></data>
+  <data name="Mixer.PresetNameRequired" xml:space="preserve"><value>Introduce un nombre de preajuste</value></data>
+  <data name="Mixer.PresetSaved" xml:space="preserve"><value>Preajuste guardado: {0}</value></data>
+  <data name="Mixer.Preset.off" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="Mixer.Preset.vocal_air" xml:space="preserve"><value>Aire vocal</value></data>
+  <data name="Mixer.Preset.warm" xml:space="preserve"><value>Cálido</value></data>
+  <data name="Mixer.Preset.demud" xml:space="preserve"><value>Reducir turbidez</value></data>
+  <data name="Mixer.Preset.telephone" xml:space="preserve"><value>Teléfono</value></data>
+  <data name="Mixer.Preset.gentle" xml:space="preserve"><value>Suave</value></data>
+  <data name="Mixer.Preset.pop" xml:space="preserve"><value>Voz pop</value></data>
+  <data name="Mixer.Preset.limit" xml:space="preserve"><value>Compresión fuerte (10:1)</value></data>
+  <data name="Mixer.Preset.small_room" xml:space="preserve"><value>Sala pequeña</value></data>
+  <data name="Mixer.Preset.vocal_plate" xml:space="preserve"><value>Estilo plate vocal</value></data>
+  <data name="Mixer.Preset.hall" xml:space="preserve"><value>Sala de conciertos</value></data>
+  <data name="Mixer.Preset.ambient" xml:space="preserve"><value>Ambiental</value></data>
+  <data name="Mixer.ChoosePreset" xml:space="preserve"><value>Selecciona para aplicar</value></data>
+  <data name="Mixer.UpdatePreset" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Mixer.AddPreset" xml:space="preserve"><value>Añadir</value></data>
+  <data name="Mixer.LoadPreset" xml:space="preserve"><value>Cargar preajuste</value></data>
+  <data name="Mixer.PresetDefault" xml:space="preserve"><value>Predeterminado</value></data>
+  <data name="Mixer.NewPresetTitle" xml:space="preserve"><value>Nuevo preajuste de cadena de efectos</value></data>
+  <data name="Mixer.NewPresetHint" xml:space="preserve"><value>Guarda el EQ, la compresión y la reverberación de esta pista como preajuste de usuario.</value></data>
+  <data name="Mixer.PresetNameExists" xml:space="preserve"><value>Ese nombre ya existe. Usa Actualizar para reemplazarlo.</value></data>
+  <data name="Mixer.Axis.Frequency" xml:space="preserve"><value>Frecuencia (Hz)</value></data>
+  <data name="Mixer.Axis.Gain" xml:space="preserve"><value>Ganancia (dB)</value></data>
+  <data name="Mixer.Axis.Input" xml:space="preserve"><value>Entrada (dB)</value></data>
+  <data name="Mixer.Axis.Output" xml:space="preserve"><value>Salida (dB)</value></data>
+  <data name="Mixer.Axis.Time" xml:space="preserve"><value>Tiempo (s)</value></data>
+  <data name="Mixer.Axis.WetPeak" xml:space="preserve"><value>Pico húmedo (dB)</value></data>
+  <data name="PerformanceMonitor.AudioLatency" xml:space="preserve"><value>Latencia de la cola de audio</value></data>
+  <data name="Expressions.Title" xml:space="preserve"><value>Expresiones</value></data>
+  <data name="Expressions.Project" xml:space="preserve"><value>Expresiones del proyecto</value></data>
+  <data name="Expressions.Track" xml:space="preserve"><value>Expresiones de la pista (reemplazo)</value></data>
+  <data name="Expressions.Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Expressions.Abbr" xml:space="preserve"><value>Abreviatura</value></data>
+  <data name="Expressions.Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Expressions.Numerical" xml:space="preserve"><value>Numérica</value></data>
+  <data name="Expressions.Options" xml:space="preserve"><value>Opciones</value></data>
+  <data name="Expressions.Curve" xml:space="preserve"><value>Curva</value></data>
+  <data name="Expressions.MaskedCurve" xml:space="preserve"><value>Curva enmascarada</value></data>
+  <data name="Expressions.IsFlag" xml:space="preserve"><value>Es flag del resampler</value></data>
+  <data name="Expressions.Flag" xml:space="preserve"><value>Flag del resampler</value></data>
+  <data name="Expressions.Min" xml:space="preserve"><value>Mín.</value></data>
+  <data name="Expressions.Max" xml:space="preserve"><value>Máx.</value></data>
+  <data name="Expressions.Default" xml:space="preserve"><value>Predeterminado</value></data>
+  <data name="Expressions.SystemDefault" xml:space="preserve"><value>Predeterminado del sistema</value></data>
+  <data name="Expressions.ProjectDefault" xml:space="preserve"><value>Predeterminado del proyecto</value></data>
+  <data name="Expressions.TrackDefault" xml:space="preserve"><value>Predeterminado de la pista</value></data>
+  <data name="Expressions.SkipOutput" xml:space="preserve"><value>Omitir la salida del flag cuando el valor es el predeterminado del sistema</value></data>
+  <data name="Expressions.OptionValues" xml:space="preserve"><value>Valores de las opciones</value></data>
+  <data name="Expressions.CommaHint" xml:space="preserve"><value>Separe los valores con «,»</value></data>
+  <data name="Expressions.Apply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="Expressions.Error.Name" xml:space="preserve"><value>Debe indicar un nombre</value></data>
+  <data name="Expressions.Error.Abbr" xml:space="preserve"><value>Debe indicar una abreviatura</value></data>
+  <data name="Expressions.Error.AbbrLength" xml:space="preserve"><value>La abreviatura debe tener entre 1 y 4 caracteres</value></data>
+  <data name="Expressions.Error.Range" xml:space="preserve"><value>El mínimo debe ser menor que el máximo</value></data>
+  <data name="Expressions.Error.Default" xml:space="preserve"><value>El valor predeterminado debe estar entre el mínimo y el máximo</value></data>
+  <data name="Expressions.Error.CustomDefault" xml:space="preserve"><value>El valor predeterminado del proyecto o de la pista debe estar entre el mínimo y el máximo</value></data>
+  <data name="Expressions.Error.DuplicateAbbr" xml:space="preserve"><value>Las abreviaturas deben ser únicas</value></data>
+  <data name="Expressions.Error.DuplicateFlag" xml:space="preserve"><value>Los flags deben ser únicos</value></data>
+  <data name="Expressions.Add" xml:space="preserve"><value>Añadir</value></data>
+  <data name="Expressions.Remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Expressions.Suggestions" xml:space="preserve"><value>Sugerencias</value></data>
+  <data name="Expressions.ProjectScope" xml:space="preserve"><value>Proyecto</value></data>
+  <data name="Expressions.TrackScope" xml:space="preserve"><value>Pista</value></data>
+  <data name="Expressions.RendererUnsupported" xml:space="preserve">
+    <value>El renderizador actual no admite estas expresiones.</value>
+  </data>
+  <data name="NoteExtraction.Title" xml:space="preserve"><value>Extraer notas</value></data>
+<data name="NoteExtraction.Running" xml:space="preserve"><value>Extrayendo notas…</value></data>
+  <data name="NoteExtraction.Empty" xml:space="preserve"><value>No se detectaron notas.</value></data>
+  <data name="NoteExtraction.Unsupported" xml:space="preserve"><value>La extracción de notas no es compatible con esta plataforma.</value></data>
+  <data name="NoteExtraction.MissingOnnx" xml:space="preserve"><value>Instale primero el paquete de modelo GAME ONNX (game) en la gestión de dependencias.</value></data>
+  <data name="NoteExtraction.MissingGgml" xml:space="preserve"><value>Instale el paquete de modelo GAME GGML (game-ggml-medium) que contenga exactamente un modelo GGUF.</value></data>
+  <data name="NoteExtraction.MissingNative" xml:space="preserve"><value>Esta compilación de la aplicación no incluye un runtime GAME GGML compatible. Use una compilación con GGML habilitado o seleccione ONNX.</value></data>
+  <data name="NoteExtraction.BackendStatus" xml:space="preserve"><value>{0} · {1}: {2}</value></data>
+  <data name="NoteExtraction.NotInstalled" xml:space="preserve"><value>Falta o está incompleto</value></data>
+  <data name="NoteExtraction.LanguageUnavailable" xml:space="preserve"><value>Idioma no admitido</value></data>
+  <data name="NoteExtraction.RmvpeInstalled" xml:space="preserve"><value>rmvpe: instalado</value></data>
+  <data name="NoteExtraction.RmvpeMissing" xml:space="preserve"><value>Instale la dependencia rmvpe para extraer el tono</value></data>
+  <data name="NoteExtraction.ExtractPitch" xml:space="preserve"><value>Extraer curva de tono con RMVPE</value></data>
+  <data name="NoteExtraction.Universal" xml:space="preserve"><value>Universal</value></data>
+  <data name="NoteExtraction.Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="NoteExtraction.SamplingSteps" xml:space="preserve"><value>Pasos de muestreo</value></data>
+  <data name="NoteExtraction.BoundaryThreshold" xml:space="preserve"><value>Umbral de límite de nota</value></data>
+  <data name="NoteExtraction.BoundaryRadius" xml:space="preserve"><value>Radio de límite (fotogramas)</value></data>
+  <data name="NoteExtraction.ScoreThreshold" xml:space="preserve"><value>Umbral de confianza de nota</value></data>
+  <data name="NoteExtraction.BatchSize" xml:space="preserve"><value>Clips por lote</value></data>
+  <data name="NoteExtraction.BatchDuration" xml:space="preserve"><value>Duración máxima del lote con relleno (s)</value></data>
+  <data name="NoteExtraction.BatchHint" xml:space="preserve"><value>Solo ONNX: la duración incluye el relleno hasta el clip más largo. Con 1 clip se procesa individualmente; con 0 s se elimina el límite de duración.</value></data>
+  <data name="NoteExtraction.RunOnnx" xml:space="preserve"><value>Extraer con ONNX</value></data>
+  <data name="NoteExtraction.RunGgml" xml:space="preserve"><value>Extraer con GGML</value></data>
+  <data name="NoteExtraction.ExtractingPitch" xml:space="preserve"><value>Extrayendo curva de tono…</value></data>
+  <data name="NoteExtraction.InvalidSettings" xml:space="preserve"><value>Introduzca valores válidos; el radio y el número de clips deben ser enteros.</value></data>
+  <data name="NoteProperties.Summary" xml:space="preserve"><value>{0} notas seleccionadas</value></data>
+  <data name="NoteProperties.Hint" xml:space="preserve"><value>Solo se aplican los campos editados. Los campos vacíos indican valores mixtos.</value></data>
+  <data name="NoteProperties.Mixed" xml:space="preserve"><value>Valores mixtos</value></data>
+  <data name="NoteProperties.Choose" xml:space="preserve"><value>Elija un valor</value></data>
+  <data name="NoteProperties.Reset" xml:space="preserve"><value>Restablecer la expresión al valor predeterminado</value></data>
+  <data name="NoteProperties.Basic" xml:space="preserve"><value>Básico</value></data>
+  <data name="NoteProperties.Lyric" xml:space="preserve"><value>Letra</value></data>
+  <data name="NoteProperties.Tone" xml:space="preserve"><value>Tono</value></data>
+  <data name="NoteProperties.Tuning" xml:space="preserve"><value>Afinación fina (cents)</value></data>
+  <data name="NoteProperties.Phonemizer" xml:space="preserve"><value>Fonemizador</value></data>
+  <data name="NoteProperties.TrackDefault" xml:space="preserve"><value>Usar el fonemizador de la pista</value></data>
+  <data name="NoteProperties.Portamento" xml:space="preserve"><value>Portamento</value></data>
+  <data name="NoteProperties.PortamentoLength" xml:space="preserve"><value>Duración (ms)</value></data>
+  <data name="NoteProperties.PortamentoStart" xml:space="preserve"><value>Inicio (ms)</value></data>
+  <data name="NoteProperties.Shape" xml:space="preserve"><value>Forma de la curva</value></data>
+  <data name="NoteProperties.EaseInOut" xml:space="preserve"><value>Suavizado entrada/salida</value></data>
+  <data name="NoteProperties.Linear" xml:space="preserve"><value>Lineal</value></data>
+  <data name="NoteProperties.EaseIn" xml:space="preserve"><value>Suavizado de entrada</value></data>
+  <data name="NoteProperties.EaseOut" xml:space="preserve"><value>Suavizado de salida</value></data>
+  <data name="NoteProperties.Smooth" xml:space="preserve"><value>Suave</value></data>
+  <data name="NoteProperties.Preset" xml:space="preserve"><value>Preajuste</value></data>
+  <data name="NoteProperties.Vibrato" xml:space="preserve"><value>Vibrato</value></data>
+  <data name="NoteProperties.VibratoLength" xml:space="preserve"><value>Duración (%) · 0 = desactivado</value></data>
+  <data name="NoteProperties.Period" xml:space="preserve"><value>Periodo (ms)</value></data>
+  <data name="NoteProperties.Depth" xml:space="preserve"><value>Profundidad (cents)</value></data>
+  <data name="NoteProperties.FadeIn" xml:space="preserve"><value>Entrada gradual (%)</value></data>
+  <data name="NoteProperties.FadeOut" xml:space="preserve"><value>Salida gradual (%)</value></data>
+  <data name="NoteProperties.Shift" xml:space="preserve"><value>Desfase de fase (%)</value></data>
+  <data name="NoteProperties.Drift" xml:space="preserve"><value>Deriva (%)</value></data>
+  <data name="NoteProperties.VolumeLink" xml:space="preserve"><value>Vínculo de volumen (%)</value></data>
+  <data name="NoteProperties.Expressions" xml:space="preserve"><value>Expresiones</value></data>
+  <data name="NoteProperties.Stale" xml:space="preserve"><value>La parte o las notas editadas ya no están disponibles. Cierre y vuelva a abrir este cuadro de diálogo.</value></data>
+  <data name="NoteProperties.Invalid" xml:space="preserve"><value>Compruebe los rangos de entrada, los valores vacíos y los requisitos de números enteros.</value></data>
+  <data name="NoteProperties.Title" xml:space="preserve"><value>Propiedades de la nota</value></data>
+  <data name="NoteProperties.ToneHint" xml:space="preserve"><value>Use C4 o F#4, un número MIDI, o +2 / -2 para semitonos relativos.</value></data>
+  <data name="NoteProperties.InvalidTone" xml:space="preserve"><value>Introduzca un nombre de nota, un número MIDI o semitonos relativos que resulten en MIDI 0–127.</value></data>
+  <data name="NoteProperties.PhonemizerHint" xml:space="preserve"><value>Las notas de extensión (letras que empiezan por +) usan el fonemizador de la nota anterior.</value></data>
+  <data name="NoteProperties.NoExpressions" xml:space="preserve"><value>Esta pista no tiene expresiones editables que no sean curvas.</value></data>
+  <data name="NoteProperties.VibratoEnabled" xml:space="preserve"><value>Activar vibrato</value></data>
+  <data name="NoteProperties.AutoVibrato" xml:space="preserve"><value>Activar vibrato solo en notas largas</value></data>
+  <data name="NoteProperties.AutoDuration" xml:space="preserve"><value>Duración mínima de la nota (ticks)</value></data>
+  <data name="NoteProperties.AutoHint" xml:space="preserve"><value>Se aplica al cambiar la duración del vibrato o al activarlo. El límite de duración no se aplica a la primera nota seleccionada.</value></data>
+  <data name="NoteProperties.PresetName" xml:space="preserve"><value>Nombre del preajuste</value></data>
+  <data name="NoteProperties.SavePreset" xml:space="preserve"><value>Guardar preajuste</value></data>
+  <data name="NoteProperties.RemovePreset" xml:space="preserve"><value>Eliminar preajuste</value></data>
+  <data name="NoteProperties.PresetHint" xml:space="preserve"><value>Guarda el borrador de la primera nota seleccionada. Los cambios en los preajustes se guardan al seleccionar Aplicar.</value></data>
+  <data name="NoteProperties.PresetNameRequired" xml:space="preserve"><value>Introduzca un nombre para el preajuste.</value></data>
+  <data name="NoteProperties.On" xml:space="preserve"><value>Activado</value></data>
+  <data name="NoteProperties.Off" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="NoteProperties.Tab.Basic" xml:space="preserve"><value>Básico</value></data>
+  <data name="NoteProperties.Tab.Portamento" xml:space="preserve"><value>Glissando</value></data>
+  <data name="NoteProperties.Tab.Vibrato" xml:space="preserve"><value>Vibr.</value></data>
+  <data name="NoteProperties.Tab.Expressions" xml:space="preserve"><value>Expr.</value></data>
+  <data name="EditorMore.SaveAsTemplate" xml:space="preserve"><value>Guardar como plantilla</value></data>
+  <data name="ProjectTemplates.Title" xml:space="preserve"><value>Plantillas de proyecto</value></data>
+  <data name="ProjectTemplates.Empty" xml:space="preserve"><value>Aún no hay plantillas. Guarde una desde Más → Archivo en el editor.</value></data>
+  <data name="ProjectTemplates.Name" xml:space="preserve"><value>Nombre de la plantilla</value></data>
+  <data name="ProjectTemplates.HoldHint" xml:space="preserve"><value>Mantenga pulsado para abrir las plantillas de proyecto</value></data>
+  <data name="Picker.PartRename.Title" xml:space="preserve"><value>Renombrar parte</value></data>
+  <data name="Picker.PartRename.Placeholder" xml:space="preserve"><value>Introduzca el nombre de la parte</value></data>
+  <data name="PartRename.Error.Empty" xml:space="preserve"><value>El nombre de la parte no puede estar vacío</value></data>
+  <data name="ExportLogs.Title" xml:space="preserve"><value>Exportar registros</value></data>
+  <data name="ExportLogs.Refresh" xml:space="preserve"><value>Actualizar lista de registros</value></data>
+  <data name="ExportLogs.Hint" xml:space="preserve"><value>Seleccione registros para ayudar a diagnosticar un problema. El archivo puede contener información del dispositivo y rutas de archivos, así que revíselo antes de compartirlo.</value></data>
+  <data name="ExportLogs.Available" xml:space="preserve"><value>Registros disponibles</value></data>
+  <data name="ExportLogs.SelectNone" xml:space="preserve"><value>Deseleccionar todo</value></data>
+  <data name="ExportLogs.SelectionSummary" xml:space="preserve"><value>{0} de {1} seleccionados</value></data>
+  <data name="ExportLogs.Export" xml:space="preserve"><value>Exportar</value></data>
+  <data name="ExportLogs.Exporting" xml:space="preserve"><value>Exportando…</value></data>
+  <data name="ExportLogs.Loading" xml:space="preserve"><value>Cargando registros…</value></data>
+  <data name="ExportLogs.EmptyTitle" xml:space="preserve"><value>Aún no hay registros</value></data>
+  <data name="ExportLogs.EmptyDescription" xml:space="preserve"><value>Los registros aparecerán aquí cuando la aplicación los cree.</value></data>
+  <data name="ExportLogs.LoadFailed" xml:space="preserve"><value>No se pudo cargar la lista de registros.</value></data>
+  <data name="ExportLogs.Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="ExportLogs.SaveDialogTitle" xml:space="preserve"><value>Elija dónde guardar el archivo de registros</value></data>
+  <data name="ExportLogs.ExportSuccess" xml:space="preserve"><value>Se exportaron {0} archivo(s) de registro</value></data>
+  <data name="ExportLogs.ExportFailed" xml:space="preserve"><value>No se pudieron exportar los registros</value></data>
+  <data name="ExportLogs.IncludeCrashLogs" xml:space="preserve"><value>Incluir registros de fallos de Android</value></data>
+  <data name="ExportLogs.CrashCount" xml:space="preserve"><value>Fallos: {0}</value></data>
+  <data name="Editor.Split.NotesInTheWay" xml:space="preserve">
+    <value>Hay una o más notas que se superponen con el cabezal de reproducción. ¿Desea continuar dividiendo en la posición más cercana posterior al cabezal donde no haya notas?</value>
+  </data>
+  <data name="PianoRoll.Split.NoIntersection" xml:space="preserve">
+    <value>Mueva el cabezal de reproducción dentro de una nota seleccionada para dividirla.</value>
+  </data>
+  <data name="PianoRoll.Split.TooShort" xml:space="preserve">
+    <value>Cada nota resultante debe durar al menos 10 ticks. El punto de división no se ha movido.</value>
+  </data>
+  <data name="Settings.Graphics.Title" xml:space="preserve">
+    <value>Backend gráfico de la interfaz</value>
+  </data>
+  <data name="Settings.Graphics.Auto" xml:space="preserve">
+    <value>Automático (recomendado)</value>
+  </data>
+  <data name="Settings.Graphics.Vulkan" xml:space="preserve">
+    <value>Preferir Vulkan</value>
+  </data>
+  <data name="Settings.Graphics.OpenGLES" xml:space="preserve">
+    <value>Preferir OpenGL ES</value>
+  </data>
+  <data name="Settings.Graphics.Software" xml:space="preserve">
+    <value>Renderizado por software (solución de problemas)</value>
+  </data>
+  <data name="Settings.Graphics.ANGLE" xml:space="preserve">
+    <value>Preferir ANGLE</value>
+  </data>
+  <data name="Settings.Graphics.OpenGL" xml:space="preserve">
+    <value>Preferir OpenGL</value>
+  </data>
+  <data name="Settings.Graphics.GLX" xml:space="preserve">
+    <value>Preferir OpenGL (GLX)</value>
+  </data>
+  <data name="Settings.Graphics.EGL" xml:space="preserve">
+    <value>Preferir EGL</value>
+  </data>
+  <data name="Settings.Graphics.Metal" xml:space="preserve">
+    <value>Preferir Metal</value>
+  </data>
+  <data name="Settings.Graphics.MetalExperimental" xml:space="preserve">
+    <value>Preferir Metal (experimental)</value>
+  </data>
+  <data name="Settings.Graphics.WebGL2" xml:space="preserve">
+    <value>Preferir WebGL 2</value>
+  </data>
+  <data name="Settings.Graphics.WebGL1" xml:space="preserve">
+    <value>Preferir WebGL 1</value>
+  </data>
+  <data name="Settings.Graphics.Custom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="Settings.Graphics.Default" xml:space="preserve">
+    <value>Seleccionado automáticamente por Avalonia</value>
+  </data>
+  <data name="Settings.Graphics.RestartRequired" xml:space="preserve">
+    <value>Los cambios requieren reiniciar la aplicación.</value>
+  </data>
+  <data name="Settings.Graphics.ReloadRequired" xml:space="preserve">
+    <value>Los cambios requieren recargar la página.</value>
+  </data>
+  <data name="Settings.Graphics.RestartPending" xml:space="preserve">
+    <value>Guardado. Reinicie la aplicación para aplicar los cambios.</value>
+  </data>
+  <data name="Settings.Graphics.ReloadPending" xml:space="preserve">
+    <value>Guardado. Recargue la página para aplicar los cambios.</value>
+  </data>
+  <data name="Settings.Graphics.StorageUnavailable" xml:space="preserve">
+    <value>El almacenamiento de ajustes no está disponible. No se puede cambiar el backend gráfico.</value>
+  </data>
+  <data name="Settings.Graphics.SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar. Inténtelo de nuevo.</value>
+  </data>
+  <data name="Settings.Graphics.InvalidConfiguration" xml:space="preserve">
+    <value>Se ignoraron entradas de backend no válidas o duplicadas. Los ajustes guardados no han cambiado.</value>
+  </data>
+  <data name="Splash.Failed" xml:space="preserve">
+    <value>Error de inicialización</value>
+  </data>
+  <data name="FilePicker.InvalidFileName" xml:space="preserve">
+    <value>Introduzca un nombre de archivo válido sin separadores de directorio.</value>
+  </data>
+  <data name="PhonemePanel.Param.ClearValue" xml:space="preserve"><value>Borrar valores dibujados</value></data>
+  <data name="Editor.Split.MaskedGridAdjustment" xml:space="preserve"><value>Parte «{0}»: para conservar las curvas enmascaradas en su cuadrícula de 5 ticks y evitar dividir notas, mueva la división de {1} a {2} ticks desde el inicio de la parte. ¿Continuar?</value></data>
+  <data name="Editor.Split.NoValidPosition" xml:space="preserve"><value>No se puede dividir la parte «{0}» aquí: no hay ninguna posición de división válida antes de su final.</value></data>
+  <data name="Expressions.GraphCalculatedValues" xml:space="preserve"><value>Línea discontinua: valores calculados por el grafo</value></data>
+  <data name="EditorMore.MergeNearbyPhrases" xml:space="preserve">
+    <value>Combinar frases de DiffSinger</value>
+  </data>
+  <data name="EditorMore.MergeNearbyPhrases.Desc" xml:space="preserve">
+    <value>Desactivado de forma predeterminada. Si se activa, las frases situadas alrededor de pausas cortas pueden sintetizarse juntas, lo que puede cambiar el canto. Se aplica a todas las pistas de DiffSinger; al cambiarlo se reconstruyen los grupos de frases.</value>
+  </data>
+  <data name="Mixer.EnableEffect" xml:space="preserve"><value>Activar este efecto</value></data>
+  <data name="Mixer.FxBypassed" xml:space="preserve"><value>Todos los efectos en bypass</value></data>
+  <data name="Mixer.ModuleBypassed" xml:space="preserve"><value>Efecto en bypass</value></data>
+  <data name="ErrorDialog.MissingPackage" xml:space="preserve">
+    <value>Falta el paquete de dependencia: {0}</value>
+  </data>
+  <data name="PianoRoll.PitchTarget.FollowGraph" xml:space="preserve"><value>Destino del tono: seguir el grafo ({0})</value></data>
+  <data name="PianoRoll.PitchTarget.Deviation" xml:space="preserve"><value>Destino del tono: desviación (PITD)</value></data>
+  <data name="PianoRoll.PitchTarget.Override" xml:space="preserve"><value>Destino del tono: reemplazo (PITO)</value></data>
+  <data name="PianoRoll.PitchTarget.Title" xml:space="preserve"><value>Destino del lápiz de tono</value></data>
+  <data name="PianoRoll.PitchTarget.Option.Auto" xml:space="preserve"><value>Seguir el grafo (G)</value></data>
+  <data name="PianoRoll.PitchTarget.Option.Deviation" xml:space="preserve"><value>Desviación (PITD)</value></data>
+  <data name="PianoRoll.PitchTarget.Option.Override" xml:space="preserve"><value>Reemplazo (PITO)</value></data>
+  <data name="Settings.Edit.ShowPitchPenHitArea" xml:space="preserve"><value>Mostrar área del pincel de tono</value></data>
+  <data name="RendererSettings.Title" xml:space="preserve">
+    <value>Ajustes de renderizado de la pista</value>
+  </data>
+  <data name="RendererSettings.Renderer" xml:space="preserve">
+    <value>Renderizador</value>
+  </data>
+  <data name="RendererSettings.Resampler" xml:space="preserve">
+    <value>Resampler</value>
+  </data>
+  <data name="RendererSettings.Wavtool" xml:space="preserve">
+    <value>Wavtool</value>
+  </data>
+  <data name="RendererSettings.Apply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="RendererSettings.Graph.Title" xml:space="preserve">
+    <value>Grafo de expresiones (Graph)</value>
+  </data>
+  <data name="RendererSettings.Graph.Default" xml:space="preserve">
+    <value>Usar el predeterminado del proyecto</value>
+  </data>
+  <data name="RendererSettings.Graph.Unavailable" xml:space="preserve">
+    <value>No disponible: {0}</value>
+  </data>
+  <data name="RendererSettings.Graph.NoEffective" xml:space="preserve">
+    <value>No hay ningún grafo de expresiones activo.</value>
+  </data>
+  <data name="RendererSettings.Graph.DefaultEffective" xml:space="preserve">
+    <value>Predeterminado del proyecto: {0}</value>
+  </data>
+  <data name="RendererSettings.Graph.Effective" xml:space="preserve">
+    <value>Grafo activo: {0}</value>
+  </data>
+  <data name="RendererSettings.Graph.Empty" xml:space="preserve">
+    <value>El proyecto no tiene grafos de expresiones compatibles con este renderizador.</value>
+  </data>
+  <data name="RendererSettings.Graph.Missing" xml:space="preserve">
+    <value>No se encontró el grafo de expresiones «{0}». Elija otra opción.</value>
+  </data>
+  <data name="RendererSettings.Graph.Incompatible" xml:space="preserve">
+    <value>El grafo de expresiones «{0}» no es compatible con este renderizador.</value>
+  </data>
+  <data name="RendererSettings.Graph.Invalid" xml:space="preserve">
+    <value>El grafo de expresiones «{0}» no se puede ejecutar: {1}</value>
+  </data>
+  <data name="RendererSettings.Warning.HifiSampler" xml:space="preserve">
+    <value>Aviso: esta es la implementación integrada de HIFISAMPLER de Formatrix X Studio (FX). Recomendamos cambiar a CLASSIC → hifisampler para usar la implementación oficial.</value>
+  </data>
+  <data name="RendererSettings.Warning.WorldlineR2" xml:space="preserve">
+    <value>Aviso: Worldline-R2 está sin terminar y obsoleto. No se recomienda su uso.</value>
+  </data>
+  <data name="RendererSettings.Error.Renderer" xml:space="preserve">
+    <value>El renderizador actual falta o no es compatible. Seleccione un renderizador compatible.</value>
+  </data>
+  <data name="RendererSettings.Error.Resampler" xml:space="preserve">
+    <value>Seleccione un resampler compatible. Los wavtools externos no admiten el resampler Worldline.</value>
+  </data>
+  <data name="RendererSettings.Error.Wavtool" xml:space="preserve">
+    <value>Seleccione un wavtool.</value>
+  </data>
+  <data name="RendererSettings.Error.NoResamplers" xml:space="preserve">
+    <value>No hay resamplers compatibles. Compruebe las herramientas instaladas en Ajustes.</value>
+  </data>
+  <data name="RendererSettings.Error.NoWavtools" xml:space="preserve">
+    <value>No hay wavtools disponibles. Compruebe las herramientas instaladas en Ajustes.</value>
+  </data>
+  <data name="RendererSettings.Error.Stale" xml:space="preserve">
+    <value>La pista, el cantante o los ajustes han cambiado. Cierre y vuelva a abrir este cuadro de diálogo.</value>
+  </data>
+  <data name="RendererSettings.Error.NoSinger" xml:space="preserve">
+    <value>Seleccione primero un cantante para esta pista.</value>
+  </data>
+  <data name="RendererSettings.Error.MissingSinger" xml:space="preserve">
+    <value>Falta el cantante. Seleccione un cantante disponible.</value>
+  </data>
+  <data name="Options.PluginManager" xml:space="preserve">
+    <value>Gestor de plugins</value>
+  </data>
+  <data name="Options.PluginManager.Desc" xml:space="preserve">
+    <value>Instalar y eliminar plugins DLL</value>
+  </data>
+  <data name="PluginManager.Title" xml:space="preserve">
+    <value>Gestor de plugins</value>
+  </data>
+  <data name="PluginManager.Install" xml:space="preserve">
+    <value>Instalar plugin</value>
+  </data>
+  <data name="PluginManager.Empty" xml:space="preserve">
+    <value>No hay plugins DLL instalados. Use el botón «más» para añadir uno.</value>
+  </data>
+  <data name="PluginManager.RefreshFailed" xml:space="preserve">
+    <value>No se pudo leer la lista de plugins: {0}</value>
+  </data>
+  <data name="PluginManager.SelectFile" xml:space="preserve">
+    <value>Seleccionar plugin DLL</value>
+  </data>
+  <data name="PluginManager.TrustTitle" xml:space="preserve">
+    <value>Confiar en el plugin</value>
+  </data>
+  <data name="PluginManager.TrustQuestion" xml:space="preserve">
+    <value>¿Confía en el plugin «{0}»?</value>
+  </data>
+  <data name="PluginManager.TrustMessage" xml:space="preserve">
+    <value>Los plugins tienen los mismos permisos que esta aplicación. Los plugins maliciosos pueden leer o filtrar información personal, modificar o eliminar archivos, o realizar otras acciones dañinas.
+
+Los desarrolladores de Formatrix X Studio (FX) no se responsabilizan del comportamiento de los plugins. Instale únicamente plugins de fuentes de confianza.</value>
+  </data>
+  <data name="PluginManager.Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="PluginManager.Checking" xml:space="preserve">
+    <value>Comprobando el ensamblado administrado…</value>
+  </data>
+  <data name="PluginManager.Copying" xml:space="preserve">
+    <value>Instalando plugin…</value>
+  </data>
+  <data name="PluginManager.Completed" xml:space="preserve">
+    <value>Instalación completada</value>
+  </data>
+  <data name="PluginManager.InvalidAssembly" xml:space="preserve">
+    <value>El archivo seleccionado no es un ensamblado DLL administrado válido.</value>
+  </data>
+  <data name="PluginManager.BuiltinNotAllowed" xml:space="preserve">
+    <value>Los plugins integrados los gestiona la aplicación y no se pueden instalar aquí.</value>
+  </data>
+  <data name="PluginManager.UnsupportedContract" xml:space="preserve"><value>El contrato de plugin {0} no es compatible. Este host acepta {1}–{2}.</value></data>
+  <data name="PluginManager.PackageConflict" xml:space="preserve"><value>El paquete {0} entra en conflicto con {1}.</value></data>
+  <data name="PluginManager.CapabilityConflict" xml:space="preserve"><value>{0} entra en conflicto con el plugin {1}.</value></data>
+  <data name="PluginManager.UpdatePendingDeletion" xml:space="preserve"><value>Cancele la desinstalación programada antes de actualizar este plugin.</value></data>
+  <data name="PluginManager.UpdateAlreadyPending" xml:space="preserve"><value>Reinicie para terminar primero la actualización pendiente del plugin.</value></data>
+  <data name="PluginManager.Downgrade" xml:space="preserve"><value>La versión instalada es {0}. La versión {1} es anterior.</value></data>
+  <data name="PluginManager.InstallChanged" xml:space="preserve"><value>El origen o el plugin instalado ha cambiado. Revise la instalación de nuevo.</value></data>
+  <data name="PluginManager.SamePluginInstalled" xml:space="preserve"><value>Este archivo de plugin ya está instalado.</value></data>
+  <data name="PluginManager.UpdateTitle" xml:space="preserve"><value>Actualizar plugin</value></data>
+  <data name="PluginManager.UpdateQuestion" xml:space="preserve"><value>¿Reemplazar {0} ({1} → {2}) en {3} la próxima vez que se inicie la aplicación?</value></data>
+  <data name="PluginManager.UpdateQueued" xml:space="preserve"><value>Actualización del plugin programada</value></data>
+  <data name="PluginManager.PendingUpdate" xml:space="preserve"><value>Actualización a {0} pendiente de reinicio</value></data>
+  <data name="PluginManager.PendingRestore" xml:space="preserve"><value>Reinicie para restaurar la versión anterior</value></data>
+  <data name="PluginManager.PendingUpdateFailed" xml:space="preserve"><value>No se pudieron actualizar algunos plugins. Compruebe la lista de plugins.</value></data>
+  <data name="PluginManager.AlreadyExists" xml:space="preserve">
+    <value>Ya existe un plugin con este nombre de archivo o está pendiente de eliminación. Elimínelo y reinicie la aplicación antes de instalar.</value>
+  </data>
+  <data name="PluginManager.InstallFailed" xml:space="preserve">
+    <value>Error al instalar el plugin</value>
+  </data>
+  <data name="PluginManager.InstallSucceeded" xml:space="preserve">
+    <value>Plugin instalado</value>
+  </data>
+  <data name="PluginManager.RestartToActivate" xml:space="preserve">
+    <value>El plugin se instaló correctamente. Reinicie la aplicación para que surta efecto.</value>
+  </data>
+  <data name="PluginManager.DeleteTitle" xml:space="preserve">
+    <value>Eliminar plugin</value>
+  </data>
+  <data name="PluginManager.DeleteMessage" xml:space="preserve">
+    <value>¿Marcar «{0}» para eliminarlo?
+
+Este DLL se eliminará antes de cargar los plugins en el próximo inicio. Reinicie la aplicación para quitar por completo sus funciones cargadas.</value>
+  </data>
+  <data name="PluginManager.PendingDeletion" xml:space="preserve">
+    <value>Pendiente de eliminar al reiniciar</value>
+  </data>
+  <data name="PluginManager.DeleteFailed" xml:space="preserve">
+    <value>Error al eliminar el plugin</value>
+  </data>
+  <data name="PluginManager.PendingDeletionFailed" xml:space="preserve">
+    <value>No se pudieron eliminar algunos plugins. Compruebe el gestor de plugins.</value>
+  </data>
+  <data name="PluginManager.LoadFailedTitle" xml:space="preserve">
+    <value>Error al cargar el plugin</value>
+  </data>
+  <data name="PluginManager.LoadFailed" xml:space="preserve">
+    <value>No se pudieron cargar estos plugins DLL o analizar su directorio:
+{0}
+
+Compruebe los detalles del error, los ensamblados necesarios y la compatibilidad con esta versión de la aplicación.</value>
+  </data>
+  <data name="PluginManager.CancelDeletion" xml:space="preserve">
+    <value>Deshacer eliminación</value>
+  </data>
+  <data name="PluginManager.DeletionCancelled" xml:space="preserve">
+    <value>Marca de eliminación quitada</value>
+  </data>
+  <data name="PluginManager.CancelDeletionFailed" xml:space="preserve">
+    <value>No se pudo deshacer la eliminación</value>
+  </data>
+  <data name="Desktop.Workspace" xml:space="preserve"><value>Espacio de trabajo</value></data>
+  <data name="Desktop.Arrangement" xml:space="preserve"><value>Arreglo</value></data>
+  <data name="Desktop.PianoRoll" xml:space="preserve"><value>Piano roll</value></data>
+  <data name="Desktop.TuningMode" xml:space="preserve"><value>Afinación</value></data>
+  <data name="Desktop.ArrangementAndPianoRoll" xml:space="preserve"><value>Arreglo + Piano roll</value></data>
+  <data name="Desktop.ArrangementHint" xml:space="preserve"><value>Clic: seleccionar · Ctrl+clic: alternar selección · Mayús+clic: ampliar selección · Arrastrar en vacío: selección por área · Doble clic: crear / editar · Arrastrar con botón central: desplazar · Ctrl/Cmd + rueda: zoom</value></data>
+  <data name="Desktop.InputHint" xml:space="preserve"><value>Clic: seleccionar · Mayús/Ctrl: ampliar selección · Arrastrar en vacío: selección por área · Doble clic: crear / editar letra · Arrastrar con botón central: desplazar · Ctrl/Cmd + rueda: zoom</value></data>
+  <data name="Desktop.Tools" xml:space="preserve"><value>Herramientas externas</value></data>
+  <data name="Desktop.View" xml:space="preserve"><value>Ver</value></data>
+  <data name="Desktop.Project" xml:space="preserve"><value>Proyecto</value></data>
+  <data name="Desktop.Transport" xml:space="preserve"><value>Transporte</value></data>
+  <data name="Desktop.Help" xml:space="preserve"><value>Ayuda</value></data>
+  <data name="Desktop.CloseProject" xml:space="preserve"><value>Cerrar proyecto</value></data>
+  <data name="Desktop.NoteProperties" xml:space="preserve"><value>Propiedades de la nota</value></data>
+  <data name="Desktop.Inspector" xml:space="preserve"><value>Inspector</value></data>
+  <data name="Desktop.ResetLayout" xml:space="preserve"><value>Restablecer disposición</value></data>
+  <data name="Desktop.DropOneProject" xml:space="preserve"><value>Suelte un solo proyecto a la vez. Los archivos de audio se pueden soltar juntos.</value></data>
+  <data name="Desktop.Templates" xml:space="preserve"><value>Plantillas</value></data>
+  <data name="Desktop.NoTemplates" xml:space="preserve"><value>Las plantillas de proyecto guardadas aparecerán aquí.</value></data>
+  <data name="Desktop.Search" xml:space="preserve"><value>Buscar</value></data>
+  <data name="Desktop.InstallFile" xml:space="preserve"><value>Instalar archivo de herramienta</value></data>
+  <data name="Desktop.InstallFolder" xml:space="preserve"><value>Instalar carpeta de herramienta</value></data>
+  <data name="Desktop.OpenFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="Desktop.Resamplers" xml:space="preserve"><value>Resamplers</value></data>
+  <data name="Desktop.Wavtools" xml:space="preserve"><value>Wavtools</value></data>
+  <data name="Desktop.WinePath" xml:space="preserve"><value>Ejecutable de Wine</value></data>
+  <data name="Desktop.Builtin" xml:space="preserve"><value>Integrado</value></data>
+  <data name="Desktop.Discovered" xml:space="preserve"><value>Detectado</value></data>
+  <data name="Desktop.Unavailable" xml:space="preserve"><value>No disponible en esta plataforma o falta el runtime</value></data>
+  <data name="Desktop.ExperimentalWine" xml:space="preserve"><value>Experimental · requiere Wine</value></data>
+  <data name="Desktop.NativeWavtoolUnavailable" xml:space="preserve"><value>Los wavtools nativos de Unix no están disponibles en el motor actual de scripts por lotes</value></data>
+  <data name="Desktop.ToolChangesQueued" xml:space="preserve"><value>En cola. Cierre el proyecto para aplicar los cambios de herramientas de forma segura.</value></data>
+  <data name="Desktop.ToolsCompatibility" xml:space="preserve"><value>Las herramientas deben coincidir con su sistema operativo y arquitectura de CPU. Instalar un archivo no verifica el renderizado. La instalación de un solo archivo copia su manifiesto YAML y el moreconfig.txt de MoReSampler; use la instalación de carpeta para las dependencias del paquete.</value></data>
+  <data name="Desktop.InvalidToolFolder" xml:space="preserve"><value>Elija una carpeta de herramienta normal fuera del directorio de herramientas administrado. No se admiten carpetas vinculadas.</value></data>
+  <data name="Desktop.InvalidToolFile" xml:space="preserve"><value>Elija un ejecutable o script de herramienta compatible.</value></data>
+  <data name="Desktop.ReplaceTool" xml:space="preserve"><value>¿Reemplazar los archivos de herramienta instalados?</value></data>
+  <data name="Desktop.Replace" xml:space="preserve"><value>Reemplazar</value></data>
+  <data name="Desktop.ToolInUse" xml:space="preserve"><value>El proyecto activo usa esta herramienta y no se puede quitar.</value></data>
+  <data name="Desktop.Track" xml:space="preserve"><value>Pista</value></data>
+  <data name="Desktop.Notes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Desktop.Phoneme" xml:space="preserve"><value>Fonema</value></data>
+  <data name="Desktop.NoNotes" xml:space="preserve"><value>Seleccione notas para editar sus propiedades.</value></data>
+  <data name="Desktop.NoTrack" xml:space="preserve"><value>Añada o seleccione una pista.</value></data>
+  <data name="Desktop.NoPhoneme" xml:space="preserve"><value>Seleccione notas con fonemas generados.</value></data>
+  <data name="Desktop.Color" xml:space="preserve"><value>Color de la pista</value></data>
+  <data name="Desktop.UseDefault" xml:space="preserve"><value>Usar como predeterminado</value></data>
+  <data name="Desktop.Alias" xml:space="preserve"><value>Alias</value></data>
+  <data name="Desktop.Offset" xml:space="preserve"><value>Offset (ticks)</value></data>
+  <data name="Desktop.Preutter" xml:space="preserve"><value>Delta de preutterance (ms)</value></data>
+  <data name="Desktop.Overlap" xml:space="preserve"><value>Delta de overlap (ms)</value></data>
+  <data name="Desktop.Attack" xml:space="preserve"><value>Delta de ataque (ms)</value></data>
+  <data name="Desktop.Release" xml:space="preserve"><value>Delta de liberación (ms)</value></data>
+  <data name="Desktop.ToolChangesApplied" xml:space="preserve"><value>Cambios de herramientas aplicados.</value></data>
+  <data name="Desktop.NotExecutable" xml:space="preserve"><value>Sin permiso de ejecución</value></data>
+  <data name="Desktop.NoteTool" xml:space="preserve"><value>Notas · seleccionar, mover, redimensionar y crear</value></data>
+  <data name="Desktop.TuningTool" xml:space="preserve"><value>Afinación · anclas de tono y vibrato</value></data>
+  <data name="Desktop.TuningHint" xml:space="preserve"><value>Arrastrar: mover anclas de tono / controles de vibrato · Clic en la curva: añadir ancla · Doble clic en vibrato: alternar · Arrastrar con botón central: desplazar · Ctrl/Cmd + rueda: zoom</value></data>
+  <data name="Desktop.PitchHint" xml:space="preserve"><value>Arrastrar: dibujar tono · Clic derecho y arrastrar: borrar · Arrastrar con botón central: desplazar · Ctrl/Cmd + rueda: zoom</value></data>
+  <data name="Desktop.AllLanguages" xml:space="preserve"><value>Todos los idiomas</value></data>
+  <data name="Desktop.DropOneInstaller" xml:space="preserve"><value>Suelte un solo instalador a la vez.</value></data>
+  <data name="Desktop.Parameters" xml:space="preserve"><value>Panel de parámetros</value></data>
+  <data name="Desktop.EditExpressionLane" xml:space="preserve"><value>Editar expresión en el panel de parámetros</value></data>
+  <data name="DependencyManager.SortByName" xml:space="preserve"><value>Ordenar por nombre</value></data>
+  <data name="DependencyManager.SortByDeveloper" xml:space="preserve"><value>Ordenar por desarrollador</value></data>
+  <data name="DependencyManager.LatestVersion" xml:space="preserve"><value>Última versión</value></data>
+  <data name="DependencyManager.InstalledVersion" xml:space="preserve"><value>Versión instalada</value></data>
+  <data name="DependencyManager.EmptyAvailable" xml:space="preserve"><value>No hay paquetes disponibles.</value></data>
+  <data name="DependencyManager.EmptyInstalled" xml:space="preserve"><value>No hay paquetes instalados.</value></data>
+  <data name="DependencyManager.NoResults" xml:space="preserve"><value>Ningún resultado coincide con su búsqueda.</value></data>
+  <data name="Desktop.Window" xml:space="preserve"><value>OUM</value></data>
+  <data name="Desktop.SurfaceUnavailable" xml:space="preserve"><value>Esta pantalla de escritorio aún no está disponible.</value></data>
+  <data name="Desktop.Favorite" xml:space="preserve"><value>Favorito</value></data>
+  <data name="Home.Action.OpenTemplate" xml:space="preserve"><value>Crear a partir de la plantilla seleccionada</value></data>
+  <data name="Desktop.NavigationHint" xml:space="preserve"><value>Arrastrar con botón central: desplazar · Ctrl/Cmd + rueda: zoom</value></data>
+  <data name="Desktop.PitchEraserHint" xml:space="preserve"><value>Arrastrar: borrar tono · Arrastrar con botón central: desplazar · Ctrl/Cmd + rueda: zoom</value></data>
+  <data name="BulkLyricEdit.TargetCount" xml:space="preserve"><value>Notas por actualizar: {0}</value></data>
+  <data name="Editor.Clipboard.Cleared" xml:space="preserve">
+    <value>Portapapeles de partes vaciado</value>
+  </data>
+  <data name="Editor.Selection.Copied" xml:space="preserve">
+    <value>{0} partes copiadas</value>
+  </data>
+  <data name="PianoRoll.Selection.Selected" xml:space="preserve">
+    <value>{0} notas seleccionadas</value>
+  </data>
+  <data name="PianoRoll.Selection.AllSelected" xml:space="preserve">
+    <value>Las {0} notas seleccionadas</value>
+  </data>
+  <data name="PianoRoll.Selection.Copied" xml:space="preserve">
+    <value>{0} notas copiadas</value>
+  </data>
+  <data name="TrackSettings.Singer" xml:space="preserve"><value>Cantante</value></data>
+  <data name="TrackSettings.Phonemizer" xml:space="preserve"><value>Fonemizador</value></data>
+  <data name="TrackSettings.Renderer" xml:space="preserve"><value>Renderizador</value></data>
+  <data name="NoteProperties.PhonemizerUnavailable" xml:space="preserve"><value>Fonemizador no disponible: {0}</value></data>
+  <data name="Picker.Phonemizer.Empty" xml:space="preserve"><value>No hay fonemizadores disponibles.</value></data>
+  <data name="SingerManagement.NoResults" xml:space="preserve"><value>Ningún cantante coincide con su búsqueda.</value></data>
+  <data name="SingerManagement.FilterAll" xml:space="preserve"><value>Todos</value></data>
+  <data name="ExpressionGraph.Title" xml:space="preserve"><value>Grafos de expresiones</value></data>
+  <data name="ExpressionGraph.LibraryTitle" xml:space="preserve"><value>Grafos de expresiones del proyecto</value></data>
+  <data name="ExpressionGraph.AllRenderers" xml:space="preserve"><value>Todos los renderizadores</value></data>
+  <data name="ExpressionGraph.RendererFilter" xml:space="preserve"><value>Filtrar por renderizador</value></data>
+  <data name="ExpressionGraph.OtherRenderers" xml:space="preserve"><value>Otros renderizadores</value></data>
+  <data name="ExpressionGraph.Create" xml:space="preserve"><value>Crear grafo de expresión</value></data>
+  <data name="ExpressionGraph.CreateHint" xml:space="preserve"><value>Elige un renderizador para crear un grafo. Si su familia no tiene uno predeterminado, el nuevo grafo preestablecido pasa a ser el predeterminado de las pistas que lo siguen.</value></data>
+  <data name="ExpressionGraph.NewName" xml:space="preserve"><value>Grafo {0}</value></data>
+  <data name="ExpressionGraph.CopyName" xml:space="preserve"><value>{0} (copia)</value></data>
+  <data name="ExpressionGraph.Copy" xml:space="preserve"><value>Clonar</value></data>
+  <data name="ExpressionGraph.NoRenderer" xml:space="preserve"><value>Sin renderizador especificado</value></data>
+  <data name="ExpressionGraph.ReferenceCount" xml:space="preserve"><value>Referenciado por {0} pistas</value></data>
+  <data name="ExpressionGraph.Valid" xml:space="preserve"><value>Estado: válido</value></data>
+  <data name="ExpressionGraph.Invalid" xml:space="preserve"><value>Estado: no válido — {0}</value></data>
+  <data name="ExpressionGraph.DefaultBadge" xml:space="preserve"><value>Predeterminado de {0}</value></data>
+  <data name="ExpressionGraph.DefaultFor" xml:space="preserve"><value>Predeterminado de {0}</value></data>
+  <data name="ExpressionGraph.FollowingTrack" xml:space="preserve"><value>{0} · sigue el predeterminado</value></data>
+  <data name="ExpressionGraph.ExplicitTrack" xml:space="preserve"><value>{0} · referencia explícita</value></data>
+  <data name="ExpressionGraph.Unused" xml:space="preserve"><value>Ninguna pista referencia este grafo.</value></data>
+  <data name="ExpressionGraph.FollowDefault" xml:space="preserve"><value>Sigue el predeterminado</value></data>
+  <data name="ExpressionGraph.Explicit" xml:space="preserve"><value>Selección explícita</value></data>
+  <data name="ExpressionGraph.Builtin" xml:space="preserve"><value>Usa el comportamiento integrado</value></data>
+  <data name="ExpressionGraph.DefaultProblem" xml:space="preserve"><value>Predeterminado de {0}: {1}</value></data>
+  <data name="ExpressionGraph.Empty" xml:space="preserve"><value>Este proyecto no tiene grafos de expresión. Usa el botón flotante para crear uno.</value></data>
+  <data name="ExpressionGraph.FilterEmpty" xml:space="preserve"><value>No hay grafos de expresión para esta familia de renderizadores.</value></data>
+  <data name="ExpressionGraph.Settings" xml:space="preserve"><value>Ajustes del grafo</value></data>
+  <data name="ExpressionGraph.Name" xml:space="preserve"><value>Nombre del grafo</value></data>
+  <data name="ExpressionGraph.PitchTarget" xml:space="preserve"><value>Curva para editar y cargar el tono</value></data>
+  <data name="ExpressionGraph.PitchDeviation" xml:space="preserve"><value>Desviación de tono (PITD)</value></data>
+  <data name="ExpressionGraph.PitchOverride" xml:space="preserve"><value>Sustitución de tono (PITO)</value></data>
+  <data name="ExpressionGraph.SetDefault" xml:space="preserve"><value>Grafo predeterminado de esta familia de renderizadores</value></data>
+  <data name="ExpressionGraph.References" xml:space="preserve"><value>Referencias y uso</value></data>
+  <data name="ExpressionGraph.DefaultImpact" xml:space="preserve"><value>Al aplicar se cambiará el grafo predeterminado de estas pistas: {0}</value></data>
+  <data name="ExpressionGraph.PageActions" xml:space="preserve"><value>Acciones de la biblioteca</value></data>
+  <data name="ExpressionGraph.GraphActions" xml:space="preserve"><value>Acciones del grafo</value></data>
+  <data name="ExpressionGraph.UndoProject" xml:space="preserve"><value>Deshacer acción del proyecto</value></data>
+  <data name="ExpressionGraph.RedoProject" xml:space="preserve"><value>Rehacer acción del proyecto</value></data>
+  <data name="ExpressionGraph.DeleteTitle" xml:space="preserve"><value>Eliminar grafo de expresión</value></data>
+  <data name="ExpressionGraph.DeleteMessage" xml:space="preserve"><value>Al eliminar «{0}» se borran su condición de predeterminado y las referencias de las pistas.
+
+{1}
+
+Las pistas afectadas resolverán las referencias restantes o usarán el comportamiento integrado. Puedes deshacer esta acción.</value></data>
+  <data name="ExpressionGraph.StaleProject" xml:space="preserve"><value>El proyecto ha cambiado. Vuelve al editor y reabre la biblioteca.</value></data>
+  <data name="ExpressionGraph.StaleSettings" xml:space="preserve"><value>El grafo o sus referencias han cambiado. Cierra y reabre los ajustes antes de editar.</value></data>
+  <data name="ExpressionGraph.Busy" xml:space="preserve"><value>Se está confirmando otra acción del proyecto. Inténtalo de nuevo en unos instantes.</value></data>
+  <data name="ExpressionGraph.NameRequired" xml:space="preserve"><value>Introduce un nombre para el grafo.</value></data>
+  <data name="FabMenu.Close" xml:space="preserve"><value>Cerrar menú de creación</value></data>
+  <data name="FabMenu.Expanded" xml:space="preserve"><value>Menú desplegado</value></data>
+  <data name="FabMenu.Collapsed" xml:space="preserve"><value>Menú contraído</value></data>
+  <data name="ExpressionGraph.ReferenceWarnings" xml:space="preserve"><value>Avisos de referencias ({0})</value></data>
+  <data name="ExpressionGraph.Import" xml:space="preserve"><value>Importar grafo de expresión</value></data>
+  <data name="ExpressionGraph.Export" xml:space="preserve"><value>Exportar grafo de expresión</value></data>
+  <data name="ExpressionGraph.Imported" xml:space="preserve"><value>Se importó «{0}».</value></data>
+  <data name="ExpressionGraph.ImportAdded" xml:space="preserve"><value>Definiciones de expresión añadidas: {0}</value></data>
+  <data name="ExpressionGraph.ImportConflicts" xml:space="preserve"><value>Definiciones de expresión en conflicto; se conservaron las del proyecto: {0}</value></data>
+  <data name="ExpressionGraph.ImportFailed" xml:space="preserve"><value>Error al importar: {0}</value></data>
+  <data name="ExpressionGraph.ExportFailed" xml:space="preserve"><value>Error al exportar: {0}</value></data>
+  <data name="ExpressionGraph.Exported" xml:space="preserve"><value>Grafo de expresión exportado a: {0}</value></data>
+  <data name="ExpressionGraph.InvalidFileData" xml:space="preserve"><value>El archivo del grafo contiene datos dañados o duplicados.</value></data>
+  <data name="GraphViewer.ReadOnly" xml:space="preserve"><value>Vista de solo lectura</value></data>
+  <data name="GraphViewer.Search" xml:space="preserve"><value>Buscar</value></data>
+  <data name="GraphViewer.Fit" xml:space="preserve"><value>Ajustar grafo</value></data>
+  <data name="GraphViewer.Locate" xml:space="preserve"><value>Localizar</value></data>
+  <data name="GraphViewer.ZoomIn" xml:space="preserve"><value>Acercar</value></data>
+  <data name="GraphViewer.ZoomOut" xml:space="preserve"><value>Alejar</value></data>
+  <data name="GraphViewer.Canvas" xml:space="preserve"><value>Lienzo del grafo de expresión</value></data>
+  <data name="GraphViewer.Details" xml:space="preserve"><value>Detalles</value></data>
+  <data name="GraphViewer.SearchHint" xml:space="preserve"><value>Tipo de nodo, ID o parámetro</value></data>
+  <data name="GraphViewer.SearchLimit" xml:space="preserve"><value>Hasta 50 resultados. Escribe para acotar la búsqueda.</value></data>
+  <data name="GraphViewer.Input" xml:space="preserve"><value>Entrada</value></data>
+  <data name="GraphViewer.Output" xml:space="preserve"><value>Salida</value></data>
+  <data name="GraphViewer.Fallback" xml:space="preserve"><value>Valor de reserva</value></data>
+  <data name="GraphViewer.Diagnostic" xml:space="preserve"><value>Diagnóstico del grafo</value></data>
+  <data name="GraphViewer.GraphMissing" xml:space="preserve"><value>Este grafo se eliminó del proyecto.</value></data>
+  <data name="GraphViewer.InvalidNode" xml:space="preserve"><value>Registro de nodo dañado</value></data>
+  <data name="GraphViewer.InvalidPosition" xml:space="preserve"><value>Coordenadas no válidas; se muestra en el origen</value></data>
+  <data name="GraphViewer.UnknownNode" xml:space="preserve"><value>Tipo de nodo no compatible</value></data>
+  <data name="GraphViewer.DuplicateId" xml:space="preserve"><value>ID de nodo duplicado; los enlaces conectados son ambiguos</value></data>
+  <data name="GraphViewer.InvalidLink" xml:space="preserve"><value>Enlace dañado o no compatible</value></data>
+  <data name="GraphViewer.Unconnected" xml:space="preserve"><value>Sin conectar</value></data>
+  <data name="GraphViewer.Empty" xml:space="preserve"><value>Este grafo no tiene nodos.</value></data>
+  <data name="GraphEdit.Parameters" xml:space="preserve"><value>Parámetros del nodo</value></data>
+  <data name="GraphEdit.Apply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="GraphEdit.Reload" xml:space="preserve"><value>Cancelar / recargar</value></data>
+  <data name="GraphEdit.Conflict" xml:space="preserve"><value>Este nodo cambió mientras lo editabas. Cancela / recarga antes de volver a editar.</value></data>
+  <data name="GraphEdit.MissingChoice" xml:space="preserve"><value>{0} (no disponible)</value></data>
+  <data name="GraphEdit.InvalidNumber" xml:space="preserve"><value>Introduce un número finito usando punto decimal.</value></data>
+  <data name="GraphEdit.InvalidChoice" xml:space="preserve"><value>Selecciona un valor disponible.</value></data>
+  <data name="GraphEdit.Range" xml:space="preserve"><value>Introduce un valor entre {0} y {1}.</value></data>
+  <data name="GraphEdit.OverriddenFallback" xml:space="preserve"><value>Valor de reserva. La fuente conectada sustituye actualmente este valor.</value></data>
+  <data name="GraphEdit.OptionalNumber" xml:space="preserve"><value>Déjalo vacío para usar el valor de reserva integrado del nodo.</value></data>
+  <data name="GraphTopology.AddNode" xml:space="preserve"><value>Añadir nodo</value></data>
+  <data name="GraphTopology.DeleteNode" xml:space="preserve"><value>Eliminar nodo</value></data>
+  <data name="GraphTopology.ChangeSource" xml:space="preserve"><value>Cambiar fuente</value></data>
+  <data name="GraphTopology.Disconnect" xml:space="preserve"><value>Desconectar</value></data>
+  <data name="GraphTopology.DeleteMessage" xml:space="preserve"><value>¿Eliminar {0} y sus {1} enlaces conectados? Puedes deshacerlo.</value></data>
+  <data name="GraphTopology.Stale" xml:space="preserve"><value>El grafo ha cambiado. Cancela y vuelve a abrir esta operación.</value></data>
+  <data name="GraphTopology.InvalidLink" xml:space="preserve"><value>No se puede conectar: puerto no válido o se formaría un ciclo. La conexión existente no ha cambiado.</value></data>
+  <data name="GraphTopology.SourceMessage" xml:space="preserve"><value>{0} · {1}
+Fuente actual: {2}
+Al aplicar se reemplaza la fuente de esta entrada.</value></data>
+  <data name="GraphTopology.Search" xml:space="preserve"><value>Buscar tipo, ID de nodo o puerto de salida</value></data>
+  <data name="GraphTopology.Results" xml:space="preserve"><value>{0} resultados</value></data>
+  <data name="GraphTopology.MoreResults" xml:space="preserve"><value>{0} resultados; se muestran los primeros 100. Busca para acotar la lista.</value></data>
+  <data name="GraphTopology.TemplateHint" xml:space="preserve"><value>Añade nodos y conexiones a un grafo vacío para producir salidas. No se establece automáticamente como predeterminado.</value></data>
+  <data name="GraphTopology.PresetGraph" xml:space="preserve"><value>Grafo preestablecido</value></data>
+  <data name="GraphTopology.EmptyGraph" xml:space="preserve"><value>Grafo vacío</value></data>
+  <data name="GraphTopology.EmptyName" xml:space="preserve"><value>Grafo vacío de {0}</value></data>
+  <data name="GraphTopology.Editing" xml:space="preserve"><value>Edición del grafo</value></data>
+  <data name="GraphTopology.Unavailable" xml:space="preserve"><value>Incompleto o no disponible</value></data>
+  <data name="GraphTopology.NoOutputs" xml:space="preserve"><value>Aún no hay salidas conectadas</value></data>
+  <data name="GraphEdit.Title" xml:space="preserve"><value>Editor de grafos</value></data>
+  <data name="GraphEdit.ResizePanel" xml:space="preserve"><value>Cambiar tamaño del panel de propiedades</value></data>
+  <data name="Warning.Center" xml:space="preserve"><value>Centro de avisos</value></data>
+  <data name="Warning.Close" xml:space="preserve"><value>Cerrar centro de avisos</value></data>
+  <data name="Warning.ClearAll" xml:space="preserve"><value>Borrar todos los avisos</value></data>
+  <data name="Warning.Ignore" xml:space="preserve"><value>Ignorar</value></data>
+  <data name="Warning.OrbName" xml:space="preserve"><value>Centro de avisos, {0} avisos</value></data>
+  <data name="warnings.singers.duplicate" xml:space="preserve"><value>ID de banco de voz duplicado: {0}</value></data>
+  <data name="warnings.singers.duplicate.detail" xml:space="preserve"><value>En uso: {1}. Se omitieron otras carpetas con este ID:{2}</value></data>
+  <data name="Warning.FallbackTitle" xml:space="preserve"><value>Aviso de la aplicación</value></data>
+  <data name="Warning.Dismiss" xml:space="preserve"><value>Descartar aviso</value></data>
+  <data name="errors.failed.prerender" xml:space="preserve">
+    <value>Falló el prerrenderizado en segundo plano.</value>
+  </data>
+  <data name="Editor.Action.ReplaceAudio" xml:space="preserve"><value>Reemplazar audio</value></data>
+  <data name="AudioReplacement.Loading" xml:space="preserve"><value>Cargando audio de reemplazo…</value></data>
+  <data name="AudioReplacement.Success" xml:space="preserve"><value>Audio reemplazado</value></data>
+  <data name="AudioReplacement.Unreadable" xml:space="preserve"><value>No se puede leer el archivo de audio: {0}</value></data>
+  <data name="AudioReplacement.ProjectChanged" xml:space="preserve"><value>El proyecto o la parte han cambiado. Selecciona de nuevo la parte para reemplazar su audio.</value></data>
+  <data name="ImportTracks.UnreadableAudio" xml:space="preserve"><value>Archivo de audio ilegible: {0}</value></data>
+  <data name="GraphSelection.Count" xml:space="preserve"><value>{0} seleccionados</value></data>
+  <data name="GraphSelection.Enter" xml:space="preserve"><value>Seleccionar varios nodos</value></data>
+  <data name="GraphSelection.Exit" xml:space="preserve"><value>Salir de la selección</value></data>
+  <data name="GraphSelection.All" xml:space="preserve"><value>Seleccionar todos los nodos</value></data>
+  <data name="GraphSelection.Invert" xml:space="preserve"><value>Invertir selección</value></data>
+  <data name="GraphSelection.Clear" xml:space="preserve"><value>Borrar selección</value></data>
+  <data name="GraphSelection.Copy" xml:space="preserve"><value>Copiar nodos</value></data>
+  <data name="GraphSelection.Paste" xml:space="preserve"><value>Pegar nodos</value></data>
+  <data name="GraphSelection.Delete" xml:space="preserve"><value>Eliminar nodos seleccionados</value></data>
+  <data name="GraphSelection.DeleteMessage" xml:space="preserve"><value>¿Eliminar {0} nodos y sus {1} enlaces conectados?</value></data>
+  <data name="GraphSelection.InvalidNode" xml:space="preserve"><value>La selección contiene IDs duplicados, tipos de nodo desconocidos o coordenadas no válidas. Revisa el diagnóstico del grafo.</value></data>
+  <data name="GraphSelection.Copied" xml:space="preserve"><value>Se copiaron {0} nodos</value></data>
+  <data name="GraphSelection.CopiedWithoutExternal" xml:space="preserve"><value>Se copiaron {0} nodos; se excluyen los enlaces externos</value></data>
+  <data name="GraphSelection.IncompatibleRenderer" xml:space="preserve"><value>No se puede pegar en un grafo de otra familia de renderizadores. Cambia a un grafo compatible.</value></data>
+  <data name="GraphSelection.InvalidTarget" xml:space="preserve"><value>El grafo de destino tiene errores. Revisa antes su diagnóstico.</value></data>
+  <data name="GraphSelection.IdOverflow" xml:space="preserve"><value>El grafo de destino no tiene espacio para más IDs de nodo.</value></data>
+  <data name="GraphSelection.MissingExpression" xml:space="preserve"><value>Al grafo de destino le falta la expresión «{0}» o no la admite.</value></data>
+  <data name="GraphSelection.OutputConflict" xml:space="preserve"><value>El grafo de destino ya tiene la misma salida. Deselecciona los nodos de salida y vuelve a copiar. Para duplicar el grafo completo, crea una copia en la biblioteca.</value></data>
+  <data name="GraphSelection.Selected" xml:space="preserve"><value>Seleccionado</value></data>
+  <data name="Sandbox.Title" xml:space="preserve"><value>Archivos del sandbox</value></data>
+  <data name="Sandbox.Description" xml:space="preserve"><value>Importa, exporta y organiza los archivos de la aplicación</value></data>
+  <data name="Sandbox.Root" xml:space="preserve"><value>Archivos de la app</value></data>
+  <data name="Sandbox.ImportFiles" xml:space="preserve"><value>Importar archivos</value></data>
+  <data name="Sandbox.ImportFolder" xml:space="preserve"><value>Importar carpeta</value></data>
+  <data name="Sandbox.ImportZip" xml:space="preserve"><value>Importar carpeta desde ZIP</value></data>
+  <data name="Sandbox.Export" xml:space="preserve"><value>Exportar</value></data>
+  <data name="Sandbox.ExportCurrent" xml:space="preserve"><value>Exportar carpeta actual</value></data>
+  <data name="Sandbox.SaveToDevice" xml:space="preserve"><value>Guardar en el dispositivo</value></data>
+  <data name="Sandbox.NewFolder" xml:space="preserve"><value>Nueva carpeta</value></data>
+  <data name="Sandbox.Rename" xml:space="preserve"><value>Renombrar</value></data>
+  <data name="Sandbox.Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Sandbox.More" xml:space="preserve"><value>Más acciones</value></data>
+  <data name="Sandbox.ToggleSelection" xml:space="preserve"><value>Seleccionar / deseleccionar todo</value></data>
+  <data name="Sandbox.SelectionSummary" xml:space="preserve"><value>{0} de {1} seleccionados</value></data>
+  <data name="Sandbox.Folder" xml:space="preserve"><value>Carpeta</value></data>
+  <data name="Sandbox.Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Sandbox.NameHint" xml:space="preserve"><value>Introduce un nombre. Incluye la extensión al renombrar un archivo.</value></data>
+  <data name="Sandbox.Working" xml:space="preserve"><value>Trabajando…</value></data>
+  <data name="Sandbox.Saving" xml:space="preserve"><value>Guardando cambios…</value></data>
+  <data name="Sandbox.Completed" xml:space="preserve"><value>Hecho. Los cambios en los recursos pueden requerir reiniciar la aplicación.</value></data>
+  <data name="Sandbox.Cancelled" xml:space="preserve"><value>Cancelado. Se conservan los elementos completados.</value></data>
+  <data name="Sandbox.OperationFailed" xml:space="preserve"><value>La operación no se completó del todo: {0}</value></data>
+  <data name="Sandbox.Imported" xml:space="preserve"><value>Se importaron {0} elementos. Los cambios en los recursos pueden requerir reiniciar la aplicación.</value></data>
+  <data name="Sandbox.Deleted" xml:space="preserve"><value>Se eliminaron {0} elementos.</value></data>
+  <data name="Sandbox.Exported" xml:space="preserve"><value>Guardado en el dispositivo.</value></data>
+  <data name="Sandbox.DownloadStarted" xml:space="preserve"><value>Descarga iniciada. Revisa tu navegador para ver el archivo guardado.</value></data>
+  <data name="Sandbox.ExportReady" xml:space="preserve"><value>Tu exportación está lista para guardar.</value></data>
+  <data name="Sandbox.PersistenceFailed" xml:space="preserve"><value>Los cambios no se guardaron en el almacenamiento persistente. Reintenta guardar antes de salir.</value></data>
+  <data name="Sandbox.RetrySave" xml:space="preserve"><value>Reintentar guardado</value></data>
+  <data name="Sandbox.ConflictTitle" xml:space="preserve"><value>Conflicto de nombre</value></data>
+  <data name="Sandbox.ConflictMessage" xml:space="preserve"><value>«{0}» ya existe. Si conservas ambos, se añade un número al nombre importado y se preserva el elemento existente.</value></data>
+  <data name="Sandbox.KeepBoth" xml:space="preserve"><value>Conservar ambos</value></data>
+  <data name="Sandbox.KeepAll" xml:space="preserve"><value>Conservar ambos en todos</value></data>
+  <data name="Sandbox.Skip" xml:space="preserve"><value>Omitir</value></data>
+  <data name="Sandbox.SkipAll" xml:space="preserve"><value>Omitir todos los conflictos</value></data>
+  <data name="Sandbox.DeleteTitle" xml:space="preserve"><value>¿Eliminar los elementos seleccionados?</value></data>
+  <data name="Sandbox.DeleteMessage" xml:space="preserve"><value>¿Eliminar permanentemente {0} elementos y todo el contenido de las carpetas seleccionadas? Esta acción no se puede deshacer.
+
+{1}</value></data>
+  <data name="Sandbox.InvalidName" xml:space="preserve"><value>Nombre no válido. Evita rutas, símbolos reservados, espacios al inicio o al final y puntos finales.</value></data>
+  <data name="Sandbox.AlreadyExists" xml:space="preserve"><value>Ese nombre ya está en uso.</value></data>
+  <data name="Sandbox.OutsideWorkspace" xml:space="preserve"><value>La ruta está fuera del espacio de trabajo de la aplicación.</value></data>
+  <data name="Sandbox.LinkNotAllowed" xml:space="preserve"><value>Esta operación no admite enlaces simbólicos ni puntos de reanálisis.</value></data>
+  <data name="Sandbox.Protected" xml:space="preserve"><value>Este elemento lo gestiona la aplicación y no se puede modificar aquí. Usa el Administrador de plugins para los plugins.</value></data>
+  <data name="Sandbox.CloseEditor" xml:space="preserve"><value>Cierra el proyecto antes de eliminar o renombrar recursos.</value></data>
+  <data name="Sandbox.ImportLimit" xml:space="preserve"><value>Se superó el límite de elementos o de profundidad de carpetas. Divide la operación en lotes más pequeños.</value></data>
+  <data name="Sandbox.ZipFilesOnly" xml:space="preserve"><value>Selecciona archivos ZIP. Usa Importar archivos para archivos normales.</value></data>
+  <data name="Sandbox.TransferUnavailable" xml:space="preserve"><value>El selector de archivos del sistema no está disponible. Inténtalo más tarde.</value></data>
+  <data name="Sandbox.FolderUnavailable" xml:space="preserve"><value>La selección de carpetas no está disponible. Importa un ZIP en su lugar.</value></data>
+  <data name="Sandbox.SelectionActions" xml:space="preserve"><value>Acciones de selección</value></data>
+  <data name="Sandbox.InvertSelection" xml:space="preserve"><value>Invertir selección</value></data>
+  <data name="Sandbox.ClearSelection" xml:space="preserve"><value>Borrar selección</value></data>
+  <data name="Sandbox.Add" xml:space="preserve"><value>Crear o importar</value></data>
+  <data name="Sandbox.StopTitle" xml:space="preserve"><value>¿Detener la tarea actual?</value></data>
+  <data name="Sandbox.StopMessage" xml:space="preserve"><value>Aún hay una tarea de archivos en curso. ¿Detenerla y esperar a que terminen el paso actual, la limpieza de archivos temporales y el guardado antes de salir? Se conservarán los elementos completados.</value></data>
+  <data name="Sandbox.ContinueTask" xml:space="preserve"><value>Continuar tarea</value></data>
+  <data name="Sandbox.StopAndLeave" xml:space="preserve"><value>Detener y salir</value></data>
+  <data name="Sandbox.Stopping" xml:space="preserve"><value>Deteniendo y limpiando…</value></data>
+  <data name="Editor.Modes.Track" xml:space="preserve"><value>Modo de edición de arreglo</value></data>
+  <data name="Editor.Modes.PianoRoll" xml:space="preserve"><value>Modo de edición de piano roll</value></data>
+  <data name="Editor.Modes.Parameters" xml:space="preserve"><value>Modo de edición de fonemas y parámetros</value></data>
+  <data name="Editor.Metronome" xml:space="preserve"><value>Metrónomo</value></data>
+  <data name="Editor.Repeat" xml:space="preserve"><value>Repetir</value></data>
+  <data name="Editor.Record" xml:space="preserve"><value>Grabar</value></data>
+  <data name="Editor.RecordTodo" xml:space="preserve"><value>TODO: Grabación</value></data>
+  <data name="SingerSetup.Review" xml:space="preserve"><value>Revisar instalación</value></data>
+  <data name="SingerSetup.SelectInstaller" xml:space="preserve"><value>Seleccionar instalador</value></data>
+  <data name="SingerSetup.SearchInstaller" xml:space="preserve"><value>Buscar instaladores</value></data>
+  <data name="SingerSetup.MoreInstallers" xml:space="preserve"><value>Más instaladores</value></data>
+  <data name="SingerSetup.RequiredField" xml:space="preserve"><value>Obligatorio</value></data>
+  <data name="SingerSetup.InvalidValue" xml:space="preserve"><value>Valor no válido</value></data>
+  <data name="SingerSetup.PartialFailure" xml:space="preserve"><value>Instalado con errores</value></data>
+  <data name="SingerSetup.WrongInstaller" xml:space="preserve"><value>Instalador incorrecto para este paquete.</value></data>
+  <data name="Common.Browse" xml:space="preserve"><value>Examinar</value></data>
+  <data name="SingerAvailability.Unsupported" xml:space="preserve"><value>No compatible</value></data>
+  <data name="SingerAvailability.Invalid" xml:space="preserve"><value>No válido</value></data>
+  <data name="SingerAvailability.MissingResources" xml:space="preserve"><value>Faltan recursos</value></data>
+  <data name="SingerAvailability.Unavailable" xml:space="preserve"><value>No disponible</value></data>
+  <data name="SingerSetup.TypeConflict" xml:space="preserve"><value>Seleccionaste {0}, pero character.yaml declara {1}. Vuelve atrás y selecciona el instalador correspondiente.</value></data>
+  <data name="SingerSetup.Cancelled" xml:space="preserve"><value>Cancelado</value></data>
+  <data name="SingerSetup.RollingBack" xml:space="preserve"><value>Cancelando y revirtiendo…</value></data>
+  <data name="SingerSetup.RollbackFailed" xml:space="preserve"><value>Falló la reversión</value></data>
+  <data name="SingerSetup.InstallInProgress" xml:space="preserve"><value>La instalación está en curso. Cancélala antes de salir.</value></data>
+  <data name="SingerSetup.TargetExists" xml:space="preserve"><value>El destino ya existe.</value></data>
+  <data name="SingerSetup.PackageName" xml:space="preserve"><value>Nombre del cantante</value></data>
+  <data name="SingerSetup.PackageVersion" xml:space="preserve"><value>Versión del banco de voz</value></data>
+  <data name="SingerSetup.ReadingMetadata" xml:space="preserve"><value>Leyendo metadatos…</value></data>
+  <data name="SingerSetup.MetadataUnavailable" xml:space="preserve"><value>No se pudieron analizar los metadatos</value></data>
+  <data name="SingerDiscovery.MissingReference" xml:space="preserve"><value>Cantante no encontrado. Revisa los plugins y las carpetas de cantantes.</value></data>
+  <data name="SingerAvailability.Ready" xml:space="preserve"><value>Listo</value></data>
+  <data name="PluginWebSettings.Title" xml:space="preserve"><value>Ajustes del plugin</value></data>
+  <data name="PluginWebSettings.OpenBrowser" xml:space="preserve"><value>Abrir en el navegador del sistema</value></data>
+  <data name="PluginWebSettings.WebBack" xml:space="preserve"><value>Retroceder en la página web</value></data>
+  <data name="PluginWebSettings.WebRefresh" xml:space="preserve"><value>Recargar página web</value></data>
+  <data name="PluginWebSettings.Unavailable" xml:space="preserve"><value>Los ajustes web no están disponibles en este momento.</value></data>
+  <data name="PluginWebSettings.InvalidAddress" xml:space="preserve"><value>El plugin devolvió una dirección web no válida.</value></data>
+  <data name="PluginWebSettings.OpenFailed" xml:space="preserve"><value>No se pudieron abrir los ajustes del plugin.</value></data>
+  <data name="PluginWebSettings.BrowserFailed" xml:space="preserve"><value>No se pudo abrir el navegador del sistema.</value></data>
+  <data name="PluginWebSettings.WebViewFailed" xml:space="preserve"><value>El WebView del sistema no pudo cargar esta página. Usa el botón de la esquina superior derecha para abrirla en tu navegador.</value></data>
+  <data name="Warning.Plugin.Title" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Warning.Plugin.Detail" xml:space="preserve"><value>{2}</value></data>
+  <data name="ProjectSave.Capturing" xml:space="preserve"><value>Capturando instantánea del proyecto…</value></data>
+  <data name="ProjectSave.Waiting" xml:space="preserve"><value>Esperando el guardado actual…</value></data>
+  <data name="ProjectSave.Preparing" xml:space="preserve"><value>Preparando datos del proyecto…</value></data>
+  <data name="ProjectSave.Serializing" xml:space="preserve"><value>Serializando proyecto…</value></data>
+  <data name="ProjectSave.Writing" xml:space="preserve"><value>Escribiendo archivo del proyecto…</value></data>
+  <data name="ProjectSave.Replacing" xml:space="preserve"><value>Reemplazando archivo del proyecto…</value></data>
+  <data name="ProjectSave.Synchronizing" xml:space="preserve"><value>Sincronizando almacenamiento…</value></data>
+  <data name="ProjectSave.Confirming" xml:space="preserve"><value>Confirmando versión guardada…</value></data>
+    <data name="TrackPreparation.Singer" xml:space="preserve"><value>Cargando recursos del cantante…</value></data>
+    <data name="TrackPreparation.Phonemizer" xml:space="preserve"><value>Preparando fonemizador…</value></data>
+    <data name="TrackPreparation.Applying" xml:space="preserve"><value>Aplicando ajustes de la pista…</value></data>
+    <data name="TrackPreparation.Mapping" xml:space="preserve"><value>Preparando mapeo de color de voz…</value></data>
+    <data name="Editor.Phonemizing" xml:space="preserve"><value>Fonemizando: {0} de {1} partes pendientes · {2} s</value></data>
+  <data name="Settings.Edit.ShowGhostNotes" xml:space="preserve">
+    <value>Mostrar notas de otras pistas</value>
+  </data>
+  <data name="Settings.Edit.ShowGhostNotes.Desc" xml:space="preserve">
+    <value>Muestra en el fondo del piano roll las notas de otras pistas que se solapan con la parte actual.</value>
+  </data>
+  <data name="Settings.Edit.NoteCreationPreview" xml:space="preserve">
+    <value>Mostrar marcador antes de crear notas</value>
+  </data>
+  <data name="Settings.Edit.NoteCreationPreview.Desc" xml:space="preserve">
+    <value>Toca un espacio vacío para mostrar un marcador «+» y tócalo para crear la nota. Si está desactivado, las notas se crean directamente (doble clic en escritorio).</value>
+  </data>
+  <data name="Settings.Edit.NoteVerticalInset" xml:space="preserve">
+    <value>Espaciado vertical de las notas</value>
+  </data>
+  <data name="Settings.Edit.NoteVerticalInset.Desc" xml:space="preserve">
+    <value>Espacio vacío por encima y por debajo de cada nota en el piano roll, en píxeles.</value>
+  </data>
+  <data name="Settings.Edit.NoteCornerRadius" xml:space="preserve">
+    <value>Radio de las esquinas de las notas</value>
+  </data>
+  <data name="Settings.Edit.NoteCornerRadius.Desc" xml:space="preserve">
+    <value>Redondez de las esquinas de las notas en el piano roll, en píxeles.</value>
+  </data>
+  <data name="Common.More" xml:space="preserve">
+    <value>Más acciones</value>
+  </data>
+  <data name="PluginDetails.Title" xml:space="preserve"><value>Detalles del plugin</value></data>
+  <data name="PluginDetails.BasicInfo" xml:space="preserve"><value>Información básica</value></data>
+  <data name="PluginDetails.EnablePlugin" xml:space="preserve"><value>Activar plugin</value></data>
+  <data name="PluginDetails.Enabled" xml:space="preserve"><value>Activado</value></data>
+  <data name="PluginDetails.Disabled" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="PluginDetails.RestartDescription" xml:space="preserve"><value>Los cambios se aplican al reiniciar la aplicación.</value></data>
+  <data name="PluginDetails.RestartRequired" xml:space="preserve"><value>Reinicia la aplicación para aplicar el estado de activación.</value></data>
+  <data name="PluginDetails.Loaded" xml:space="preserve"><value>Cargado</value></data>
+  <data name="PluginDetails.NotLoaded" xml:space="preserve"><value>No cargado. Reinicia la aplicación; si persiste, revisa el error de carga del plugin.</value></data>
+  <data name="PluginDetails.Capabilities" xml:space="preserve"><value>Capacidades</value></data>
+  <data name="PluginDetails.CapabilitiesDescription" xml:space="preserve"><value>Muestra el último registro correcto. Los ajustes dinámicos se consultan al abrir esta página.</value></data>
+  <data name="PluginDetails.ConfigurationData" xml:space="preserve"><value>Configuración y datos</value></data>
+  <data name="PluginDetails.SettingsUnavailable" xml:space="preserve"><value>Los ajustes requieren un plugin cargado y activado que ofrezca configuración.</value></data>
+  <data name="PluginDetails.DataDirectory" xml:space="preserve"><value>Directorio de datos del plugin · copiar ruta</value></data>
+  <data name="PluginDetails.DataUnavailable" xml:space="preserve"><value>Disponible cuando el plugin registre correctamente su ID.</value></data>
+  <data name="PluginDetails.ClearData" xml:space="preserve"><value>Borrar datos del plugin</value></data>
+  <data name="PluginDetails.CancelDataClear" xml:space="preserve"><value>Cancelar borrado de datos</value></data>
+  <data name="PluginDetails.ClearDataDescription" xml:space="preserve"><value>Borra los ajustes y otros archivos de este directorio tras reiniciar.</value></data>
+  <data name="PluginDetails.DataClearPending" xml:space="preserve"><value>Los datos se borrarán antes de cargar los plugins en el próximo inicio. Toca para cancelar.</value></data>
+  <data name="PluginDetails.ClearDataQuestion" xml:space="preserve"><value>¿Borrar todos los datos de «{0}» en el próximo inicio? Esto incluye su configuración y no se puede deshacer una vez borrados.</value></data>
+  <data name="PluginDetails.UninstallQuestion" xml:space="preserve"><value>¿Desinstalar «{0}» en el próximo inicio? Los datos del plugin se conservan; usa Borrar datos del plugin para eliminarlos.</value></data>
+  <data name="PluginDetails.UninstallDescription" xml:space="preserve"><value>Elimina el archivo del plugin tras reiniciar y conserva sus datos.</value></data>
+  <data name="PluginDetails.PathCopied" xml:space="preserve"><value>Ruta del directorio de datos copiada.</value></data>
+  <data name="PluginDetails.OperationFailed" xml:space="preserve"><value>Falló la operación del plugin: {0}</value></data>
+  <data name="PluginDetails.DataClearFailed" xml:space="preserve"><value>No se pudieron borrar algunos datos del plugin. Revisa el registro e inténtalo de nuevo desde los detalles del plugin.</value></data>
+  <data name="PluginDetails.SignatureDescription" xml:space="preserve"><value>Las marcas de firma y las claves públicas son solo metadatos; no se ha verificado la identidad del editor ni la validez de la firma.</value></data>
+  <data name="PluginDetails.SignaturePresent" xml:space="preserve"><value>Presente · no verificada</value></data>
+  <data name="PluginDetails.Unsigned" xml:space="preserve"><value>Ninguna</value></data>
+  <data name="PluginDetails.Assembly" xml:space="preserve"><value>Ensamblado</value></data>
+  <data name="PluginDetails.Version" xml:space="preserve"><value>Versión del ensamblado</value></data>
+  <data name="PluginDetails.File" xml:space="preserve"><value>Archivo del plugin</value></data>
+  <data name="PluginDetails.Size" xml:space="preserve"><value>Tamaño del archivo</value></data>
+  <data name="PluginDetails.Architecture" xml:space="preserve"><value>Arquitectura</value></data>
+  <data name="PluginDetails.Module" xml:space="preserve"><value>ID del módulo</value></data>
+  <data name="PluginDetails.Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="PluginDetails.Description" xml:space="preserve"><value>Descripción</value></data>
+  <data name="PluginDetails.Author" xml:space="preserve"><value>Empresa / autor</value></data>
+  <data name="PluginDetails.Product" xml:space="preserve"><value>Producto</value></data>
+  <data name="PluginDetails.Copyright" xml:space="preserve"><value>Derechos de autor</value></data>
+  <data name="PluginDetails.ProductVersion" xml:space="preserve"><value>Versión del producto</value></data>
+  <data name="PluginDetails.FileVersion" xml:space="preserve"><value>Versión del archivo</value></data>
+  <data name="PluginDetails.Framework" xml:space="preserve"><value>Framework de destino</value></data>
+  <data name="PluginDetails.PublicKeyToken" xml:space="preserve"><value>Token de clave pública</value></data>
+  <data name="PluginDetails.PublicKey" xml:space="preserve"><value>Clave pública</value></data>
+  <data name="PluginDetails.StrongName" xml:space="preserve"><value>Marca de firma de nombre seguro</value></data>
+  <data name="PluginDetails.Authenticode" xml:space="preserve"><value>Tabla de certificados Authenticode</value></data>
+  <data name="PluginDetails.References" xml:space="preserve"><value>Referencias del ensamblado</value></data>
+  <data name="PluginDetails.Hash" xml:space="preserve"><value>SHA-256</value></data>
+  <data name="PluginDetails.Id" xml:space="preserve"><value>ID del plugin</value></data>
+  <data name="PluginDetails.SingerType" xml:space="preserve"><value>Tipo de cantante</value></data>
+  <data name="PluginDetails.Renderer" xml:space="preserve"><value>Renderizador</value></data>
+  <data name="PluginDetails.Provider" xml:space="preserve"><value>Proveedor de descubrimiento</value></data>
+  <data name="PluginDetails.Installer" xml:space="preserve"><value>Instalador</value></data>
+  <data name="PluginDetails.EntryPoint" xml:space="preserve"><value>Punto de entrada del plugin</value></data>
+  <data name="PluginDetails.ContractVersion" xml:space="preserve"><value>Versión del contrato</value></data>
+  <data name="PluginDetails.Phonemizer" xml:space="preserve"><value>Fonemizador</value></data>
+  <data name="PluginDetails.BatchEdit" xml:space="preserve"><value>Herramienta de edición por lotes</value></data>
+  <data name="Settings.Edit.SingerNameLanguage" xml:space="preserve"><value>Idioma de visualización del nombre del cantante</value></data>
+  <data name="Settings.Edit.SingerNameLanguage.Original" xml:space="preserve"><value>Nombre original</value></data>
+  <data name="Settings.Edit.Metronome.Volume" xml:space="preserve"><value>Volumen</value></data>
+  <data name="Settings.Edit.Metronome.HighFrequency" xml:space="preserve"><value>Frecuencia alta</value></data>
+  <data name="Settings.Edit.Metronome.LowFrequency" xml:space="preserve"><value>Frecuencia baja</value></data>
+  <data name="Settings.Render.SkipRenderingMutedTracks" xml:space="preserve"><value>Omitir pistas silenciadas al renderizar</value></data>
+  <data name="Settings.Render.MergePhrases" xml:space="preserve"><value>Intervalo de fusión de frases</value></data>
+  <data name="Settings.Render.MergePhrases.Auto" xml:space="preserve"><value>Fusión automática</value></data>
+  <data name="Settings.Render.DiffSingerDepth" xml:space="preserve"><value>Profundidad de renderizado</value></data>
+  <data name="Settings.Render.DiffSingerTensorCache" xml:space="preserve"><value>Caché de tensores</value></data>
+  <data name="Settings.Render.DiffSingerVarianceLocalPitchPatch" xml:space="preserve"><value>Conservar detalles de canto en regiones sin editar</value></data>
+  <data name="Settings.Render.DiffSingerLangCodeHide" xml:space="preserve"><value>Ocultar prefijos de idioma en el editor de fonemas</value></data>
+  <data name="Settings.File.RememberFileTypes" xml:space="preserve"><value>Recordar estos tipos de archivo en Recientes</value></data>
+  <data name="Settings.Appearance.ThemeColor.SelectColor" xml:space="preserve">
+    <value>Seleccionar color</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme" xml:space="preserve">
+    <value>Mi tema</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Background" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Surface" xml:space="preserve">
+    <value>Superficies</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Panel" xml:space="preserve">
+    <value>Paneles</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Accent" xml:space="preserve">
+    <value>Acento</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.WhiteKey" xml:space="preserve">
+    <value>Teclas blancas</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.BlackKey" xml:space="preserve">
+    <value>Teclas negras</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Import" xml:space="preserve">
+    <value>Importar tema</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Export" xml:space="preserve">
+    <value>Exportar tema</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Exported" xml:space="preserve">
+    <value>Tema exportado</value>
+  </data>
+  <data name="Settings.Appearance.CustomTheme.Invalid" xml:space="preserve">
+    <value>Ese archivo no es un tema válido</value>
+  </data>
+  <data name="Settings.Appearance.Background" xml:space="preserve">
+    <value>Fondo del piano roll</value>
+  </data>
+  <data name="Settings.Appearance.Background.Choose" xml:space="preserve">
+    <value>Elegir imagen</value>
+  </data>
+  <data name="Settings.Appearance.Background.Remove" xml:space="preserve">
+    <value>Quitar imagen</value>
+  </data>
+</root>

@@ -33,6 +33,7 @@ public static class LocalizationManager
             ("ja", "日本語"),
             ("ru", "Русский"),
             ("uk", "Українська"),
+            ("es", "Español"),
         };
 
     // Reference to the currently loaded language dictionary, used to remove it on the next switch.

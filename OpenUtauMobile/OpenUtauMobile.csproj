@@ -24,6 +24,7 @@
         <AvaloniaResource Include="Assets\Lang\Strings.ja.resx"/>
         <AvaloniaResource Include="Assets\Lang\Strings.ru.resx"/>
         <AvaloniaResource Include="Assets\Lang\Strings.uk.resx"/>
+        <AvaloniaResource Include="Assets\Lang\Strings.es.resx"/>
     </ItemGroup>
 
     <ItemGroup>
